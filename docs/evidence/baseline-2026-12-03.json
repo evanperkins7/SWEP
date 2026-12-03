@@ -1,0 +1,42 @@
+{
+  "auditDate": "2026-12-03",
+  "repository": "evanperkins7/SWEP",
+  "baselineCommit": "cec87b0c7cf8854e0123084cc046b67045a4e86a",
+  "environment": {
+    "os": "Windows",
+    "node": "24.22.0",
+    "npm": "10.9.0",
+    "browser": "installed Chrome, headless, Playwright-controlled",
+    "browserVersion": "158.0.8127.107",
+    "backend": "prototype localStorage; no shared service",
+    "freshClone": false
+  },
+  "commands": {
+    "npm test": {"verdict": "PASS", "tests": 5, "failures": 0},
+    "npm run build": {"verdict": "PASS", "includes": ["TypeScript build", "Vite production build"]}
+  },
+  "browserProbe": {
+    "sameBrowserLifecycle": "PASS",
+    "helpingLeaveAllowed": true,
+    "helpingStudentRemoved": true,
+    "refreshLostTicket": true,
+    "refreshProbeState": "done",
+    "separateBrowserCannotJoin": true,
+    "settingsDiscardedJoin": false,
+    "settingsOrphanedTopic": true,
+    "browserErrors": [],
+    "code": "5CZ8P6",
+    "studentsBeforeSettings": 1,
+    "booleanMeaning": "True on a defect-named field means the defect reproduced, not that the requirement passed."
+  },
+  "notVerified": [
+    "clean-clone installation",
+    "P1 compliance",
+    "ticket refresh while waiting or helping",
+    "shared backend functionality",
+    "two-second update target",
+    "physical phone or Safari use",
+    "external-user evaluation",
+    "complete acceptance suite"
+  ]
+}
