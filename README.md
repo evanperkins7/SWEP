@@ -4,12 +4,14 @@ A cozy, pixel-inspired office-hours queue for a Software Engineering Processes c
 
 ## Run locally
 
-Requires Node.js 22.6 or newer (Node.js 24 recommended).
+Requires Node.js 24 and npm 10 or newer. See [the development setup guide](docs/development/SETUP.md) for configuration and emulator prerequisites.
 
 ```sh
-npm install
+npm ci
 npm run dev
 ```
+
+Run `npm run check` for lint, formatting, TypeScript, tests, and the production build. `npm run format` applies formatting.
 
 Open the local address printed by Vite. `npm run build` checks TypeScript and creates a production build. `npm test` checks queue ordering, grouped help, joining validation, and completion.
 

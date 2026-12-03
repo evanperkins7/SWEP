@@ -4,8 +4,8 @@ P2 is the source of truth. Implementation starts from planning commit `1814d71` 
 
 | Branch | State | Evidence |
 | --- | --- | --- |
-| B01 requirements baseline | Implementing | Reconciled register, glossary, backend decision, release checklist |
-| B02 reproducible build and CI | Pending | |
+| B01 requirements baseline | Complete, draft PR #1 | Reconciled register, glossary, ADR 0001, release checklist; original source checkout preserved |
+| B02 reproducible build and CI | Checks passed; clean locked install verification in progress | Windows: lint, format, typecheck, 8 tests, production build. CI configured for Windows/Linux. Backend emulator verification follows B04. |
 | B03 domain and controller modules | Pending | |
 | B04 shared data and identity | Pending | |
 | B05 room management | Pending | |
