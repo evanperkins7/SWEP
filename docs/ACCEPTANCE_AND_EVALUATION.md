@@ -4,9 +4,9 @@ Use this checklist to decide whether the release candidate is ready for the supp
 
 ## Requirement traceability
 
-When P1 arrives, create a row per original requirement. Use columns: original ID, exact text, P2 change reference, priority, delivered use case, implementation location, acceptance scenario IDs, result, evidence path, guide/manual section, and unresolved limitation. Keep NFR and constraint rows separate from functional requirements.
+The [P1 and P2 reconciliation](requirements/P1_P2_RECONCILIATION.md) now records every original requirement and priority, P2 changes, use cases, baseline findings, scenario mappings, and delivery branches. P2 controls where it changes P1. Fill in implementation locations, exact release result records, evidence paths, guide/manual sections, and unresolved limitations as work is delivered. Keep NFR and constraint verdicts separate from functional requirements.
 
-Do not infer exact FR definitions from nearby P2 references. P2 confirms that UC01 maps to FR01/FR02; UC03 maps to FR05/FR06/FR07/FR13; and UC06 maps to FR09/FR10/FR11/FR13. Reconcile the remaining definitions with P1. NFR02's two-second target is explicit in P2; confirm the other thresholds from P1 before scoring them.
+All 13 FRs, 4 NFRs, 2 constraints, and 7 use cases are mapped. C02 is superseded by online persistence. NFR01 requires a label for every input and an error beside each invalid input; NFR02 retains two seconds after an action; NFR03 includes P2's ticket-reference recovery; NFR04 covers current desktop/mobile Chrome, Firefox, and Safari. FR11 calls all waiting students for one topic. Host question management and optional question text remain scope details S01/S02; do not infer their resolution from the prototype's UI.
 
 ## Acceptance scenarios
 
@@ -17,28 +17,28 @@ Use a host and at least two independent student browser contexts with separate s
 | AT01 | New developer follows README from fresh clone | Install, configuration, tests, build, and run succeed without undocumented steps | B02, B15 |
 | AT02 | Host creates a room | Empty room, valid unique code, host authority persisted | B05 |
 | AT03 | Force a code collision | No duplicate room code; bounded retry or clear failure | B05 |
-| AT04 | Submit missing, whitespace-only, and overlong room fields | Clear validation; no invalid room stored | B03, B09 |
+| AT04 | Submit missing, whitespace-only, and overlong room fields | Input labels and errors beside affected fields; no invalid room stored | B03, B09 |
 | AT05 | Independent student enters code with lowercase/whitespace | Valid normalized code opens the same room | B05 |
 | AT06 | Student submits unknown, closed, or expired code | Clear actionable error; no request created | B05 |
 | AT07 | Host adds/removes topics | Valid limits and uniqueness; active references remain valid | B05 |
 | AT08 | Remove topic while student joins it | One consistent legal outcome; no active request references a deleted topic | B05 |
 | AT09 | Host closes/reopens arrivals | New joins blocked/allowed at the backend; existing request behavior follows the defined policy | B05 |
 | AT10 | Join races with room closure | Request admitted only if the authoritative join check permits it; no ambiguous success | B05 |
-| AT11 | Student joins with name, topic, optional question, avatar | One Waiting ticket, correct data, authoritative position, host sees update | B06 |
-| AT12 | Join with invalid topic, blank name, oversized fields, forged status | Rejected by backend even if frontend validation is bypassed | B03, B06 |
+| AT11 | Student joins with name, topic, question, avatar | One Waiting ticket, correct data, authoritative position, host sees update. Include nonempty question text; empty-text behavior follows recorded S02 decision. | B06 |
+| AT12 | Join with invalid topic, blank name, oversized fields, forged status | Rejected by backend even if frontend validation is bypassed; UI identifies invalid inputs beside those fields | B03, B06 |
 | AT13 | Double click, retry, or refresh/rejoin with same identity | At most one active request per room according to the agreed rule | B06 |
 | AT14 | Multiple students join at the same time | All successful joins retained; one deterministic order using server state | B06, B07 |
-| AT15 | Waiting student leaves | Own request becomes terminal/removed according to policy; positions update | B06 |
+| AT15 | Waiting student leaves | Own request becomes Left queue under P2; positions update; student returns to home entry point with removal confirmation per UC05 | B06 |
 | AT16 | Student tries to leave while Helping | Operation rejected; Helping request remains consistent | B06 |
 | AT17 | Host calls next | Earliest eligible Waiting request becomes Helping once | B07 |
-| AT18 | Host calls topic group | Exactly eligible matching Waiting requests are called according to the documented group policy | B07 |
+| AT18 | Host calls topic group | All students still Waiting for that topic at the operation's consistent snapshot become Helping; other topics and later arrivals stay unchanged | B07 |
 | AT19 | Two host sessions call at once | No duplicate claim; loser observes next eligible request or explicit conflict | B07 |
 | AT20 | Call next races with leave or topic-group call | One legal transition per request; unaffected requests preserved | B07 |
 | AT21 | Complete/retry/recall a request | Only Helping completes; retry safe; completed request cannot return to Waiting/Helping | B07 |
 | AT22 | Reload while Waiting and Helping | Same identity, room, and ticket restore; no duplicate request | B06, B08 |
 | AT23 | Back/Forward, direct links, and multiple rooms | Correct room/view restored; no cross-room mutations or leaked selection | B08 |
 | AT24 | Disconnect, miss updates, reconnect | Connection state visible; authoritative resync; no lost acknowledged action | B08 |
-| AT25 | Search/group/filter with many students | Display and actions refer to correct requests; authoritative position unchanged | B09 |
+| AT25 | Search/group/filter with many students | Display and actions refer to correct requests; all active requests remain accessible and arrival order is verifiable; filters do not change authoritative position | B09 |
 | AT26 | Common Table and round room with 0/1/8/9/16/50 requests | Pagination, selection, counts, and action states stay consistent | B09 |
 | AT27 | Malformed local storage, missing ticket, expired identity | Controlled recovery/error path without silently generating a substitute shared room | B09 |
 | AT28 | Student or unrelated host sends forged host commands | Backend rejects action; shared records unchanged | B04 |
@@ -57,16 +57,16 @@ Run applicable scenarios in CI after every branch and the entire suite against t
 
 | Evaluation | Method | Evidence and release criterion |
 | --- | --- | --- |
-| NFR02 update latency | Time acknowledged backend mutations to rendered observer state for join/leave/call/complete; correlate operation IDs; observe separate clients. Test at 10, 25, and 50 active requests, including simultaneous activity. | Preserve raw samples, workload, clocks, network/device details, sample count, percentiles, maximum, and count above 2 seconds. Proposed protocol: at least 30 measured updates per action per load level after a documented warmup. This sample size is a plan, not a P1 requirement. Every observed violation must be reported. |
+| NFR01 input labels and errors | Inventory applicable inputs across all seven use cases; submit missing, whitespace-only, invalid, and boundary values; inspect visible labels, adjacent errors, and their accessible associations. | Each input has a label; each invalid input has a nearby specific error. Record field/state coverage. A generic error toast or automated accessibility scan alone is insufficient. |
+| NFR02 update latency | Time the triggering user action to correctly rendered observer state for room changes and join/leave/call/complete; correlate operation IDs; observe separate clients. Backend acknowledgement is an intermediate event. Test at 10, 25, and 50 active requests, including simultaneous activity. | Preserve raw samples, workload, clocks, network/device details, sample count, percentiles, maximum, and count above 2 seconds. Proposed protocol: at least 30 measured updates per action per load level after a documented warmup. This sample size is a plan, not a P1 requirement. Every observed violation must be reported. |
 | NFR03 recovery | Reload/close/reopen in Waiting and Helping; disconnect and reconnect; inspect authoritative data and identity references. | Same active ticket restores, terminal requests stay terminal, and successful writes remain present. Record any identity-clearing limitation. |
 | NFR04 compatibility | Run automated browser engines and actual devices/browsers called for by the reconciled requirement; cover all core workflows. | Record exact browser/OS/device versions and pass/fail/untested results. WebKit automation and phone emulation are separate from actual Safari/phone evidence. |
-| NFR01 and other P1 NFRs | Define the method and threshold from the actual original wording. | Pending P1; no invented usability, performance, or availability threshold. |
 | Fairness and concurrency | Concurrent joins, call/call, group/single, call/leave, join/close, topic-delete/join, complete/retry, and metadata-save/mutation. | No lost successful join, duplicate claim, invalid reference, unauthorized write, or illegal transition. Record operation outcomes and final invariants. |
 | Access isolation | Test backend APIs/policies under different identities and forged payloads. | Role/ownership policy holds independently of UI controls. State what queue data is intentionally shared. |
 | Accessibility | Automated checks on representative rendered states plus manual keyboard, zoom, focus, and screen-reader observation. | Record actual findings and fixes; automated scans alone do not prove accessibility compliance. |
 | Setup and maintainability | Outside developer follows README and describes one concrete extension using the developer guide. | Record missing steps, environment, time, and outcome; fix documentation and repeat where necessary. |
 
-For timing, prefer one test runner monotonic clock to avoid comparing unsynchronized device wall clocks. A production/device test may need instrumentation or separately reported uncertainty. Distinguish backend commit-to-render time from user-click-to-render time; report both when measured. Browser contexts on one machine establish functional separation, not the latency of two physical devices on a classroom network.
+For timing, prefer one test runner monotonic clock to avoid comparing unsynchronized device wall clocks. A production/device test may need instrumentation or separately reported uncertainty. The requirement is action-to-render, so a backend commit-to-render measurement alone cannot pass NFR02; report it separately when useful. Browser contexts on one machine establish functional separation, not the latency of two physical devices on a classroom network. P1's footnote questioned two seconds, but P2 retains that target; do not silently relax it.
 
 ## External user sessions
 

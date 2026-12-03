@@ -4,7 +4,7 @@ Prepared December 3, 2026 for the CS 5213 software project. Baseline: [`cec87b0`
 
 TAble has a working frontend prototype, but it does not yet implement the shared, concurrent classroom system described in P2. Complete the shared queue and recovery behavior first, then collect evaluation evidence and finish the submission materials. The roadmap below contains **16 implementation branches and 96 proposed commits**, with explicit dependencies and completion gates.
 
-These commits describe future work. This plan does not claim that features, evaluations, reviews, or test results already exist. See [the baseline audit](BASELINE_AUDIT.md) for checks actually performed and [the acceptance plan](ACCEPTANCE_AND_EVALUATION.md) for the release gates.
+These commits describe future work. This plan does not claim that features, evaluations, reviews, or test results already exist. See [the baseline audit](BASELINE_AUDIT.md) for checks actually performed, [the requirements reconciliation](requirements/P1_P2_RECONCILIATION.md) for the current scope, and [the acceptance plan](ACCEPTANCE_AND_EVALUATION.md) for the release gates.
 
 ## Requirements and scope
 
@@ -12,20 +12,20 @@ The supplied rubric awards 16 points: working product 4, evaluation 5, quality a
 
 P2 is available locally as `p2.pdf`; it is not tracked in the baseline GitHub repository. Its key commitments are a shared online database, separate host and student devices, updates within two seconds, fair queue ordering during concurrent operations, persistent room/request identity, and desktop/phone compatibility. It describes anonymous identity without requiring accounts, while durable host account login is a possible later extension. Preserve that distinction when implementing access control.
 
-P1 and the submission deadline will be supplied later. B01 must reconcile exact FR01 through FR13, NFR01 through NFR04, and all other P1 requirements before the team claims full compliance. Keep the original wording and record changes from P1 to P2, especially C02. Do not invent missing requirement text or silently replace NFR targets.
+P1 has now been reconciled with P2 in the linked register: 13 functional requirements, 4 nonfunctional requirements, 2 constraints, and 7 use cases. Per the user's direction, P2 controls where it changes P1; unchanged P1 wording and priorities remain in force. C02's local-storage/no-server clause is superseded by the online-database requirement. NFR01 specifically requires labels and errors beside invalid inputs; NFR02 retains two seconds after an action. The deadline is still pending. Two scope details remain to resolve: FR03's host management of questions and whether FR05 permits empty question text. Their precise limits are recorded in the reconciliation.
 
 Required release scope, based on currently available evidence:
 
 - Create a room and share a unique code; configure topics and open/close arrivals.
-- Join from another device with a name, topic, and optional question; receive a durable ticket.
+- Join from another device with a name, topic, and captured question; receive a durable ticket. Whether question text may be empty remains scope detail S02.
 - Show the same queue, position, and state to host and students.
 - Let a waiting student leave; handle a simultaneous call consistently.
-- Call next or call a topic group; complete active help without duplicate assignment.
+- Call next or all students waiting for a topic; complete active help without duplicate assignment.
 - Restore identity, active room, and ticket after refresh; recover after disconnect.
 - Enforce host and student permissions in the backend.
 - Demonstrate all delivered workflows through automated acceptance tests and independent user sessions.
 
-Keep the existing avatars, dashboard, Common Table, and round room. Verify that they render the same authoritative state. Defer email/SMS notifications, LMS integration, advanced analytics, multiple host accounts, new visual themes, and additional gamification unless P1 requires them. Paid hosting and account provisioning depend on available project resources; B01 records the selected platform and access needs.
+Keep the existing avatars, dashboard, Common Table, and round room. Verify that they render the same authoritative state. Defer email/SMS notifications, LMS integration, advanced analytics, multiple host accounts, new visual themes, and additional gamification; neither supplied submission requires them. Retain the original priority levels: FR11/topic groups and NFR04/browser compatibility are priority 3, but remain in this release plan. Paid hosting and account provisioning depend on available project resources; B01 records the selected platform and access needs.
 
 ## Branch order and delivery gates
 
@@ -61,13 +61,13 @@ Each numbered item is a proposed commit message followed by its acceptance condi
 Goal: establish exactly what must be delivered. Likely files: `docs/requirements/`, `docs/architecture/`, `docs/evidence/`.
 
 1. `docs: capture rubric criteria and submission checklist` - every rubric question maps to an artifact, owner role, and completion gate.
-2. `docs: reconcile P1 requirements with P2 changes` - import P1 when supplied, retain exact IDs and wording, and record P2's C02 change and its approval status. This task remains blocked until P1 arrives.
+2. `docs: reconcile P1 requirements with P2 changes` - the planning branch now supplies the reconciliation register with original wording/priorities, P2 precedence, C02 replacement, and scenario mappings. Review and maintain it during implementation; resolve S01 and S02 before the affected compliance claims.
 3. `docs: map delivered use cases to acceptance scenarios` - connect each requirement to implementation locations, test IDs, evidence paths, and status.
 4. `docs: record current defects and missing capabilities` - preserve baseline reproductions, severity, and planned fixing branches.
 5. `docs: select shared persistence and authentication approach` - an architecture decision names one managed database, anonymous identity approach, atomic operations, live updates, backend permission model, local testing, deployment steps, and resource constraints. Avoid adding a custom server unless the selected service needs one.
 6. `docs: define release gates and evidence ownership` - assign team members and reviewer rotation when confirmed; add the actual deadline and work backwards from evaluation and demo rehearsal.
 
-Exit: scope is traceable; unresolved requirements have explicit status. Technical work may proceed on P2-confirmed behavior while the P1 task remains open, but final compliance cannot.
+Exit: scope is traceable; remaining scope details have explicit status. P1 availability no longer blocks this work. Choose the shared platform and record the remaining decisions before implementation depends on them; full compliance still requires actual release evidence.
 
 ### B02 Reproducible build and CI
 
@@ -87,7 +87,7 @@ Exit: clean-clone evidence exists and the documented commands pass. An existing 
 Goal: match P2's separation of pages, use-case logic, data rules, and persistence without rewriting the artwork. Likely files: `src/domain/`, `src/controllers/`, `src/repositories/`, `src/main.tsx`.
 
 1. `refactor: extract room topic and request domain types` - define stable IDs, ownership, server order, and states independently of React.
-2. `feat: enforce allowed request state transitions` - Waiting can become Helping or Left; Helping can become Helped; terminal states cannot be recalled. Resolve names against the P2 state diagram and P1.
+2. `feat: enforce allowed request state transitions` - follow P2 page 2: Waiting can become Helping or Left queue; Helping can become Helped; terminal states cannot be recalled. Map these names explicitly to stored enums.
 3. `feat: validate room topic and join commands` - share validation rules while keeping backend validation authoritative; trim fields and enforce boundaries.
 4. `refactor: define room request and identity interfaces` - interfaces represent atomic use-case operations and subscriptions, rather than whole-room overwrite APIs.
 5. `refactor: move room and queue workflows into controllers` - UI event handlers call controllers instead of rebuilding stored room snapshots.
@@ -129,7 +129,7 @@ Goal: a student can join, track, recover, and leave a request.
 2. `feat: make join requests idempotent per student and room` - retries and double clicks return the same active ticket; define repeat visits after terminal states.
 3. `feat: display authoritative student status and position` - waiting counts and position come from the same defined queue order as host views.
 4. `feat: restore active room and ticket after refresh` - persist only the required reference and identity information, reconcile missing/expired requests, and never resurrect terminal requests.
-5. `fix: allow students to leave only while waiting` - enforce the transition in the backend; a call-versus-leave race has one legal outcome and clear UI feedback.
+5. `fix: allow students to leave only while waiting` - enforce the transition in the backend; a call-versus-leave race has one legal outcome and clear UI feedback. On successful leave, return to the home entry point and confirm removal as UC05 specifies.
 6. `test: cover student join leave and ticket restoration` - verify avatar preservation, duplicate suppression, reload while waiting/helping, and unavailable tickets.
 
 Exit: refresh does not strand an active request or encourage duplicate joining. Leaving an active help session cannot silently delete it.
@@ -139,7 +139,7 @@ Exit: refresh does not strand an active request or encourage duplicate joining. 
 Goal: fulfill P2's fairness and concurrency commitments.
 
 1. `feat: claim the next waiting request atomically` - the backend selects the earliest eligible request under the documented ordering rule.
-2. `feat: claim waiting topic groups atomically` - only still-waiting matching requests transition; specify whether one call claims the whole current group or a bounded group.
+2. `feat: claim waiting topic groups atomically` - FR11 calls all students waiting for the topic at the operation's consistent snapshot; only those still-waiting requests transition. Later arrivals remain waiting; do not substitute a bounded subgroup without a recorded scope change.
 3. `feat: complete only active helping requests` - completion is authorized, retry-safe, and terminal.
 4. `fix: resolve competing host actions without double calls` - two sessions of the room owner cannot both claim the same request; document the loser behavior.
 5. `feat: integrate shared queue actions in every host view` - dashboard, Common Table, and round room use the same controller operations and display real failures.
@@ -164,7 +164,7 @@ Exit: the cross-client lifecycle passes and recovery loses no committed operatio
 
 Goal: close remaining correctness gaps in actual user flows.
 
-1. `fix: report whitespace and boundary validation errors` - room and join forms show explicit errors rather than silently ignoring trimmed-empty submissions.
+1. `fix: report whitespace and boundary validation errors` - NFR01 requires labels for all inputs and errors beside invalid inputs. Room and join forms must identify affected fields, including trimmed-empty submissions; a generic form toast alone is insufficient.
 2. `fix: validate saved references and legacy local data` - handle malformed storage without crashing or replacing real shared data with fictional students.
 3. `fix: keep queue order and counts consistent across filters` - searching and grouping never change authoritative positions or call the wrong students.
 4. `fix: reconcile selection when queues and pages change` - handle 0, 1, 8, 9, 16, and 50 requests, including completion of the last request on a page.
@@ -203,12 +203,12 @@ Exit: every in-scope requirement has at least one relevant passing acceptance sc
 
 Goal: measure the requirements instead of asserting that the system feels fast or reliable.
 
-1. `test: instrument commit to visible update latency` - correlate operation IDs from backend acknowledgement to each observer rendering the resulting state; use a single monotonic clock where possible.
+1. `test: instrument action to visible update latency` - correlate the triggering user action to each relevant observer rendering the resulting state; use a single monotonic clock where possible. Record backend acknowledgement as an intermediate timing point, not the start of the two-second requirement.
 2. `test: measure updates under 10 25 and 50 active requests` - capture raw samples, participants/clients, network, warmup, sample counts, percentiles, maxima, and threshold violations.
 3. `test: evaluate disconnect retry and persistence recovery` - controlled network interruption and restart/refresh preserve committed data and identity references.
 4. `test: verify queue isolation and forged command rejection` - test backend permissions and room separation, not only hidden buttons.
 5. `docs: record accessibility usability and compatibility results` - attach methods, tested configurations, failures, and precise limits of browser automation.
-6. `docs: publish nonfunctional findings against requirement targets` - NFR02 is two seconds per P2; report every exceedance. Use P1's exact wording to decide final compliance; do not substitute a percentile for an all-updates requirement.
+6. `docs: publish nonfunctional findings against requirement targets` - NFR02 retains two seconds after an action under P1/P2; report every exceedance. Evaluate NFR01's field labels/errors, NFR03's durable recovery, and NFR04's current desktop/mobile Chrome, Firefox, and Safari support against the reconciliation. Do not substitute a percentile for the two-second requirement.
 
 Exit: each NFR has a method, environment, measurements, finding, and limitations. Do not label provisional targets as class requirements.
 
@@ -296,6 +296,6 @@ Store large videos, full browser traces, and CI reports as release/CI artifacts 
 
 ## Scheduling once the deadline is known
 
-Use effort estimates only after the team selects its backend and confirms P1. A preliminary allocation of remaining team effort is 10% scope/setup, 40% shared functionality and recovery, 25% testing/evaluation/review, 15% documentation/report, and 10% presentation/rehearsal. These are allocations, not a promised schedule.
+Use effort estimates after the team selects its backend and resolves the remaining scope details. A preliminary allocation of remaining team effort is 10% scope/setup, 40% shared functionality and recovery, 25% testing/evaluation/review, 15% documentation/report, and 10% presentation/rehearsal. These are allocations, not a promised schedule.
 
 Arrange outside users early and draft guides while features are built. Freeze features before final evaluation so findings can still be fixed and retested. Reserve the final work session for a fresh clone, artifact-link verification, actual-device demo rehearsal, and submission. If time compresses, cut optional features and additional visual polish before cutting the shared queue, evaluation, documentation, or demo evidence.

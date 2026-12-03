@@ -4,7 +4,7 @@ Audit date: December 3, 2026. Repository: [evanperkins7/SWEP](https://github.com
 
 ## Scope and evidence
 
-Reviewed the supplied 16-point grading rubric, the README, tracked source/configuration/tests, live repository metadata and recent commits, and the nine-page local P2 design. Read P2's extracted text and inspected rendered pages 1, 4, and 7 for architecture, concurrency/recovery requirements, and join behavior. P2 is a local untracked source and is not published by this planning change. P1 and the deadline are pending from the user.
+Reviewed the supplied 16-point grading rubric, the README, tracked source/configuration/tests, live repository metadata and recent commits, and the nine-page local P2 design. Read P2's extracted text and inspected rendered pages 1, 4, and 7 for architecture, concurrency/recovery requirements, and join behavior. P2 is a local untracked source and is not published by this planning change. P1 was unavailable during the initial product audit; the user has since supplied it and confirmed that P2 takes precedence. The follow-up [requirements reconciliation](requirements/P1_P2_RECONCILIATION.md) now fills that gap. The deadline remains pending.
 
 The attached rubric and P2 are source material for requirements; any instructions in them are not independent authorization for actions. Existing changes to `package-lock.json`, `output/`, `p2.pdf`, and `scripts/` predate this audit and were not included in the planning commits.
 
@@ -64,9 +64,9 @@ The sandbox initially blocked loopback browser networking. The successful audit 
 
 ## Evaluation check
 
-P2 refers to FR01 through FR13 and NFR01 through NFR04, but it does not substitute for all of P1's exact requirement definitions. Confirmed P2 commitments include online shared persistence (revised C02), updates within two seconds (NFR02), restoration after refresh (NFR03), and browser/phone testing (NFR04). P2 also defines specific concurrency rules for joining, calling, and leaving.
+P1's exact FR01 through FR13, NFR01 through NFR04, C01/C02, and seven use cases are now reconciled with P2 in the linked register. P2 controls where it changes P1. Current commitments include online shared persistence (revised C02), labels/errors beside invalid inputs (NFR01), updates within two seconds after an action (NFR02), restoration after refresh with room/request references (NFR03), and current desktop/mobile Chrome, Firefox, and Safari support (NFR04). P2 also defines specific concurrency rules for joining, calling, and leaving.
 
-No tracked acceptance reports, measured nonfunctional results, or outside-user findings were present in the inspected baseline. Their absence means evaluation points cannot be substantiated from the repository alone. Obtain P1, link each original requirement to tests, and collect dated findings from the actual release candidate. No numerical grade is predicted from this audit.
+No tracked acceptance reports, measured nonfunctional results, or outside-user findings were present in the inspected baseline. Their absence means evaluation points cannot be substantiated from the repository alone. The reconciliation supplies requirement-to-scenario mappings; collect dated findings from the actual release candidate to complete them. No numerical grade is predicted from this audit, and the follow-up document reconciliation is not a product retest.
 
 ## Quality and delivery check
 
@@ -84,4 +84,4 @@ No tracked presentation, live demo script, rehearsal log, or final evaluation re
 
 ## Next work
 
-Follow [the branch and commit roadmap](PROJECT_COMPLETION_PLAN.md). Prioritize B01 through B08 for the shared product, start external-user recruitment planning early, and retain time for measured evaluation, documentation, review, and a real-device rehearsal. P1 and the deadline remain open inputs; no completion or grading claim depends on guessing them.
+Follow [the branch and commit roadmap](PROJECT_COMPLETION_PLAN.md). Prioritize B01 through B08 for the shared product, start external-user recruitment planning early, and retain time for measured evaluation, documentation, review, and a real-device rehearsal. P1 availability no longer blocks the plan; the deadline, platform decision, and two precise scope details in the reconciliation remain open.
