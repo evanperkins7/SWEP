@@ -1,34 +1,11 @@
-import type { Avatar } from "./avatar.ts";
 import { sampleAvatar } from "./avatar.ts";
-export type Topic = { id: string; name: string; color: string };
-export type Student = {
-  id: string;
-  name: string;
-  topicId: string;
-  question: string;
-  joinedAt: number;
-  status: "waiting" | "helping" | "done";
-  avatar?: Avatar;
-};
-export type Room = {
-  code: string;
-  title: string;
-  course: string;
-  open: boolean;
-  topics: Topic[];
-  students: Student[];
-  createdAt: number;
-};
-export const defaultTopics: Topic[] = [
-  { id: "concept", name: "Concept check", color: "sage" },
-  { id: "debug", name: "Debugging", color: "peach" },
-  { id: "assignment", name: "Assignment help", color: "lilac" },
-  { id: "other", name: "Something else", color: "sand" },
-];
+import type { Room, Student } from "./domain/types.ts";
+import { defaultTopics } from "./domain/types.ts";
+import { byArrival } from "./domain/room.ts";
+export type { Room, Student, Topic } from "./domain/types.ts";
+export { defaultTopics } from "./domain/types.ts";
 export function waitingStudents(room: Room) {
-  return room.students
-    .filter((s) => s.status === "waiting")
-    .sort((a, b) => a.joinedAt - b.joinedAt);
+  return room.students.filter((s) => s.status === "waiting").sort(byArrival);
 }
 export function changeStatus(
   room: Room,
