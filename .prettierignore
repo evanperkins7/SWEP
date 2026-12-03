@@ -1,0 +1,10 @@
+node_modules
+dist
+functions/lib
+coverage
+playwright-report
+test-results
+tmp
+output
+package-lock.json
+*.pdf
