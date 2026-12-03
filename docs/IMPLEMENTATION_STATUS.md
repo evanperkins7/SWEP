@@ -5,8 +5,8 @@ P2 is the source of truth. Implementation starts from planning commit `1814d71` 
 | Branch | State | Evidence |
 | --- | --- | --- |
 | B01 requirements baseline | Complete, draft PR #1 | Reconciled register, glossary, ADR 0001, release checklist; original source checkout preserved |
-| B02 reproducible build and CI | Complete locally; CI pending | Windows clean npm ci plus lint, format, typecheck, 8 tests, production build passed at e7f9316. CI configured for Windows/Linux. Backend emulator verification follows B04. |
-| B03 domain and controller modules | Pending | |
+| B02 reproducible build and CI | Complete; local and CI passed | Windows clean npm ci plus lint, format, typecheck, 8 tests, production build passed at e7f9316. CI configured for Windows/Linux. Backend emulator verification follows B04. |
+| B03 domain and controller modules | Complete locally | 17 tests, lint, format, typecheck, production build passed at 653a56f. Shared backend and UI integration follow. |
 | B04 shared data and identity | Pending | |
 | B05 room management | Pending | |
 | B06 student ticket lifecycle | Pending | |

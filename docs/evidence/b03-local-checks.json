@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-03",
+  "branch": "codex/domain-and-service-boundaries",
+  "testedCommit": "653a56fac52ad29d5c60abb5e5f339507de0633d",
+  "checks": {
+    "lint": "PASS",
+    "format": "PASS",
+    "typecheck": "PASS",
+    "tests": {
+      "result": "PASS",
+      "count": 17
+    },
+    "productionBuild": "PASS"
+  },
+  "domainCoverage": [
+    "P2 transitions",
+    "Waiting-only leave",
+    "retry and active-ticket uniqueness",
+    "sequence over client clocks",
+    "all-matching topic calls",
+    "stale topic-edit protection",
+    "host authority",
+    "public/private projection",
+    "input validation",
+    "controller lifecycle"
+  ],
+  "limitations": [
+    "Pure and in-memory controller checks do not prove database atomicity",
+    "UI still uses legacy prototype mutations until shared integration"
+  ],
+  "b02CI": {
+    "initialWindowsFailure": "Git CRLF checkout conflicted with formatter",
+    "fix": "cb44065 .gitattributes",
+    "rerun47226741590": "success",
+    "rerun47226751965": "success"
+  }
+}
