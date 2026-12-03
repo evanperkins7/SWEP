@@ -16,7 +16,9 @@
     "build:functions": "esbuild functions/index.ts --bundle --platform=node --target=node22 --format=cjs --packages=external --outfile=functions/lib/index.cjs",
     "emulators": "npm run build:functions && firebase emulators:start --project demo-table --only auth,database,functions",
     "test:integration:run": "node scripts/run-integration.mjs",
-    "test:integration": "npm run build:functions && firebase emulators:exec --project demo-table --only auth,database,functions \"npm run test:integration:run\""
+    "test:integration": "npm run build:functions && firebase emulators:exec --project demo-table --only auth,database,functions \"npm run test:integration:run\"",
+    "test:e2e:run": "playwright test",
+    "test:e2e": "npm run build:functions && firebase emulators:exec --project demo-table --only auth,database,functions \"npm run test:e2e:run\""
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

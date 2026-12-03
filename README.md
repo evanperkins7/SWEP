@@ -1,37 +1,62 @@
-# Table
+# TAble
 
-A cozy, pixel-inspired office-hours queue for a Software Engineering Processes class project. Built with React, TypeScript, and Vite.
+A shared office-hours queue for CS 5213, built with React and TypeScript. A host creates a room, students join with its code, and live updates keep independent browsers on the same queue. P2 is the implementation baseline.
 
-## Run locally
+## Run from a fresh clone
 
-Requires Node.js 24 and npm 10 or newer. See [the development setup guide](docs/development/SETUP.md) for configuration and emulator prerequisites.
+Install Node.js 24, npm 10 or newer, and a Java 21+ JDK. Check `node --version`, `npm --version`, and `java -version` first.
 
 ```sh
+git clone https://github.com/evanperkins7/SWEP.git
+cd SWEP
+# While implementation is under review, use the active implementation branch.
+git checkout codex/p2-integration
 npm ci
+npm run emulators
+```
+
+The first emulator start downloads its official database runtime. No Firebase account, paid project, or credentials are needed for this local path. The CLI must find the installed JDK; fix JAVA_HOME/PATH if an obsolete Java launcher takes precedence.
+
+In a second terminal in the same directory:
+
+```sh
 npm run dev
 ```
 
-Run `npm run check` for lint, formatting, TypeScript, tests, and the production build. `npm run format` applies formatting.
+Open the address Vite prints. Keep both terminals running. The backend uses loopback ports 9099, 9000, and 5001. Local emulator data resets when the suite stops; production persistence and later development export tooling are separate from page-refresh behavior.
 
-Open the local address printed by Vite. `npm run build` checks TypeScript and creates a production build. `npm test` checks queue ordering, grouped help, joining validation, and completion.
+`.env.example` documents configuration. Defaults already select the isolated `demo-table` emulator project. Production mode must be selected explicitly and rejects missing public Firebase project settings.
 
-## Try the prototype
+## Use the room
 
-1. Explore the sample instructor room, or choose **Create room** to start an empty one.
-2. Copy the room code and switch to **Student view**. Enter the code, your name, and a help topic.
-3. Return to **My room** to see the student in arrival order. Choose **Help** to call them over, then **Mark as helped**.
-4. Use **By topic** and **Help group** to help students with similar questions together.
-5. Use **Room settings** to edit the room name, welcome message, and help topics. **Pause queue** temporarily prevents new arrivals.
-6. In **Student view**, build a pixel character before joining: optional gender, skin tone, hair style and color, eye color, outfit, clothing color, and pants color. All appearance options are independent of gender.
-7. The **Common Table** seats waiting students in arrival order, eight per table. Select a character to see their name and question, then **Call to help**. For larger queues, use the table navigation. The same character appears on queue entries, active help cards, and the student ticket.
-8. Choose **Room view** for the separate pastel-red room at `/#/room`: a circular brown table surrounded by standing characters and floating nameplates. Queue positions, topic colors, waiting times, and “Getting help” labels provide an overview. Click a character to read their question, call them over, or mark them as helped. Larger rooms use pages of eight characters.
+1. Choose **Create room**, enter a course/room name and welcome message, and share the six-character code.
+2. In a separate browser/profile, open **Student view**, find the code, enter a name and question, choose a topic, and optionally customize a character.
+3. The host sees students in server-assigned arrival order. **Help next** claims the next waiting request; **By topic** and **Help group** call all students currently waiting for that topic.
+4. The student's ticket changes when called. The host selects **Mark as helped** to complete the request.
+5. A waiting student may **Leave queue** and sees removal confirmation. A student already being helped cannot leave.
+6. **Room settings** edits the welcome message and topics. Topics in active use cannot be removed, including when another browser joins during an edit.
+7. **Pause queue** blocks new arrivals; **Open queue** resumes them.
+8. **Room view** at `/#/room` preserves the circular table and character inspection. The dashboard is `/#/instructor` and student entry is `/#/student`.
 
-The original dashboard remains at `/#/instructor`, and the student join page is at `/#/student`. The pages share the current room and queue; browser Back/Forward and direct links work. Reloading selects the first saved room, as in the original prototype.
+Anonymous identity is stored by Firebase in the browser. A room code permits participation; it does not grant host permissions. Questions are private to their student and host, while display names/avatars/topics/order/status are visible to participants knowing the code.
 
-## Current scope
+## Verify changes
 
-This is an interactive frontend prototype, not a networked service. Rooms and students are stored in this browser’s local storage, and changes synchronize between tabs on the same origin. Rooms do not work across devices. Instructor and student views are demonstration modes, not access controls. Student tickets remain active in the current page session; after a refresh, the instructor can still manage the saved queue.
+```sh
+npm run check
+npm run test:integration
+npx playwright install chromium
+npm run test:e2e
+```
 
-The first room contains fictional sample students; newly created rooms start empty. The interface includes responsive layouts, labeled controls, keyboard-accessible dialogs, and empty/error states. Illustrations are original SVG pixel art. Fonts use Google Fonts with local fallbacks.
+Stop a manually running emulator suite before running integration/browser commands; those commands start and stop their own isolated emulators. Browser tests use independent contexts. To use installed Chrome locally instead of downloaded Chromium, set `PLAYWRIGHT_CHANNEL=chrome` in the shell. CI installs Chromium and retains test reports and failure traces.
 
-For a real classroom pilot, the next steps are a shared backend with atomic queue updates, real-time subscriptions, instructor authentication, and room expiration/data retention rules.
+`npm run build` builds the frontend and managed functions. `npm run format` applies formatting. [Backend setup](docs/development/BACKEND.md) explains data ownership and local services; [domain modules](docs/development/DOMAIN.md) explains queue rules.
+
+## Delivery status
+
+See [implementation status](docs/IMPLEMENTATION_STATUS.md), [requirements reconciliation](docs/requirements/P1_P2_RECONCILIATION.md), and [the branch roadmap](docs/PROJECT_COMPLETION_PLAN.md).
+
+The shared room/lifecycle implementation is available on the implementation branches. Active ticket and selected-room restoration after refresh are still being implemented in the next branch. The default branch remains the original prototype until reviewed branches merge. No production deployment, real outside-user evaluation, physical-phone/Safari verification, or final NFR02 compliance is claimed. Cold-start performance remains a measured concern.
+
+The first room starts empty. No fictional student is silently inserted into shared state. Illustrations are original SVG pixel art. Existing fonts use Google Fonts with local fallbacks.

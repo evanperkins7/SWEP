@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   ArrowDownUp,
@@ -29,17 +29,18 @@ import {
   X,
 } from "lucide-react";
 import type { Room, Student } from "./queue";
-import {
-  changeStatus,
-  createRoom,
-  demoRoom,
-  joinRoom,
-  waitingStudents,
-} from "./queue";
+import { waitingStudents, defaultTopics } from "./queue";
+import { isActive } from "./domain/room.ts";
+import { createFirebaseBackend } from "./backend/firebase.ts";
+import type { SharedBackend } from "./backend/firebase.ts";
+import { readBackendConfig } from "./config.ts";
+import { createControllers } from "./controllers.ts";
+import { useSharedRooms } from "./useSharedRooms.ts";
 import "./styles.css";
+import "./shared.css";
 import "./avatars.css";
 import { AvatarBuilder, PixelAvatar } from "./Character";
-import { defaultAvatar, normalizeAvatar, sampleAvatar } from "./avatar";
+import { defaultAvatar } from "./avatar";
 import type { Avatar } from "./avatar";
 import { WaitingTable } from "./WaitingTable";
 import { RoundRoom } from "./RoundRoom";
@@ -53,37 +54,16 @@ function viewFromHash(): AppView {
       : "instructor";
 }
 
-const STORAGE = "table-rooms-v1";
 const COLORS = ["sage", "peach", "lilac", "sand"];
-function readRooms(): Room[] {
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE) || "null");
-    if (
-      Array.isArray(saved) &&
-      saved.length &&
-      saved.every(
-        (r) =>
-          typeof r.code === "string" &&
-          Array.isArray(r.topics) &&
-          Array.isArray(r.students),
-      )
-    )
-      return saved.map((r: Room) => ({
-        ...r,
-        students: r.students.map((s, index) => ({
-          ...s,
-          avatar: s.avatar
-            ? normalizeAvatar(s.avatar)
-            : r.code === "TA4BLE" && /^[1-7]$/.test(s.id)
-              ? sampleAvatar(index)
-              : normalizeAvatar(),
-        })),
-      }));
-  } catch {
-    /* A fresh demo also works when storage is unavailable. */
-  }
-  return [demoRoom()];
-}
+const emptyRoom: Room = {
+  code: "------",
+  course: "Your office hours",
+  title: "Create a room to welcome students.",
+  open: false,
+  topics: defaultTopics,
+  students: [],
+  createdAt: 0,
+};
 function PixelPlant({ small = false }: { small?: boolean }) {
   return (
     <svg
@@ -141,9 +121,11 @@ function Classroom() {
     </div>
   );
 }
-function App() {
-  const [rooms, setRooms] = useState<Room[]>(readRooms);
-  const [activeCode, setActiveCode] = useState(() => rooms[0].code);
+function App({ backend }: { backend: SharedBackend }) {
+  const controllers = useMemo(() => createControllers(backend), [backend]);
+  const [activeCode, setActiveCode] = useState("");
+  const [pending, setPending] = useState(false);
+  const pendingRef = useRef(false);
   const [view, setCurrentView] = useState<AppView>(viewFromHash);
   function setView(next: AppView) {
     setCurrentView(next);
@@ -169,7 +151,17 @@ function App() {
   const [studentRoom, setStudentRoom] = useState<string | null>(null);
   const [error, setError] = useState("");
   const [avatar, setAvatar] = useState<Avatar>({ ...defaultAvatar });
-  const room = rooms.find((r) => r.code === activeCode) || rooms[0];
+  const {
+    rooms,
+    ownedCodes,
+    loading,
+    connected,
+    error: connectionError,
+  } = useSharedRooms(backend, studentRoom, joined);
+  const room =
+    rooms.find((r) => r.code === activeCode && ownedCodes.includes(r.code)) ||
+    rooms.find((r) => ownedCodes.includes(r.code)) ||
+    emptyRoom;
   const waiting = waitingStudents(room);
   const helping = room.students.filter((s) => s.status === "helping");
   const done = room.students.filter((s) => s.status === "done");
@@ -180,24 +172,8 @@ function App() {
   );
   const dialogRef = useRef<HTMLDialogElement>(null);
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE, JSON.stringify(rooms));
-    } catch {
-      setToast(
-        "Browser storage is unavailable. Changes will last until you close this page.",
-      );
-    }
-  }, [rooms]);
-  useEffect(() => {
-    const onStorage = (event: StorageEvent) => {
-      if (event.key === STORAGE) setRooms(readRooms());
-    };
-    window.addEventListener("storage", onStorage);
     const timer = window.setInterval(() => setNow(Date.now()), 15000);
-    return () => {
-      window.removeEventListener("storage", onStorage);
-      clearInterval(timer);
-    };
+    return () => clearInterval(timer);
   }, []);
   useEffect(() => {
     if (!toast) return;
@@ -208,20 +184,75 @@ function App() {
     if (modal) dialogRef.current?.showModal();
     else dialogRef.current?.close();
   }, [modal]);
-  function updateRoom(update: (r: Room) => Room, code = room.code) {
-    setRooms((previous) =>
-      previous.map((r) => (r.code === code ? update(r) : r)),
-    );
+  async function runAction(action: () => Promise<void>) {
+    if (pendingRef.current) return false;
+    if (loading || !connected) {
+      setError("The queue is reconnecting. Please wait a moment.");
+      setToast("The queue is reconnecting. Please wait a moment.");
+      return false;
+    }
+    pendingRef.current = true;
+    setPending(true);
+    setError("");
+    try {
+      await action();
+      return true;
+    } catch (reason) {
+      const message =
+        reason instanceof Error
+          ? reason.message
+          : "Could not complete that action.";
+      setError(message);
+      setToast(message);
+      return false;
+    } finally {
+      pendingRef.current = false;
+      setPending(false);
+    }
+  }
+  function openSettings() {
+    if (!ownedCodes.includes(room.code)) {
+      setToast("Create a room first.");
+      return;
+    }
+    setError("");
+    setModal("settings");
+  }
+  function toggleOpen() {
+    void runAction(async () => {
+      await controllers.rooms.setOpen(room.code, !room.open);
+    });
+  }
+  function callNext() {
+    void runAction(async () => {
+      await controllers.queue.callNext(room.code);
+      setToast("The next waiting student has been called.");
+    });
+  }
+  function callTopic(topicId: string) {
+    void runAction(async () => {
+      await controllers.queue.callTopic(room.code, topicId);
+      setToast("Students waiting for this topic have been called.");
+    });
   }
   function status(ids: string[], next: Student["status"]) {
-    updateRoom((r) => changeStatus(r, ids, next));
-    setToast(
-      next === "helping"
-        ? "You’re up! Students have been called to the table."
-        : "All set. Another question figured out.",
-    );
+    if (!ids[0]) return;
+    void runAction(async () => {
+      if (next === "helping") await controllers.queue.call(room.code, ids[0]);
+      else if (next === "done")
+        await controllers.queue.complete(room.code, ids[0]);
+      setToast(
+        next === "helping"
+          ? "You’re up! The student has been called."
+          : "All set. Another question figured out.",
+      );
+    });
   }
   async function copyCode() {
+    if (!ownedCodes.includes(room.code)) {
+      setToast("Create a room first.");
+      return;
+    }
     try {
       await navigator.clipboard.writeText(room.code);
       setToast("Room code copied. Share it with your students.");
@@ -263,7 +294,30 @@ function App() {
   const joinedRoom = rooms.find((r) => r.code === joined?.code);
   const currentStudent = joinedRoom?.students.find((s) => s.id === joined?.id);
   return (
-    <div className="app-shell">
+    <div
+      className="app-shell"
+      aria-busy={pending}
+      data-connection={connected ? "connected" : "disconnected"}
+    >
+      {(loading || !connected || connectionError) && (
+        <div
+          className="connection-banner"
+          role={connectionError ? "alert" : "status"}
+        >
+          {connectionError ||
+            (loading
+              ? "Connecting to your office hours…"
+              : "Connection lost. Your queue will return when the service is available.")}
+          {connectionError && (
+            <button
+              className="text-button"
+              onClick={() => window.location.reload()}
+            >
+              Reconnect
+            </button>
+          )}
+        </div>
+      )}
       {view === "round" ? (
         <RoundRoom
           key={room.code}
@@ -271,10 +325,10 @@ function App() {
           now={now}
           onDashboard={() => setView("instructor")}
           onStudentView={() => setView("student")}
-          onSettings={() => setModal("settings")}
+          onSettings={() => openSettings()}
           onCreateRoom={() => setModal("room")}
           onCopyCode={copyCode}
-          onToggleOpen={() => updateRoom((r) => ({ ...r, open: !r.open }))}
+          onToggleOpen={toggleOpen}
           onStatus={status}
         />
       ) : (
@@ -326,20 +380,24 @@ function App() {
               </button>
             </div>
             <div className="room-list">
-              {rooms.map((r) => (
-                <button
-                  key={r.code}
-                  className={r.code === activeCode ? "selected-room" : ""}
-                  onClick={() => {
-                    setActiveCode(r.code);
-                    setFilter("all");
-                    setView("instructor");
-                  }}
-                >
-                  <span className={`little-square ${r.open ? "" : "muted"}`} />
-                  <span>{r.course}</span>
-                </button>
-              ))}
+              {rooms
+                .filter((r) => ownedCodes.includes(r.code))
+                .map((r) => (
+                  <button
+                    key={r.code}
+                    className={r.code === activeCode ? "selected-room" : ""}
+                    onClick={() => {
+                      setActiveCode(r.code);
+                      setFilter("all");
+                      setView("instructor");
+                    }}
+                  >
+                    <span
+                      className={`little-square ${r.open ? "" : "muted"}`}
+                    />
+                    <span>{r.course}</span>
+                  </button>
+                ))}
             </div>
             <div className="sidebar-bottom">
               <div className="sidebar-note">
@@ -358,7 +416,7 @@ function App() {
                 <div className="profile-avatar">TA</div>
                 <div>
                   <strong>Your teaching space</strong>
-                  <span>Instructor · Local demo</span>
+                  <span>Anonymous session</span>
                 </div>
               </div>
             </div>
@@ -379,7 +437,7 @@ function App() {
                   <Circle size={15} /> Room view
                 </button>
                 <span className="demo-label">
-                  <span /> Interactive prototype
+                  <span /> {connected ? "Connected" : "Reconnecting"}
                 </span>
                 <button
                   className="button primary small-button"
@@ -406,7 +464,7 @@ function App() {
                   </div>
                   <button
                     className="button neutral"
-                    onClick={() => setModal("settings")}
+                    onClick={() => openSettings()}
                   >
                     <Settings2 size={16} /> Room settings
                   </button>
@@ -496,12 +554,7 @@ function App() {
                         </h2>
                         <p>First here, first helped. Just as it should be.</p>
                       </div>
-                      <button
-                        className="text-button"
-                        onClick={() =>
-                          updateRoom((r) => ({ ...r, open: !r.open }))
-                        }
-                      >
+                      <button className="text-button" onClick={toggleOpen}>
                         {room.open ? <Pause size={15} /> : <Play size={15} />}{" "}
                         {room.open ? "Pause queue" : "Open queue"}
                       </button>
@@ -581,14 +634,7 @@ function App() {
                                 <strong>
                                   {t.name} <span>· {students.length}</span>
                                 </strong>
-                                <button
-                                  onClick={() =>
-                                    status(
-                                      students.map((s) => s.id),
-                                      "helping",
-                                    )
-                                  }
-                                >
+                                <button onClick={() => callTopic(t.id)}>
                                   Help group <ArrowRight size={14} />
                                 </button>
                               </div>
@@ -675,7 +721,7 @@ function App() {
                           {waiting.length > 0 && (
                             <button
                               className="button neutral"
-                              onClick={() => status([waiting[0].id], "helping")}
+                              onClick={callNext}
                             >
                               Help next <ArrowRight size={14} />
                             </button>
@@ -688,7 +734,7 @@ function App() {
                         <h2>What brings you in?</h2>
                         <button
                           aria-label="Edit help topics"
-                          onClick={() => setModal("settings")}
+                          onClick={() => openSettings()}
                         >
                           <Settings2 size={17} />
                         </button>
@@ -723,7 +769,7 @@ function App() {
                       </div>
                       <button
                         className="add-topic"
-                        onClick={() => setModal("settings")}
+                        onClick={() => openSettings()}
                       >
                         <Plus size={15} /> Customize topics
                       </button>
@@ -800,20 +846,27 @@ function App() {
                         </div>
                         <button
                           className="button neutral"
+                          disabled={
+                            pending || currentStudent.status === "helping"
+                          }
                           onClick={() => {
-                            if (currentStudent.status !== "done")
-                              updateRoom(
-                                (r) => ({
-                                  ...r,
-                                  students: r.students.filter(
-                                    (s) => s.id !== currentStudent.id,
-                                  ),
-                                }),
+                            if (currentStudent.status === "done") {
+                              setJoined(null);
+                              setStudentRoom(null);
+                              setError("");
+                              return;
+                            }
+                            void runAction(async () => {
+                              await controllers.queue.leave(
                                 joinedRoom.code,
+                                currentStudent.id,
                               );
-                            setJoined(null);
-                            setStudentRoom(null);
-                            setError("");
+                              setJoined(null);
+                              setStudentRoom(null);
+                              setToast(
+                                "You left the queue. Your request was removed from the active line.",
+                              );
+                            });
                           }}
                         >
                           {currentStudent.status === "done" ? (
@@ -832,26 +885,19 @@ function App() {
                         onSubmit={(e) => {
                           e.preventDefault();
                           const data = new FormData(e.currentTarget);
-                          const s: Student = {
-                            id: crypto.randomUUID(),
-                            name: String(data.get("name") || ""),
-                            topicId: String(data.get("topic") || ""),
-                            question: String(data.get("question") || "").trim(),
-                            joinedAt: Date.now(),
-                            status: "waiting",
-                            avatar: { ...avatar },
-                          };
-                          try {
-                            const latest = rooms.find(
-                              (r) => r.code === selectedStudentRoom.code,
-                            )!;
-                            const next = joinRoom(latest, s);
-                            updateRoom(() => next, next.code);
-                            setJoined({ code: next.code, id: s.id });
+                          void runAction(async () => {
+                            const result = await controllers.queue.join(
+                              selectedStudentRoom.code,
+                              {
+                                name: String(data.get("name") || ""),
+                                topicId: String(data.get("topic") || ""),
+                                question: String(data.get("question") || ""),
+                                avatar: { ...avatar },
+                              },
+                            );
+                            setJoined({ code: result.code, id: result.ids[0] });
                             setError("");
-                          } catch (err) {
-                            setError((err as Error).message);
-                          }
+                          });
                         }}
                       >
                         <button
@@ -896,10 +942,10 @@ function App() {
                           </div>
                         </fieldset>
                         <label>
-                          A little more context{" "}
-                          <span className="optional">(optional)</span>
+                          Your question
                           <textarea
                             name="question"
+                            required
                             maxLength={300}
                             rows={3}
                             placeholder="Where are you getting stuck?"
@@ -917,7 +963,7 @@ function App() {
                         )}
                         <button
                           className="button primary full-button"
-                          disabled={!selectedStudentRoom.open}
+                          disabled={pending || !selectedStudentRoom.open}
                         >
                           Take a seat <ArrowRight size={17} />
                         </button>
@@ -926,17 +972,11 @@ function App() {
                       <form
                         onSubmit={(e) => {
                           e.preventDefault();
-                          const found = rooms.find(
-                            (r) => r.code === joinCode.trim().toUpperCase(),
-                          );
-                          if (!found) {
-                            setError(
-                              "We couldn’t find that room in this browser. Check the code and try again.",
-                            );
-                            return;
-                          }
-                          setStudentRoom(found.code);
-                          setError("");
+                          void runAction(async () => {
+                            const found = await backend.lookup(joinCode);
+                            setStudentRoom(found.code);
+                            setError("");
+                          });
                         }}
                       >
                         <span className="student-door">
@@ -987,10 +1027,10 @@ function App() {
                       We’ll figure out the rest together.
                     </p>
                     <div className="local-notice">
-                      <span className="status-dot" /> Local prototype · Rooms
-                      work in this browser.
+                      <span className="status-dot" /> Your room updates live.
                       <br />
-                      Cross-device joining will need a backend.
+                      Your question is shared with your host, not other
+                      students.
                     </div>
                   </div>
                 </div>
@@ -1030,19 +1070,18 @@ function App() {
             onSubmit={(e) => {
               e.preventDefault();
               const data = new FormData(e.currentTarget);
-              const course = String(data.get("course")).trim();
-              const title = String(data.get("title")).trim();
-              if (!course || !title) return;
-              let next = createRoom(title, course);
-              while (rooms.some((r) => r.code === next.code))
-                next = createRoom(title, course);
-              setRooms((r) => [...r, next]);
-              setActiveCode(next.code);
-              setFilter("all");
-              setSearch("");
-              setView("instructor");
-              setModal(null);
-              setToast("Your room is ready. Share the code to get started.");
+              void runAction(async () => {
+                const result = await controllers.rooms.create({
+                  course: String(data.get("course") || ""),
+                  title: String(data.get("title") || ""),
+                });
+                setActiveCode(result.code);
+                setFilter("all");
+                setSearch("");
+                setView("instructor");
+                setModal(null);
+                setToast("Your room is ready. Share the code to get started.");
+              });
             }}
           >
             <span className="eyebrow">MAKE SOME ROOM</span>
@@ -1066,7 +1105,15 @@ function App() {
                 defaultValue="Let’s figure it out, together."
               />
             </label>
-            <button className="button primary full-button">
+            {error && (
+              <p role="alert" className="form-error">
+                {error}
+              </p>
+            )}
+            <button
+              className="button primary full-button"
+              disabled={pending || loading || !connected}
+            >
               Create room <Plus size={16} />
             </button>
           </form>
@@ -1075,11 +1122,15 @@ function App() {
           <SettingsForm
             room={room}
             onSave={(next) => {
-              updateRoom(() => next);
-              setModal(null);
-              setToast("Room settings saved.");
-              setFilter("all");
+              void runAction(async () => {
+                await controllers.rooms.save(room.code, next, next.topics);
+                setModal(null);
+                setToast("Room settings saved.");
+                setFilter("all");
+              });
             }}
+            error={error}
+            pending={pending}
           />
         )}
         {modal === "about" && (
@@ -1097,11 +1148,12 @@ function App() {
               finishes their visit.
             </p>
             <div className="about-note">
-              <strong>This is a local classroom prototype.</strong>
+              <strong>A shared office-hours queue.</strong>
               <p>
-                Sample students are included. Data is saved in this browser and
-                updates across its tabs. A backend and instructor sign-in are
-                needed for real sessions across different devices.
+                Students join the same room from their own browsers. Your
+                anonymous browser identity keeps access to your rooms and
+                ticket. Clearing browser data removes that identity; keep this
+                browser for your session.
               </p>
             </div>
             <button
@@ -1119,9 +1171,13 @@ function App() {
 function SettingsForm({
   room,
   onSave,
+  error,
+  pending,
 }: {
   room: Room;
   onSave: (room: Room) => void;
+  error: string;
+  pending: boolean;
 }) {
   const [topics, setTopics] = useState(room.topics.map((t) => ({ ...t })));
   const [topicName, setTopicName] = useState("");
@@ -1132,7 +1188,7 @@ function SettingsForm({
         const data = new FormData(e.currentTarget);
         const course = String(data.get("course")).trim();
         const title = String(data.get("title")).trim();
-        if (course && title) onSave({ ...room, course, title, topics });
+        onSave({ ...room, course, title, topics });
       }}
     >
       <span className="eyebrow">MAKE IT YOURS</span>
@@ -1154,7 +1210,7 @@ function SettingsForm({
       <div className="editable-topics">
         {topics.map((t) => {
           const used = room.students.some(
-            (s) => s.topicId === t.id && s.status !== "done",
+            (s) => s.topicId === t.id && isActive(s),
           );
           return (
             <div key={t.id}>
@@ -1210,15 +1266,35 @@ function SettingsForm({
       <p className="form-hint">
         Up to 8 topics. Topics with waiting students stay available.
       </p>
-      <button className="button primary full-button">
+      {error && (
+        <p role="alert" className="form-error">
+          {error}
+        </p>
+      )}
+      <button className="button primary full-button" disabled={pending}>
         Save changes <Check size={16} />
       </button>
     </form>
   );
 }
 
-createRoot(document.getElementById("root")!).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>,
-);
+const root = createRoot(document.getElementById("root")!);
+try {
+  const backend = createFirebaseBackend(readBackendConfig(import.meta.env));
+  root.render(
+    <React.StrictMode>
+      <App backend={backend} />
+    </React.StrictMode>,
+  );
+} catch (reason) {
+  root.render(
+    <main className="setup-error">
+      <h1>Could not connect to office hours</h1>
+      <p role="alert">
+        {reason instanceof Error
+          ? reason.message
+          : "Check the application configuration."}
+      </p>
+    </main>,
+  );
+}

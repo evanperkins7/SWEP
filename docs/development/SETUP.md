@@ -1,11 +1,13 @@
 # Development setup
 
-Use Node.js 24 and npm 10 or newer. The lockfile is committed; install with `npm ci` rather than regenerating it. Copy `.env.example` to `.env.local` for the forthcoming shared emulator mode. All example values use a `demo-` Firebase project so local testing cannot silently contact a production database.
+Use Node.js 24 and npm 10+. Install the locked root/functions workspace with `npm ci`. Configuration defaults to the isolated `demo-table` project; `.env.example` documents optional overrides and explicit production configuration.
 
-Run `npm run check` for lint, formatting, TypeScript, unit tests, and the production build. `npm run format` applies the repository formatting. `npm run dev` starts the Vite frontend; the backend emulator instructions are added with B04.
+The [README](../../README.md) gives the complete two-terminal local workflow: `npm run emulators`, then `npm run dev`. Java 21+ is needed for the database emulator. Check `java -version` and fix JAVA_HOME/PATH if an obsolete launcher takes precedence.
 
-The emulator suite needs Java 21 or newer. Ensure `java -version` reaches that JDK and set `JAVA_HOME`/PATH when an older system Java takes precedence. Browser tests use Playwright; `npx playwright install chromium` installs its browser. CI uses a fresh install on Windows and Linux.
+`npm run check` runs lint, formatting, TypeScript, unit/controller tests, and both builds. `npm run test:integration` starts an isolated real auth/database/functions suite around backend checks. `npm run test:e2e` starts those services around Playwright and a Vite frontend. Their ports must be free; stop manually started services first.
 
-The current B02 frontend is still the local-only prototype. Selecting emulator settings does not yet create shared behavior until the persistence and UI branches land. Production configuration and deployment require a separately provisioned Firebase project; no production deployment is performed by installing or testing.
+Install the test browser with `npx playwright install chromium`. To use an installed Chrome locally, set PLAYWRIGHT_CHANNEL=chrome. CI runs clean installs on Windows/Linux and backend/browser checks on Linux, retaining reports and traces. Browser emulation does not establish actual-device compatibility.
 
-If npm reports a certificate error on a managed Windows computer, use the organization's trusted certificate configuration. On Node 24, `NODE_OPTIONS=--use-system-ca` can use the system trust store. Do not disable TLS verification or commit credentials.
+Production provisioning and deployment need a separately configured project. Build/test commands do not deploy anything. Anonymous identity is persistent in a normal browser profile; clearing browser data loses its authority. Ticket-reference recovery is tracked in the student lifecycle branch.
+
+If npm reports a certificate error on a managed Windows computer, use the organization's trusted certificate configuration. On Node 24, NODE_OPTIONS=--use-system-ca can use the system trust store. Do not disable TLS verification or commit credentials.
