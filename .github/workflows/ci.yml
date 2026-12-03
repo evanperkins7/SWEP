@@ -46,3 +46,28 @@ jobs:
           name: backend-integration-results
           path: test-results/
           if-no-files-found: ignore
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+        env:
+          FIREBASE_CLI_DISABLE_USAGE_REPORTING: "true"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-acceptance-results
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
