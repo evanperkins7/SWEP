@@ -1,0 +1,26 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "hosts": {
+      "$uid": {
+        "rooms": {
+          ".read": "auth != null && auth.uid === $uid"
+        }
+      }
+    },
+    "rooms": {
+      "$code": {
+        ".read": "auth != null && auth.uid === data.child('ownerId').val()",
+        "public": {
+          ".read": "auth != null"
+        },
+        "requests": {
+          "$id": {
+            ".read": "auth != null && auth.uid === data.child('studentId').val()"
+          }
+        }
+      }
+    }
+  }
+}
