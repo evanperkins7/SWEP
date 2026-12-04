@@ -776,15 +776,16 @@ function App({ backend }: { backend: SharedBackend }) {
                             <br />
                             Invite the next student over.
                           </p>
-                          {waiting.length > 0 && (
-                            <button
-                              className="button neutral"
-                              onClick={callNext}
-                            >
-                              Help next <ArrowRight size={14} />
-                            </button>
-                          )}
                         </div>
+                      )}
+                      {waiting.length > 0 && (
+                        <button
+                          className="button neutral"
+                          onClick={callNext}
+                          disabled={pending}
+                        >
+                          Help next <ArrowRight size={14} />
+                        </button>
                       )}
                     </section>
                     <section className="topics-panel">

@@ -98,6 +98,15 @@ export function topics(value: unknown): Topic[] {
 }
 export function joinDetails(value: unknown): JoinDetails {
   const data = object(value);
+  if (
+    ["status", "studentId", "joinedAt", "sequence", "id"].some((key) =>
+      Object.hasOwn(data, key),
+    )
+  )
+    throw new QueueError(
+      "invalid-argument",
+      "Ticket identity, order and status are assigned by the queue.",
+    );
   const avatar =
     data.avatar &&
     typeof data.avatar === "object" &&

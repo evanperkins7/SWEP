@@ -8,6 +8,12 @@ import { createFirebaseBackend } from "../../src/backend/firebase.ts";
 import type { SharedBackend } from "../../src/backend/firebase.ts";
 import type { Room } from "../../src/domain/types.ts";
 import { readBackendConfig } from "../../src/config.ts";
+import {
+  initializeApp as initializeAdmin,
+  deleteApp as deleteAdmin,
+} from "firebase-admin/app";
+import { getDatabase as adminDatabase } from "firebase-admin/database";
+import { roomCodeCandidate } from "../../functions/repository.ts";
 
 if (
   !process.env.FIREBASE_AUTH_EMULATOR_HOST ||
@@ -308,4 +314,133 @@ test("a group and next claim each ticket once, and completion can be safely repl
     (await host.execute(code, op(), { action: "callNext" })).ids,
     later.ids,
   );
+});
+
+test("closing arrivals concurrently with a join preserves the committed result", async () => {
+  const code = await create();
+  const [, admission] = await Promise.all([
+    host.execute(code, op(), { action: "setOpen", open: false }),
+    alice
+      .execute(code, op(), { action: "join", student: student("Alice") })
+      .then(
+        (r) => r.ids,
+        (error: Error) => {
+          assert.match(error.message, /closed/);
+          return [];
+        },
+      ),
+  ]);
+  const room = await host.lookup(code);
+  assert.equal(room.open, false);
+  assert.deepEqual(
+    room.students.map((s) => s.id),
+    admission,
+  );
+  await assert.rejects(
+    bob.execute(code, op(), { action: "join", student: student("Bob") }),
+    /closed/,
+  );
+});
+
+test("saving metadata during join, call and completion retains every committed field", async () => {
+  const code = await create();
+  const topics = (await host.lookup(code)).topics;
+  const save = (title: string) =>
+    host.execute(code, op(), {
+      action: "settings",
+      course: "Concurrent editing",
+      title,
+      topics,
+    });
+  const [joined] = await Promise.all([
+    alice.execute(code, op(), { action: "join", student: student("Alice") }),
+    save("Arriving"),
+  ]);
+  await Promise.all([
+    host.execute(code, op(), { action: "callNext" }),
+    save("Helping"),
+  ]);
+  await Promise.all([
+    host.execute(code, op(), { action: "complete", id: joined.ids[0] }),
+    save("Finished"),
+  ]);
+  const room = await roomUntil(
+    host,
+    code,
+    (r) => r.title === "Finished" && r.students[0]?.status === "done",
+  );
+  assert.equal(room.students[0].question, "A private question from Alice");
+  assert.equal(room.students[0].sequence, 1);
+});
+
+test("duplicate display names keep distinct tickets and a later arrival misses a completed group call", async () => {
+  const code = await create();
+  const a = await alice.execute(code, op(), {
+    action: "join",
+    student: student("Sam"),
+  });
+  const called = await host.execute(code, op(), {
+    action: "callTopic",
+    topicId: "concept",
+  });
+  const b = await bob.execute(code, op(), {
+    action: "join",
+    student: student("Sam"),
+  });
+  assert.deepEqual(called.ids, a.ids);
+  assert.notDeepEqual(b.ids, a.ids);
+  const room = await host.lookup(code);
+  assert.deepEqual(
+    room.students.map((s) => [s.name, s.status]),
+    [
+      ["Sam", "helping"],
+      ["Sam", "waiting"],
+    ],
+  );
+  await assert.rejects(
+    alice.execute(code, op(), { action: "leave", id: b.ids[0] }),
+    /another student's ticket/,
+  );
+});
+
+test("occupied room codes are preserved and creation stops after ten collisions", async () => {
+  assert.equal(process.env.FIREBASE_DATABASE_EMULATOR_HOST, "127.0.0.1:9000");
+  const app = initializeAdmin(
+    { projectId: "demo-table", databaseURL: config.firebase.databaseURL },
+    "collision-fixture",
+  );
+  try {
+    const db = adminDatabase(app);
+    const uid = await host.ready;
+    for (const count of [1, 10]) {
+      const creation = op();
+      const candidates = Array.from({ length: count }, (_, attempt) =>
+        roomCodeCandidate(uid, creation, attempt),
+      );
+      for (const code of candidates) {
+        const reserved = await db
+          .ref("rooms/" + code)
+          .transaction((current) =>
+            current
+              ? undefined
+              : { ownerId: "prior-host", creationId: "prior-creation" },
+          );
+        assert.ok(reserved.committed);
+      }
+      const pending = host.create(
+        { course: "Another room", title: "Welcome" },
+        creation,
+      );
+      if (count === 1)
+        assert.equal((await pending).code, roomCodeCandidate(uid, creation, 1));
+      else await assert.rejects(pending, /unique room code/);
+      for (const code of candidates)
+        assert.equal(
+          (await db.ref("rooms/" + code + "/ownerId").get()).val(),
+          "prior-host",
+        );
+    }
+  } finally {
+    await deleteAdmin(app);
+  }
 });
