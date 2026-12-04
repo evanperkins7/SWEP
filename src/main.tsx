@@ -403,6 +403,18 @@ function App({ backend }: { backend: SharedBackend }) {
           )}
         </div>
       )}
+      {view !== "student" &&
+        connected &&
+        !loading &&
+        !connectionError &&
+        activeCode &&
+        !ownedCodes.includes(activeCode) &&
+        ownedCodes.length === 0 && (
+          <div className="connection-banner" role="status">
+            Your saved room is unavailable to this browser identity. Return to
+            the original host profile or create a new room.
+          </div>
+        )}
       {view === "round" ? (
         <RoundRoom
           key={room.code}

@@ -21,7 +21,9 @@
     "test:e2e:run": "playwright test",
     "test:e2e": "npm run build:functions && firebase emulators:exec --project demo-table --only auth,database,functions \"npm run test:e2e:run\"",
     "test:compat": "npm run build:functions && firebase emulators:exec --project demo-table --only auth,database,functions \"playwright test --config playwright.compat.config.ts\"",
-    "test:latency": "npm run build && firebase emulators:exec --project demo-table --only auth,database,functions \"playwright test --config playwright.evaluation.config.ts\""
+    "test:latency": "npm run build && firebase emulators:exec --project demo-table --only auth,database,functions \"playwright test --config playwright.evaluation.config.ts\"",
+    "test:restart": "npm run build:functions && node scripts/check-restart.mjs",
+    "test:restart:browser": "playwright test --config playwright.restart.config.ts"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.0",
