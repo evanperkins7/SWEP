@@ -54,6 +54,11 @@
     "node": ">=24 <25",
     "npm": ">=10"
   },
+  "overrides": {
+    "@firebase/firestore": {
+      "@grpc/grpc-js": "1.14.7"
+    }
+  },
   "workspaces": [
     "functions"
   ]

@@ -18,7 +18,7 @@ P2 is the source of truth. Implementation starts from planning commit `1814d71` 
 | B12 nonfunctional evaluation | Measured on local services | Two cold-start timings missed 2 s. All 900 warm observations passed. Persistent browser profiles recovered the room and ticket. Importing an emulator export restored the records and invalidated prior anonymous sessions. See [timings](evaluation/PERFORMANCE.md) and [recovery](evaluation/RECOVERY.md). |
 | B13 outside users | Protocol ready, zero recorded participants | The [five-task session guide](evaluation/OUTSIDE_USERS.md) includes consent, observation, triage and retest fields. Actual outside-team findings remain outstanding. |
 | B14 guides and developer docs | Published for the candidate | The [student guide](guides/STUDENT.md), [host manual](guides/HOST.md) and [maintainer guide](development/MAINTAINER.md) cover the seven use cases, local setup, change workflow and deployment. |
-| B15 review and release candidate | Pending teammate review | |
+| B15 review and release candidate | Fresh-clone suites passed, teammate review pending | [Candidate results](evaluation/CANDIDATE.md) record 22 unit/controller, 11 backend, 20 browser, six compatibility cases and two restart phases. [Code review](evaluation/CODE_REVIEW.md) links findings and fixes. |
 | B16 demo and submission | Pending deadline and rehearsal | |
 
 Human inputs still needed later: submission deadline, teammate review, outside-user participation, and production Firebase project access if an online deployment is requested. These do not block the local shared implementation and emulator tests.

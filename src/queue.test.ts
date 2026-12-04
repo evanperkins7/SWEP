@@ -1,37 +1,65 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { demoRoom, waitingStudents, changeStatus, joinRoom } from "./queue.ts";
 import { defaultAvatar, normalizeAvatar } from "./avatar.ts";
-test("custom characters survive joining, storage, and the help lifecycle", () => {
-  const room = demoRoom();
+import { applyCommand, createRecord } from "./domain/room.ts";
+import { command } from "./domain/validation.ts";
+import type { RoomRecord, QueueCommand } from "./domain/types.ts";
+import { waitingStudents } from "./queue.ts";
+
+const empty = () =>
+  createRecord(
+    "ABC234",
+    "host",
+    "created",
+    { course: "Office hours", title: "Welcome" },
+    1,
+  );
+const apply = (
+  room: RoomRecord,
+  actor: string,
+  id: string,
+  input: QueueCommand,
+) => applyCommand(room, actor, id, input, 10).record;
+function join(
+  room: RoomRecord,
+  id: string,
+  topicId = "concept",
+  avatar = defaultAvatar,
+) {
+  return apply(
+    room,
+    id,
+    id,
+    command({
+      action: "join",
+      student: { name: id, question: "A question", topicId, avatar },
+    }),
+  );
+}
+const view = (room: RoomRecord) => ({
+  ...room,
+  students: Object.values(room.requests || {}),
+});
+
+test("custom characters survive persistence and completion through the shared domain", () => {
   const avatar = {
     ...defaultAvatar,
     hairStyle: "bun" as const,
     eyeColor: "#53819a" as const,
     outfit: "overalls" as const,
   };
-  const joined = joinRoom(room, {
-    ...room.students[0],
-    id: "avatar-student",
-    joinedAt: Date.now(),
-    avatar,
+  const restored: RoomRecord = JSON.parse(
+    JSON.stringify(join(empty(), "ada", "concept", avatar)),
+  );
+  const called = apply(restored, "host", "call", { action: "callNext" });
+  const finished = apply(called, "host", "finish", {
+    action: "complete",
+    id: "ada",
   });
-  const restored = JSON.parse(JSON.stringify(joined));
-  const finished = changeStatus(
-    changeStatus(restored, ["avatar-student"], "helping"),
-    ["avatar-student"],
-    "done",
-  );
-  assert.deepEqual(
-    finished.students.find((s) => s.id === "avatar-student")?.avatar,
-    avatar,
-  );
-  assert.equal(
-    waitingStudents(finished).some((s) => s.id === "avatar-student"),
-    false,
-  );
+  assert.deepEqual(finished.requests?.ada.avatar, avatar);
+  assert.deepEqual(waitingStudents(view(finished)), []);
 });
-test("legacy and incomplete characters get valid defaults", () => {
+test("legacy and incomplete characters receive valid defaults", () => {
   assert.deepEqual(normalizeAvatar(), defaultAvatar);
   assert.deepEqual(normalizeAvatar({ hairStyle: "long" }), {
     ...defaultAvatar,
@@ -42,42 +70,37 @@ test("legacy and incomplete characters get valid defaults", () => {
     defaultAvatar.hairStyle,
   );
 });
-test("queue preserves arrival order when students are grouped and helped", () => {
-  const room = demoRoom();
-  const first = waitingStudents(room)[0];
-  const grouped = changeStatus(
-    room,
-    room.students.filter((s) => s.topicId === first.topicId).map((s) => s.id),
-    "helping",
+test("the visible waiting list preserves the server order after a group call", () => {
+  const room = join(join(join(empty(), "a", "debug"), "b"), "c", "debug");
+  const group = apply(room, "host", "group", {
+    action: "callTopic",
+    topicId: "debug",
+  });
+  assert.deepEqual(
+    waitingStudents(view(group)).map((s) => s.id),
+    ["b"],
   );
-  assert.equal(waitingStudents(grouped)[0].name, "Jamie Chen");
-  assert.equal(
-    grouped.students.filter(
-      (s) => s.topicId === first.topicId && s.status === "helping",
-    ).length,
-    2,
-  );
-  assert.equal(room.students[0].status, "waiting");
+  assert.equal(room.requests?.a.status, "waiting");
 });
-test("paused rooms and missing topics cannot accept students", () => {
-  const room = demoRoom();
-  const student = { ...room.students[0], id: "new" };
-  assert.throws(() => joinRoom({ ...room, open: false }, student), /paused/);
+test("paused rooms and absent topics refuse a new request", () => {
+  const room = empty();
+  assert.throws(() => join({ ...room, open: false }, "x"), /closed/);
+  assert.throws(() => join(room, "x", "missing"), /available topic/);
+});
+test("a waiting student must be called before completion and cannot be recalled afterward", () => {
+  const room = join(empty(), "a");
   assert.throws(
-    () => joinRoom(room, { ...student, topicId: "missing" }),
-    /topic/,
+    () => apply(room, "host", "early", { action: "complete", id: "a" }),
+    /Call the student/,
   );
-  assert.equal(
-    waitingStudents(joinRoom(room, { ...student, joinedAt: Date.now() })).at(-1)
-      ?.id,
-    "new",
+  const finished = apply(
+    apply(room, "host", "call", { action: "callNext" }),
+    "host",
+    "finish",
+    { action: "complete", id: "a" },
   );
-});
-test("completed students leave the active queue and cannot be accidentally recalled", () => {
-  const room = changeStatus(demoRoom(), ["1"], "done");
-  assert.equal(
-    waitingStudents(room).some((s) => s.id === "1"),
-    false,
+  assert.throws(
+    () => apply(finished, "host", "again", { action: "call", id: "a" }),
+    /no longer waiting/,
   );
-  assert.equal(changeStatus(room, ["1"], "helping").students[0].status, "done");
 });
