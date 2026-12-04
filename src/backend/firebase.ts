@@ -106,6 +106,7 @@ export function createFirebaseBackend(config: BackendConfig, name = "table") {
     ...gateway,
     ready,
     mode: config.mode,
+    projectId: config.firebase.projectId,
     async lookup(code: string) {
       await ready;
       const snapshot = await get(
