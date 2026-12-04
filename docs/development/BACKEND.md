@@ -12,7 +12,7 @@ Creation uses deterministic candidate codes derived from the authenticated ident
 
 1. Use Node 24, npm 10+, and Java 21+. Run `npm ci` at the repository root; the functions package is an npm workspace.
 2. Run `npm run emulators`. Authentication uses port 9099, database 9000, and callable functions 5001, bound to loopback by default. No Firebase login or paid project is needed.
-3. In another terminal run `npm run dev`. Shared UI integration follows the room/ticket branches.
+3. In another terminal run `npm run dev`. Open one host profile and a separate student profile at the same URL.
 4. Run `npm run test:integration` with the emulator ports free. It builds the functions and starts/stops the suite around independent-client permission, lifecycle, and race tests.
 
 Use a `demo-` project for emulators. Never point integration tests at production. The runner refuses to start without emulator environment variables. Java must resolve to a real JDK; an obsolete launcher alias can fail or hang before the emulator starts.

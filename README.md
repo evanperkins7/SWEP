@@ -23,7 +23,7 @@ In a second terminal in the same directory:
 npm run dev
 ```
 
-Open the address Vite prints. Keep both terminals running. The backend uses loopback ports 9099, 9000, and 5001. For a reusable development room, start with `npm run emulators:saved` and stop it with Ctrl+C so Firebase exports the classroom into the ignored `.firebase/classroom` directory. Restart with the same command and browser profile. Automated tests always start fresh.
+Open the address Vite prints. Keep both terminals running. The backend uses loopback ports 9099, 9000 and 5001. For a live demo, keep the emulators running through the session. The same browser profile can close and reopen the app. The optional `npm run emulators:saved` exports classroom records into the ignored `.firebase/classroom` directory on a graceful stop. Importing that snapshot with the locked Auth emulator invalidates previous anonymous sessions. Start a new room for the next demonstration.
 
 `.env.example` documents configuration. Defaults already select the isolated `demo-table` emulator project. Production mode must be selected explicitly and rejects missing public Firebase project settings.
 
@@ -45,18 +45,21 @@ Anonymous identity is stored by Firebase in the browser. A room code permits par
 ```sh
 npm run check
 npm run test:integration
-npx playwright install chromium
+npx playwright install chromium firefox webkit
 npm run test:e2e
+npm run test:compat
 ```
 
-Stop a manually running emulator suite before running integration/browser commands; those commands start and stop their own isolated emulators. Browser tests use independent contexts. To use installed Chrome locally instead of downloaded Chromium, set `PLAYWRIGHT_CHANNEL=chrome` in the shell. CI installs Chromium and retains test reports and failure traces.
+Stop a manually running emulator suite before running integration or browser commands. Run those commands one at a time. Each starts its own services. To use installed Chrome locally, set `PLAYWRIGHT_CHANNEL=chrome` in the shell. The compatibility suite also needs the Playwright builds of Firefox and WebKit. CI retains test reports and failure traces.
 
-`npm run build` builds the frontend and managed functions. `npm run format` applies formatting. [Backend setup](docs/development/BACKEND.md) explains data ownership and local services; [domain modules](docs/development/DOMAIN.md) explains queue rules.
+For the extended evaluation, run `npm run test:restart` to exercise persistent browser profiles and an emulator snapshot import. Run `npm run test:latency` to measure action-to-render time at classroom sizes of 10, 25 and 50. The latter takes several minutes.
+
+`npm run build` builds the frontend and managed functions. `npm run format` applies formatting. See the [student guide](docs/guides/STUDENT.md), [host manual](docs/guides/HOST.md) and [maintainer guide](docs/development/MAINTAINER.md).
 
 ## Delivery status
 
 See [implementation status](docs/IMPLEMENTATION_STATUS.md), [requirements reconciliation](docs/requirements/P1_P2_RECONCILIATION.md), and [the branch roadmap](docs/PROJECT_COMPLETION_PLAN.md).
 
-The integration branch restores the selected host room and the student's ticket after refresh or reopening in the same browser profile. Lost storage or a different identity produces a recovery prompt. Evaluation of cold starts, production hosting, real devices and outside users is tracked in the implementation status.
+The [acceptance results](docs/evaluation/ACCEPTANCE.md) cover the host and student workflows. The [timing report](docs/evaluation/PERFORMANCE.md) includes both cold-start misses and all 900 warm observations. Physical devices, a production classroom and outside-team sessions remain open.
 
 The first room starts empty. Illustrations are original SVG pixel art. The build bundles DM Sans and Space Grotesk with their licenses in `public/licenses/`.

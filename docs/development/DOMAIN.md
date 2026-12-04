@@ -6,6 +6,6 @@
 
 `room.ts` applies commands to immutable room snapshots. A repository transaction must call this function against the current stored room. It enforces host authority, Waiting-only leave/call, Helping-only completion, active-ticket uniqueness, operation replay, stable sequence ordering, all-matching topic calls, and topic-reference validity.
 
-`controllers.ts` presents use-case operations over a command gateway, so UI handlers do not construct stored room snapshots. The in-memory gateway used in controller tests is a test adapter. B04 adds the real Firebase adapter and emulator policy/race checks; pure tests alone do not establish database atomicity.
+`controllers.ts` presents use-case operations over a command gateway. UI handlers use the browser Firebase adapter in `src/backend/firebase.ts`. The controller tests use an in-memory gateway. The emulator suite tests access rules and races against independent identities.
 
-The legacy prototype helpers remain until shared UI integration. Their old local-storage implementation is not the P2 backend. Existing avatar tests stay in place.
+The [maintainer guide](MAINTAINER.md) follows a command through the repository, database transaction and subscriptions back to the host and student.
