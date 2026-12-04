@@ -20,12 +20,53 @@ export function createControllers(
   gateway: CommandGateway,
   nextId: () => string = () => crypto.randomUUID(),
 ) {
-  const run = (code: string, input: unknown) =>
-    gateway.execute(roomCode(code), nextId(), command(input));
+  // If the server committed but its reply was lost, asking again must read
+  // that receipt even for a non-idempotent action such as "call next".
+  const uncertain = new Map<string, string>();
+  async function send<T>(key: string, invoke: (id: string) => Promise<T>) {
+    const id = uncertain.get(key) || nextId();
+    for (let attempt = 0; ; attempt++) {
+      try {
+        const result = await invoke(id);
+        uncertain.delete(key);
+        return result;
+      } catch (error) {
+        const code =
+          error instanceof Error && "code" in error ? error.code : "";
+        if (
+          ![
+            "functions/unavailable",
+            "functions/internal",
+            "functions/deadline-exceeded",
+          ].includes(String(code))
+        ) {
+          uncertain.delete(key);
+          throw error;
+        }
+        uncertain.set(key, id);
+        if (attempt > 0)
+          throw new Error(
+            "The service could not confirm this action. Check the queue and retry the same action to recover its result.",
+            { cause: error },
+          );
+      }
+    }
+  }
+  const run = (rawCode: string, input: unknown) => {
+    const code = roomCode(rawCode);
+    const parsed = command(input);
+    return send(JSON.stringify([code, parsed]), (id) =>
+      gateway.execute(code, id, parsed),
+    );
+  };
   return {
     rooms: {
-      create: (details: RoomDetails) =>
-        gateway.create(roomDetails(details), nextId()),
+      create: (details: RoomDetails) => {
+        const parsed = roomDetails(details);
+        return send(JSON.stringify(["create", parsed]), (id) =>
+          gateway.create(parsed, id),
+        );
+      },
       save: (code: string, details: RoomDetails, topics: Topic[]) =>
         run(code, { action: "settings", ...details, topics }),
       setOpen: (code: string, open: boolean) =>
