@@ -9,7 +9,11 @@ import type {
 } from "../src/domain/types.ts";
 import { QueueError } from "../src/domain/validation.ts";
 
-function codeFor(actor: string, operation: string, attempt: number) {
+export function roomCodeCandidate(
+  actor: string,
+  operation: string,
+  attempt: number,
+) {
   const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   const bytes = createHash("sha256")
     .update(actor + ":" + operation + ":" + attempt)
@@ -49,7 +53,7 @@ export class FirebaseRoomRepository {
   }
   async create(actor: string, operation: string, details: RoomDetails) {
     for (let attempt = 0; attempt < 10; attempt++) {
-      const code = codeFor(actor, operation, attempt);
+      const code = roomCodeCandidate(actor, operation, attempt);
       const reference = this.database.ref("rooms/" + code);
       const result = await reference.transaction(
         (raw) => {
