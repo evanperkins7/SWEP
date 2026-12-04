@@ -220,5 +220,13 @@ test("validation rejects unsafe paths, empty questions, duplicate topics, and in
     /unique/,
   );
   assert.throws(() => command(null), /object/);
+  assert.throws(
+    () => joinDetails({ ...student(), status: "helping" }),
+    /assigned by the queue/,
+  );
+  assert.throws(
+    () => joinDetails({ ...student(), name: "A".repeat(61) }),
+    /at most 60/,
+  );
   assert.equal(joinDetails({ ...student(), name: " Ada " }).name, "Ada");
 });
