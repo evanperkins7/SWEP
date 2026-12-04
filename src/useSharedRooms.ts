@@ -5,10 +5,15 @@ import type { TicketReference } from "./session.ts";
 
 export function useSharedRooms(
   backend: SharedBackend,
+  activeCode: string | null,
   studentCode: string | null,
   joined: TicketReference | null,
 ) {
-  const [records, setRecords] = useState<Record<string, Room>>({});
+  const [hostRoom, setHostRoom] = useState<Room | null>(null);
+  const [publicRoom, setPublicRoom] = useState<Room | null>(null);
+  const [summaries, setSummaries] = useState<
+    Record<string, Pick<Room, "course" | "open">>
+  >({});
   const [ownedCodes, setOwnedCodes] = useState<string[]>([]);
   const [ticket, setTicket] = useState<Student | null>(null);
   const [ticketIssue, setTicketIssue] = useState("");
@@ -35,41 +40,33 @@ export function useSharedRooms(
   }, [backend]);
   useEffect(() => {
     const stops = ownedCodes.map((code) =>
-      backend.watchRoom(
+      backend.watchRoomSummary(
         code,
-        true,
-        (room) => {
-          setRecords((previous) => {
-            const next = { ...previous };
-            if (room) next[code] = room;
-            else delete next[code];
-            return next;
-          });
+        (update) => {
+          setSummaries((prev) => ({
+            ...prev,
+            [code]: {
+              ...(prev[code] ?? { course: code, open: false }),
+              ...update,
+            },
+          }));
         },
         report,
       ),
     );
-    return () => {
-      for (const stop of stops) stop();
-    };
+    return () => stops.forEach((stop) => stop());
   }, [backend, ownKey]);
   useEffect(() => {
-    const code = joined?.code || studentCode;
-    if (!code || ownedCodes.includes(code)) return;
-    return backend.watchRoom(
-      code,
-      false,
-      (room) => {
-        setRecords((previous) => {
-          const next = { ...previous };
-          if (room) next[code] = room;
-          else delete next[code];
-          return next;
-        });
-      },
-      report,
-    );
-  }, [backend, studentCode, joined?.code, ownKey]);
+    setHostRoom(null);
+    if (!activeCode || !ownedCodes.includes(activeCode)) return;
+    return backend.watchRoom(activeCode, true, setHostRoom, report);
+  }, [backend, activeCode, ownKey]);
+  const publicCode = joined?.code || studentCode;
+  useEffect(() => {
+    setPublicRoom(null);
+    if (!publicCode) return;
+    return backend.watchRoom(publicCode, false, setPublicRoom, report);
+  }, [backend, publicCode]);
   useEffect(() => {
     setTicket(null);
     setTicketIssue("");
@@ -120,20 +117,23 @@ export function useSharedRooms(
       stop?.();
     };
   }, [backend, joined?.code, joined?.id, joined?.studentId]);
-  const rooms = Object.values(records).map((room) =>
-    room.code === joined?.code && ticket
+  const studentRecord = publicRoom?.code === publicCode ? publicRoom : null;
+  const studentView =
+    studentRecord && ticket && joined?.code === studentRecord.code
       ? {
-          ...room,
-          students: room.students.map((student) =>
-            student.id === ticket.id
-              ? { ...student, question: ticket.question }
-              : student,
+          ...studentRecord,
+          students: studentRecord.students.map((s) =>
+            s.id === ticket.id ? { ...s, question: ticket.question } : s,
           ),
         }
-      : room,
-  );
+      : studentRecord;
   return {
-    rooms,
+    hostRoom:
+      hostRoom?.code === activeCode && ownedCodes.includes(hostRoom.code)
+        ? hostRoom
+        : null,
+    studentView,
+    roomList: ownedCodes.map((code) => ({ code, ...summaries[code] })),
     ownedCodes,
     loading,
     connected,

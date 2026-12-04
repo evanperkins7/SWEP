@@ -120,12 +120,21 @@ export function joinDetails(value: unknown): JoinDetails {
     avatar: normalizeAvatar(avatar),
   };
 }
+function settingsVersion(value: unknown): number {
+  if (typeof value !== "number" || !Number.isSafeInteger(value) || value < 0)
+    throw new QueueError("invalid-argument", "Invalid room settings version.");
+  return value;
+}
 export function command(value: unknown): QueueCommand {
   const data = object(value);
   switch (data.action) {
     case "settings":
       return {
         action: "settings",
+        expectedVersion:
+          data.expectedVersion === undefined
+            ? 0
+            : settingsVersion(data.expectedVersion),
         ...roomDetails(data),
         topics: topics(data.topics),
       };

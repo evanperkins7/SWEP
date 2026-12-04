@@ -93,6 +93,7 @@ export function createFirebaseBackend(config: BackendConfig, name = "table") {
     return {
       code: data.code,
       course: data.course,
+      settingsVersion: data.settingsVersion || 0,
       title: data.title,
       open: data.open,
       topics: data.topics || [],
@@ -131,6 +132,29 @@ export function createFirebaseBackend(config: BackendConfig, name = "table") {
           ),
         error,
       );
+    },
+    watchRoomSummary(
+      code: string,
+      next: (part: Partial<Pick<Room, "course" | "open">>) => void,
+      error: WatchError,
+    ) {
+      return afterIdentity(() => {
+        const path = "rooms/" + roomCode(code) + "/public/";
+        const course = onValue(
+          ref(database, path + "course"),
+          (s) => next({ course: s.val() || code }),
+          error,
+        );
+        const open = onValue(
+          ref(database, path + "open"),
+          (s) => next({ open: s.val() === true }),
+          error,
+        );
+        return () => {
+          course();
+          open();
+        };
+      }, error);
     },
     watchRoom(
       code: string,

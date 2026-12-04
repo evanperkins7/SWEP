@@ -19,6 +19,7 @@ export type Room = {
   open: boolean;
   topics: Topic[];
   students: Student[];
+  settingsVersion?: number;
   createdAt: number;
 };
 export type HelpRequest = Student & { studentId: string; sequence: number };
@@ -37,7 +38,13 @@ export type JoinDetails = Pick<
   "name" | "question" | "topicId" | "avatar"
 >;
 export type QueueCommand =
-  | { action: "settings"; title: string; course: string; topics: Topic[] }
+  | {
+      action: "settings";
+      title: string;
+      course: string;
+      topics: Topic[];
+      expectedVersion?: number;
+    }
   | { action: "setOpen"; open: boolean }
   | { action: "join"; student: JoinDetails }
   | { action: "leave"; id: string }

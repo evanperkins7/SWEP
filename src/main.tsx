@@ -172,18 +172,22 @@ function App({ backend }: { backend: SharedBackend }) {
   const [error, setError] = useState("");
   const [avatar, setAvatar] = useState<Avatar>({ ...defaultAvatar });
   const {
-    rooms,
+    hostRoom,
+    studentView,
+    roomList,
     ownedCodes,
     loading,
     connected,
     error: connectionError,
     ticketIssue,
     ticketLoading,
-  } = useSharedRooms(backend, studentRoom, joined);
-  const room =
-    rooms.find((r) => r.code === activeCode && ownedCodes.includes(r.code)) ||
-    rooms.find((r) => ownedCodes.includes(r.code)) ||
-    emptyRoom;
+  } = useSharedRooms(
+    backend,
+    view === "student" ? null : activeCode,
+    view === "student" ? studentRoom : null,
+    view === "student" ? joined : null,
+  );
+  const room = hostRoom || emptyRoom;
   useEffect(() => {
     try {
       if (
@@ -209,9 +213,16 @@ function App({ backend }: { backend: SharedBackend }) {
       setSessionWarning(true);
     }
   }, [studentRoom, joined, backend.projectId]);
+  const checkedSavedRoom = useRef(false);
   useEffect(() => {
-    if (!loading && ownedCodes.length && !ownedCodes.includes(activeCode))
+    if (loading) return;
+    if (
+      ownedCodes.length &&
+      (!activeCode ||
+        (!checkedSavedRoom.current && !ownedCodes.includes(activeCode)))
+    )
       setActiveCode(ownedCodes[0]);
+    checkedSavedRoom.current = true;
   }, [loading, ownedCodes.join("|"), activeCode]);
   const waiting = waitingStudents(room);
   const helping = room.students.filter((s) => s.status === "helping");
@@ -241,7 +252,11 @@ function App({ backend }: { backend: SharedBackend }) {
   }, [modal]);
   async function runAction(action: () => Promise<void>) {
     if (pendingRef.current) return false;
-    if (loading || !connected) {
+    if (
+      loading ||
+      !connected ||
+      (view !== "student" && ownedCodes.includes(activeCode) && !hostRoom)
+    ) {
       setError("The queue is reconnecting. Please wait a moment.");
       setToast("The queue is reconnecting. Please wait a moment.");
       return false;
@@ -348,8 +363,9 @@ function App({ backend }: { backend: SharedBackend }) {
       </article>
     );
   }
-  const selectedStudentRoom = rooms.find((r) => r.code === studentRoom);
-  const joinedRoom = rooms.find((r) => r.code === joined?.code);
+  const selectedStudentRoom =
+    studentView?.code === studentRoom ? studentView : null;
+  const joinedRoom = studentView?.code === joined?.code ? studentView : null;
   const currentStudent = joinedRoom?.students.find((s) => s.id === joined?.id);
   useEffect(() => {
     if (currentStudent?.status === "left") {
@@ -449,24 +465,20 @@ function App({ backend }: { backend: SharedBackend }) {
               </button>
             </div>
             <div className="room-list">
-              {rooms
-                .filter((r) => ownedCodes.includes(r.code))
-                .map((r) => (
-                  <button
-                    key={r.code}
-                    className={r.code === activeCode ? "selected-room" : ""}
-                    onClick={() => {
-                      setActiveCode(r.code);
-                      setFilter("all");
-                      setView("instructor");
-                    }}
-                  >
-                    <span
-                      className={`little-square ${r.open ? "" : "muted"}`}
-                    />
-                    <span>{r.course}</span>
-                  </button>
-                ))}
+              {roomList.map((r) => (
+                <button
+                  key={r.code}
+                  className={r.code === activeCode ? "selected-room" : ""}
+                  onClick={() => {
+                    setActiveCode(r.code);
+                    setFilter("all");
+                    setView("instructor");
+                  }}
+                >
+                  <span className={`little-square ${r.open ? "" : "muted"}`} />
+                  <span>{r.course}</span>
+                </button>
+              ))}
             </div>
             <div className="sidebar-bottom">
               <div className="sidebar-note">
@@ -895,7 +907,9 @@ function App({ backend }: { backend: SharedBackend }) {
                           Back to join
                         </button>
                       </div>
-                    ) : currentStudent && joinedRoom ? (
+                    ) : currentStudent &&
+                      joinedRoom &&
+                      currentStudent.status !== "left" ? (
                       <div className="ticket">
                         <div className="ticket-character">
                           <PixelAvatar
@@ -1229,7 +1243,12 @@ function App({ backend }: { backend: SharedBackend }) {
             room={room}
             onSave={(next) => {
               void runAction(async () => {
-                await controllers.rooms.save(room.code, next, next.topics);
+                await controllers.rooms.save(
+                  room.code,
+                  next,
+                  next.topics,
+                  next.settingsVersion,
+                );
                 setModal(null);
                 setToast("Room settings saved.");
                 setFilter("all");
@@ -1287,6 +1306,7 @@ function SettingsForm({
 }) {
   const [topics, setTopics] = useState(room.topics.map((t) => ({ ...t })));
   const [topicName, setTopicName] = useState("");
+  const [settingsVersion] = useState(room.settingsVersion || 0);
   const topicError =
     topicName && !topicName.trim()
       ? "Enter a topic name."
@@ -1305,7 +1325,7 @@ function SettingsForm({
         const data = new FormData(e.currentTarget);
         const course = String(data.get("course")).trim();
         const title = String(data.get("title")).trim();
-        onSave({ ...room, course, title, topics });
+        onSave({ ...room, course, title, topics, settingsVersion });
       }}
     >
       <span className="eyebrow">MAKE IT YOURS</span>
