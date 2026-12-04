@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { PixelAvatar } from "./Character";
 import { waitingStudents } from "./queue";
+import { byArrival, isActive } from "./domain/room";
 import type { Room } from "./queue";
 import "./round-room.css";
 
@@ -59,7 +60,7 @@ export function RoundRoom({
   }, [selectedId]);
   const waiting = waitingStudents(room);
   const helping = room.students.filter((s) => s.status === "helping");
-  const active = [...waiting, ...helping];
+  const active = room.students.filter(isActive).sort(byArrival);
   const pageCount = Math.max(1, Math.ceil(active.length / SPOTS.length));
   const visiblePage = Math.min(page, pageCount - 1);
   const visible = active.slice(
@@ -179,7 +180,12 @@ export function RoundRoom({
               <button
                 onClick={() => {
                   setSelectedId(waiting[0].id);
-                  setPage(0);
+                  setPage(
+                    Math.floor(
+                      active.findIndex((s) => s.id === waiting[0].id) /
+                        SPOTS.length,
+                    ),
+                  );
                 }}
               >
                 <PixelAvatar
