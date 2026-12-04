@@ -1,0 +1,1871 @@
+{
+  "commit": "8e9b9603a508043e1e5c0f51a01824c99accc55e",
+  "date": "2026-12-04T01:23:05.110Z",
+  "browser": "158.0.8127.107",
+  "node": "v24.22.0",
+  "platform": "win32",
+  "load": 10,
+  "rounds": 30,
+  "samples": [
+    {
+      "round": 0,
+      "action": "pause",
+      "milliseconds": 189.49,
+      "operationId": "6dcc5204-37fd-4d57-8ca0-a85795c753ab"
+    },
+    {
+      "round": 0,
+      "action": "open",
+      "milliseconds": 187.47,
+      "operationId": "40969356-3c00-47e4-a0e8-3cdce8d9a712"
+    },
+    {
+      "round": 0,
+      "action": "join-before-leave",
+      "milliseconds": 188.19,
+      "operationId": "2d606b4f-e09b-4802-89b7-c0555f14904e"
+    },
+    {
+      "round": 0,
+      "action": "leave",
+      "milliseconds": 123.62,
+      "operationId": "9b6c7d07-dab7-4e7d-b2f6-e8eeb3946852"
+    },
+    {
+      "round": 0,
+      "action": "join-before-call",
+      "milliseconds": 142.89,
+      "operationId": "aecc96fb-062f-4ceb-8297-991494da5a61"
+    },
+    {
+      "round": 0,
+      "action": "call-topic",
+      "milliseconds": 102.44,
+      "operationId": "b45a4054-44cd-4d01-912b-117651b35bd1"
+    },
+    {
+      "round": 0,
+      "action": "complete",
+      "milliseconds": 134.15,
+      "operationId": "a159ce97-e634-42a9-a040-893581484645"
+    },
+    {
+      "round": 0,
+      "action": "join-before-next",
+      "milliseconds": 143.5,
+      "operationId": "9f60be56-baab-487f-9792-16a1a440382e"
+    },
+    {
+      "round": 0,
+      "action": "call-next",
+      "milliseconds": 127.49,
+      "operationId": "c56010e2-6b0a-43d7-96c4-1d06b72cd241"
+    },
+    {
+      "round": 0,
+      "action": "complete-after-next",
+      "milliseconds": 142.91,
+      "operationId": "cf65b985-7a42-44a7-9064-434997ddef55"
+    },
+    {
+      "round": 1,
+      "action": "pause",
+      "milliseconds": 99.16,
+      "operationId": "b2f7f9b4-fd89-410e-b9e6-8ee4e227d25d"
+    },
+    {
+      "round": 1,
+      "action": "open",
+      "milliseconds": 125.42,
+      "operationId": "fb583095-c36f-46d6-b9c9-319d41e7298c"
+    },
+    {
+      "round": 1,
+      "action": "join-before-leave",
+      "milliseconds": 145.7,
+      "operationId": "cb5aec9f-e1fb-442d-b201-5f1a48d6ed31"
+    },
+    {
+      "round": 1,
+      "action": "leave",
+      "milliseconds": 119.49,
+      "operationId": "0a72fe6b-5490-4072-b7e8-3373ec90520b"
+    },
+    {
+      "round": 1,
+      "action": "join-before-call",
+      "milliseconds": 145.84,
+      "operationId": "a6a88fb9-0885-4ddc-a8a5-b11dbd09015a"
+    },
+    {
+      "round": 1,
+      "action": "call-topic",
+      "milliseconds": 130.06,
+      "operationId": "db96c505-9572-42d6-8629-53ea966b0ac5"
+    },
+    {
+      "round": 1,
+      "action": "complete",
+      "milliseconds": 145.57,
+      "operationId": "5cd8d0f7-fe28-4290-9cb7-7852996425cf"
+    },
+    {
+      "round": 1,
+      "action": "join-before-next",
+      "milliseconds": 179.89,
+      "operationId": "91b51da9-034f-4a5c-94f6-65f78e74960a"
+    },
+    {
+      "round": 1,
+      "action": "call-next",
+      "milliseconds": 181.72,
+      "operationId": "19adc804-2e96-4a57-a1c4-0bb195c6b7b3"
+    },
+    {
+      "round": 1,
+      "action": "complete-after-next",
+      "milliseconds": 111.3,
+      "operationId": "72d44ae6-2dec-4e8b-9b26-ded2b56620fe"
+    },
+    {
+      "round": 2,
+      "action": "pause",
+      "milliseconds": 118.6,
+      "operationId": "82a58f0c-f35d-4f9f-b897-f3c2a530feab"
+    },
+    {
+      "round": 2,
+      "action": "open",
+      "milliseconds": 127.69,
+      "operationId": "0ff795bb-410d-4efe-a169-8a6a4555ec47"
+    },
+    {
+      "round": 2,
+      "action": "join-before-leave",
+      "milliseconds": 179.79,
+      "operationId": "961c0a7e-2965-4144-9e7a-7b75ea9cc240"
+    },
+    {
+      "round": 2,
+      "action": "leave",
+      "milliseconds": 162.15,
+      "operationId": "1b71abce-8a7a-4cb2-810a-46013191ed94"
+    },
+    {
+      "round": 2,
+      "action": "join-before-call",
+      "milliseconds": 136.57,
+      "operationId": "67f46a68-cc4b-4f1f-bbc0-cde8796322fa"
+    },
+    {
+      "round": 2,
+      "action": "call-topic",
+      "milliseconds": 100.48,
+      "operationId": "90db8920-3d24-4103-a2f9-cd0807f9807d"
+    },
+    {
+      "round": 2,
+      "action": "complete",
+      "milliseconds": 118.08,
+      "operationId": "dc05811b-489e-4cc8-a5d6-b781fab0ec91"
+    },
+    {
+      "round": 2,
+      "action": "join-before-next",
+      "milliseconds": 119.42,
+      "operationId": "eef353dd-52e4-4b6c-9fd6-2df910d6d51b"
+    },
+    {
+      "round": 2,
+      "action": "call-next",
+      "milliseconds": 131.95,
+      "operationId": "3b55ee78-f358-43fe-b20f-7c2f1de1612f"
+    },
+    {
+      "round": 2,
+      "action": "complete-after-next",
+      "milliseconds": 127.31,
+      "operationId": "0fb950c5-1fd6-4014-8ab3-2110f7c0f380"
+    },
+    {
+      "round": 3,
+      "action": "pause",
+      "milliseconds": 102.83,
+      "operationId": "7dc0e484-5be3-4c79-87c8-2165e9d29b34"
+    },
+    {
+      "round": 3,
+      "action": "open",
+      "milliseconds": 124.35,
+      "operationId": "1379e60d-ec21-48c5-91ed-2aba6e6a2e0d"
+    },
+    {
+      "round": 3,
+      "action": "join-before-leave",
+      "milliseconds": 103.47,
+      "operationId": "cf6df4c1-79f5-429c-b7a9-20e6e98dd23b"
+    },
+    {
+      "round": 3,
+      "action": "leave",
+      "milliseconds": 103.01,
+      "operationId": "9d15502e-177c-4cb7-bd14-c1379ae43149"
+    },
+    {
+      "round": 3,
+      "action": "join-before-call",
+      "milliseconds": 106.13,
+      "operationId": "660deae4-35d8-4238-b7cc-b00a73a429d3"
+    },
+    {
+      "round": 3,
+      "action": "call-topic",
+      "milliseconds": 100.78,
+      "operationId": "35f6d1eb-628d-45c0-ba9b-751ea955b941"
+    },
+    {
+      "round": 3,
+      "action": "complete",
+      "milliseconds": 107.85,
+      "operationId": "658e2e7d-cc40-4728-bb6e-0976df37e034"
+    },
+    {
+      "round": 3,
+      "action": "join-before-next",
+      "milliseconds": 180.22,
+      "operationId": "f165e86d-1b4e-48f3-9e75-82960964f1c2"
+    },
+    {
+      "round": 3,
+      "action": "call-next",
+      "milliseconds": 126.76,
+      "operationId": "9c384e2a-b191-4595-99e6-1c5624a91895"
+    },
+    {
+      "round": 3,
+      "action": "complete-after-next",
+      "milliseconds": 86.87,
+      "operationId": "b01bc9ef-b056-47c0-9f25-d4514c699650"
+    },
+    {
+      "round": 4,
+      "action": "pause",
+      "milliseconds": 114.39,
+      "operationId": "363cd223-c155-4e0c-b84d-812713f3c794"
+    },
+    {
+      "round": 4,
+      "action": "open",
+      "milliseconds": 87.06,
+      "operationId": "e410aa5e-6ff8-49c8-a934-6b8199ee2b28"
+    },
+    {
+      "round": 4,
+      "action": "join-before-leave",
+      "milliseconds": 97.17,
+      "operationId": "16018691-b0d4-4ba9-a1c1-3dde103607ca"
+    },
+    {
+      "round": 4,
+      "action": "leave",
+      "milliseconds": 156.76,
+      "operationId": "ae380ddd-7967-4ed0-a0fb-c3583d07cf1b"
+    },
+    {
+      "round": 4,
+      "action": "join-before-call",
+      "milliseconds": 195.82,
+      "operationId": "d07e4cc2-632b-4dc6-b6a7-05ef48b27b21"
+    },
+    {
+      "round": 4,
+      "action": "call-topic",
+      "milliseconds": 85.89,
+      "operationId": "1d69f400-133b-40df-83ea-f757d33185ed"
+    },
+    {
+      "round": 4,
+      "action": "complete",
+      "milliseconds": 107.51,
+      "operationId": "1b84ca33-c8f8-4b94-9191-a233a0056ded"
+    },
+    {
+      "round": 4,
+      "action": "join-before-next",
+      "milliseconds": 152.84,
+      "operationId": "a887c42e-82ae-4a9f-b3cf-477cf596c83f"
+    },
+    {
+      "round": 4,
+      "action": "call-next",
+      "milliseconds": 85.57,
+      "operationId": "5d88d44a-b9e1-42a6-80b6-3f871e2022c6"
+    },
+    {
+      "round": 4,
+      "action": "complete-after-next",
+      "milliseconds": 130.67,
+      "operationId": "573f17c8-4885-4b3f-ad2e-60bf6ee8f809"
+    },
+    {
+      "round": 5,
+      "action": "pause",
+      "milliseconds": 112.79,
+      "operationId": "7acf17ed-539f-46b2-ae8c-ab63143f01ee"
+    },
+    {
+      "round": 5,
+      "action": "open",
+      "milliseconds": 108.44,
+      "operationId": "8121dd52-c8f9-4ead-a394-5d690e5f8a87"
+    },
+    {
+      "round": 5,
+      "action": "join-before-leave",
+      "milliseconds": 137.02,
+      "operationId": "b41354aa-5fa2-468f-9d65-82ae5d7c757d"
+    },
+    {
+      "round": 5,
+      "action": "leave",
+      "milliseconds": 121.58,
+      "operationId": "9b147ebf-ecc2-4814-b1bf-452be57dfe81"
+    },
+    {
+      "round": 5,
+      "action": "join-before-call",
+      "milliseconds": 121.62,
+      "operationId": "64c2e857-b6c2-4767-8b15-8e6a191c8360"
+    },
+    {
+      "round": 5,
+      "action": "call-topic",
+      "milliseconds": 87.81,
+      "operationId": "47b2101d-341d-456c-a44f-f59240fec537"
+    },
+    {
+      "round": 5,
+      "action": "complete",
+      "milliseconds": 104.95,
+      "operationId": "88ae0bba-fd40-41f4-9f81-0be46ed318c2"
+    },
+    {
+      "round": 5,
+      "action": "join-before-next",
+      "milliseconds": 144.47,
+      "operationId": "6061516a-f172-4e8f-80f8-6793f1c504ea"
+    },
+    {
+      "round": 5,
+      "action": "call-next",
+      "milliseconds": 128.96,
+      "operationId": "b18e3a41-2e05-4841-ba82-28c0c3fbb503"
+    },
+    {
+      "round": 5,
+      "action": "complete-after-next",
+      "milliseconds": 174.42,
+      "operationId": "d394de3a-eb6d-41c4-8f91-3b3dab475389"
+    },
+    {
+      "round": 6,
+      "action": "pause",
+      "milliseconds": 151.65,
+      "operationId": "c156ccc2-7b6e-45a5-a20a-a51a0a8595b0"
+    },
+    {
+      "round": 6,
+      "action": "open",
+      "milliseconds": 125.77,
+      "operationId": "d12ee573-5b25-4edf-abe8-93f84e794bc8"
+    },
+    {
+      "round": 6,
+      "action": "join-before-leave",
+      "milliseconds": 103.94,
+      "operationId": "7e672fa7-94e1-4b61-a5d2-95fce5ba85d2"
+    },
+    {
+      "round": 6,
+      "action": "leave",
+      "milliseconds": 171.96,
+      "operationId": "db77540a-e029-4ae9-bd17-6a6735c7d2c0"
+    },
+    {
+      "round": 6,
+      "action": "join-before-call",
+      "milliseconds": 180.18,
+      "operationId": "be6256a1-7479-4b61-aa9e-6806abd68a44"
+    },
+    {
+      "round": 6,
+      "action": "call-topic",
+      "milliseconds": 87.77,
+      "operationId": "1597d344-ec9a-4f6e-922d-4ba1be3c4cd8"
+    },
+    {
+      "round": 6,
+      "action": "complete",
+      "milliseconds": 172.44,
+      "operationId": "9f60c9ca-03f9-4ada-9ecc-a6e5dfd22092"
+    },
+    {
+      "round": 6,
+      "action": "join-before-next",
+      "milliseconds": 144.01,
+      "operationId": "9294b8d4-30fc-4a01-924f-f42ce3c3f749"
+    },
+    {
+      "round": 6,
+      "action": "call-next",
+      "milliseconds": 131.74,
+      "operationId": "ae884d3e-5712-45ba-9628-2e74a03dd204"
+    },
+    {
+      "round": 6,
+      "action": "complete-after-next",
+      "milliseconds": 79.31,
+      "operationId": "60f5331a-4cef-491c-9481-d464e2e52c12"
+    },
+    {
+      "round": 7,
+      "action": "pause",
+      "milliseconds": 111.2,
+      "operationId": "3247d44b-f678-45e5-b793-4b72da25c7eb"
+    },
+    {
+      "round": 7,
+      "action": "open",
+      "milliseconds": 175.64,
+      "operationId": "02799014-dfaa-44cc-8606-32764c0c7d0e"
+    },
+    {
+      "round": 7,
+      "action": "join-before-leave",
+      "milliseconds": 194.99,
+      "operationId": "5633add8-7a78-4c4a-a645-ff519c0c608a"
+    },
+    {
+      "round": 7,
+      "action": "leave",
+      "milliseconds": 156.58,
+      "operationId": "55d54849-16fd-47fe-bf54-0fa36bad8f11"
+    },
+    {
+      "round": 7,
+      "action": "join-before-call",
+      "milliseconds": 148.9,
+      "operationId": "7180e8fc-8d1a-4a50-981c-ac401fd79357"
+    },
+    {
+      "round": 7,
+      "action": "call-topic",
+      "milliseconds": 129.24,
+      "operationId": "032b6492-ad04-4687-9f7e-399c1d303f98"
+    },
+    {
+      "round": 7,
+      "action": "complete",
+      "milliseconds": 148.31,
+      "operationId": "720f0129-4887-450d-a659-38dcd17cc1ce"
+    },
+    {
+      "round": 7,
+      "action": "join-before-next",
+      "milliseconds": 97.61,
+      "operationId": "ce69f8f0-d650-4f61-ac19-4fdaec0d9f4b"
+    },
+    {
+      "round": 7,
+      "action": "call-next",
+      "milliseconds": 154.15,
+      "operationId": "bc0a439a-c2c4-40cc-a5c1-9c0e38377b5e"
+    },
+    {
+      "round": 7,
+      "action": "complete-after-next",
+      "milliseconds": 88.51,
+      "operationId": "2f2185bc-3512-4c97-86c8-763f0c5bc53b"
+    },
+    {
+      "round": 8,
+      "action": "pause",
+      "milliseconds": 150.86,
+      "operationId": "89902a16-4814-418c-8d55-a64e7e0083ea"
+    },
+    {
+      "round": 8,
+      "action": "open",
+      "milliseconds": 127.75,
+      "operationId": "747353e7-a6a8-4c26-bdd5-883f310e9b73"
+    },
+    {
+      "round": 8,
+      "action": "join-before-leave",
+      "milliseconds": 180.75,
+      "operationId": "f5189e12-7137-4645-8722-93c05f25b25c"
+    },
+    {
+      "round": 8,
+      "action": "leave",
+      "milliseconds": 163.02,
+      "operationId": "6d4746f3-b776-4839-9699-325adefbcc17"
+    },
+    {
+      "round": 8,
+      "action": "join-before-call",
+      "milliseconds": 149.1,
+      "operationId": "827e3c4e-54dd-4a62-916b-52d5253abe2f"
+    },
+    {
+      "round": 8,
+      "action": "call-topic",
+      "milliseconds": 177.64,
+      "operationId": "ae031b23-2186-49ad-be61-bb2a55c1c00e"
+    },
+    {
+      "round": 8,
+      "action": "complete",
+      "milliseconds": 114.21,
+      "operationId": "80746622-d7e0-4ff5-b990-8b9cf9b53d63"
+    },
+    {
+      "round": 8,
+      "action": "join-before-next",
+      "milliseconds": 131.35,
+      "operationId": "e620fdc2-a491-4cce-80db-862aca90963f"
+    },
+    {
+      "round": 8,
+      "action": "call-next",
+      "milliseconds": 178.76,
+      "operationId": "f993370b-43ac-47fd-8f15-13636034761f"
+    },
+    {
+      "round": 8,
+      "action": "complete-after-next",
+      "milliseconds": 164.29,
+      "operationId": "24f965e0-8586-4237-b9e6-2c532e5b2334"
+    },
+    {
+      "round": 9,
+      "action": "pause",
+      "milliseconds": 108.69,
+      "operationId": "d5df6b5c-ead2-40c6-b13a-e86c9c987c06"
+    },
+    {
+      "round": 9,
+      "action": "open",
+      "milliseconds": 99.31,
+      "operationId": "365e4e14-7557-40ae-8a6e-d349bc0d5b7c"
+    },
+    {
+      "round": 9,
+      "action": "join-before-leave",
+      "milliseconds": 103.64,
+      "operationId": "bef75894-55fe-4815-bd96-5c97e2047367"
+    },
+    {
+      "round": 9,
+      "action": "leave",
+      "milliseconds": 171.23,
+      "operationId": "aff4b951-ca6d-49de-a5ba-e01d3398e4e1"
+    },
+    {
+      "round": 9,
+      "action": "join-before-call",
+      "milliseconds": 178.23,
+      "operationId": "134b8338-eaa0-46b9-b676-81fa50303c6a"
+    },
+    {
+      "round": 9,
+      "action": "call-topic",
+      "milliseconds": 146.34,
+      "operationId": "4f2360be-024b-45d3-8083-eb05834545b7"
+    },
+    {
+      "round": 9,
+      "action": "complete",
+      "milliseconds": 156.79,
+      "operationId": "94755cb2-46ca-49d3-9746-713d7e19b19c"
+    },
+    {
+      "round": 9,
+      "action": "join-before-next",
+      "milliseconds": 139.62,
+      "operationId": "d52def07-52c4-485e-8c55-eec72a54f632"
+    },
+    {
+      "round": 9,
+      "action": "call-next",
+      "milliseconds": 179.34,
+      "operationId": "f3203861-68d7-4581-af10-dc643ba4f560"
+    },
+    {
+      "round": 9,
+      "action": "complete-after-next",
+      "milliseconds": 180,
+      "operationId": "ab2d16b5-0aa7-4dce-844d-be8c6e2bd254"
+    },
+    {
+      "round": 10,
+      "action": "pause",
+      "milliseconds": 111.44,
+      "operationId": "bf170bc5-9474-49a2-b5ee-b2770a1d1840"
+    },
+    {
+      "round": 10,
+      "action": "open",
+      "milliseconds": 178.45,
+      "operationId": "1999b1aa-3683-4754-91e7-147670172bf2"
+    },
+    {
+      "round": 10,
+      "action": "join-before-leave",
+      "milliseconds": 178.57,
+      "operationId": "e749f903-06a0-45e1-a6dd-bb5b5748c7a7"
+    },
+    {
+      "round": 10,
+      "action": "leave",
+      "milliseconds": 164.43,
+      "operationId": "054502ef-f0ec-46af-8fc2-40231886b748"
+    },
+    {
+      "round": 10,
+      "action": "join-before-call",
+      "milliseconds": 181.07,
+      "operationId": "2c31fc68-dc56-49cc-9cdb-e3eb55ed38ab"
+    },
+    {
+      "round": 10,
+      "action": "call-topic",
+      "milliseconds": 96.31,
+      "operationId": "9fde07d5-be68-437f-b101-c4370592de52"
+    },
+    {
+      "round": 10,
+      "action": "complete",
+      "milliseconds": 164.6,
+      "operationId": "ef669259-9905-48cb-a102-37a36eb6a458"
+    },
+    {
+      "round": 10,
+      "action": "join-before-next",
+      "milliseconds": 180.96,
+      "operationId": "2991e402-2964-4514-88e1-81d30b939d55"
+    },
+    {
+      "round": 10,
+      "action": "call-next",
+      "milliseconds": 143.36,
+      "operationId": "036aa85c-dde5-4b37-a98c-ce57e7f01dbe"
+    },
+    {
+      "round": 10,
+      "action": "complete-after-next",
+      "milliseconds": 127.41,
+      "operationId": "4ce062b2-8a6c-456b-922b-7ea22900f5e6"
+    },
+    {
+      "round": 11,
+      "action": "pause",
+      "milliseconds": 96.33,
+      "operationId": "deb52f3a-f11c-4e38-b616-aa9588703e92"
+    },
+    {
+      "round": 11,
+      "action": "open",
+      "milliseconds": 99.01,
+      "operationId": "47a47e62-43aa-4ea5-80a2-7d9025622199"
+    },
+    {
+      "round": 11,
+      "action": "join-before-leave",
+      "milliseconds": 180.78,
+      "operationId": "42a6876d-2e0b-4e67-9ac1-2246cbcc4894"
+    },
+    {
+      "round": 11,
+      "action": "leave",
+      "milliseconds": 180.71,
+      "operationId": "9eba6c67-e2bf-4803-be7d-66927d3ccd14"
+    },
+    {
+      "round": 11,
+      "action": "join-before-call",
+      "milliseconds": 181.18,
+      "operationId": "9038d5c7-7d6b-420d-8c46-631b00f749c6"
+    },
+    {
+      "round": 11,
+      "action": "call-topic",
+      "milliseconds": 133.31,
+      "operationId": "845d392d-c674-453a-9626-fb54780985be"
+    },
+    {
+      "round": 11,
+      "action": "complete",
+      "milliseconds": 171.26,
+      "operationId": "aa9b9429-698d-483a-a1b7-baf504988034"
+    },
+    {
+      "round": 11,
+      "action": "join-before-next",
+      "milliseconds": 178.53,
+      "operationId": "8e98a252-6a23-4cb8-84fb-8f5d198c30b1"
+    },
+    {
+      "round": 11,
+      "action": "call-next",
+      "milliseconds": 163.08,
+      "operationId": "eccbadfd-75a1-40d9-a060-fc42ffaa93b8"
+    },
+    {
+      "round": 11,
+      "action": "complete-after-next",
+      "milliseconds": 131.22,
+      "operationId": "b7e3c623-6a85-4d78-bcd1-300f09580532"
+    },
+    {
+      "round": 12,
+      "action": "pause",
+      "milliseconds": 166.41,
+      "operationId": "0fbd64bd-bf81-496a-a876-67ea7bb8da0c"
+    },
+    {
+      "round": 12,
+      "action": "open",
+      "milliseconds": 177.46,
+      "operationId": "8109c41f-0c56-4b46-a74d-049d699f2dc2"
+    },
+    {
+      "round": 12,
+      "action": "join-before-leave",
+      "milliseconds": 148.6,
+      "operationId": "e92fc88a-5f4b-4d82-87df-103b0c9d5419"
+    },
+    {
+      "round": 12,
+      "action": "leave",
+      "milliseconds": 113.46,
+      "operationId": "360e70ee-b690-45c5-871c-963a738507c6"
+    },
+    {
+      "round": 12,
+      "action": "join-before-call",
+      "milliseconds": 149.67,
+      "operationId": "7c53fe40-e344-4a89-bee6-da9e71e1e8eb"
+    },
+    {
+      "round": 12,
+      "action": "call-topic",
+      "milliseconds": 87.7,
+      "operationId": "24eeccf5-bf08-4bed-9d7a-350cfec3052c"
+    },
+    {
+      "round": 12,
+      "action": "complete",
+      "milliseconds": 166.46,
+      "operationId": "ce17e63b-a7e6-471d-ab6d-61dea19ab7b7"
+    },
+    {
+      "round": 12,
+      "action": "join-before-next",
+      "milliseconds": 148.08,
+      "operationId": "887fa869-6038-4940-865d-4e2213892335"
+    },
+    {
+      "round": 12,
+      "action": "call-next",
+      "milliseconds": 146.73,
+      "operationId": "a5746904-83f3-412d-9687-d97c3005cfa9"
+    },
+    {
+      "round": 12,
+      "action": "complete-after-next",
+      "milliseconds": 151.66,
+      "operationId": "55f71106-c642-43da-9409-2de7bbb874cb"
+    },
+    {
+      "round": 13,
+      "action": "pause",
+      "milliseconds": 162.14,
+      "operationId": "bdcbed70-2076-49ad-a6bd-69a9b448629c"
+    },
+    {
+      "round": 13,
+      "action": "open",
+      "milliseconds": 107.52,
+      "operationId": "dbbe0ed8-b586-4d69-b769-069b1eaa695e"
+    },
+    {
+      "round": 13,
+      "action": "join-before-leave",
+      "milliseconds": 211.32,
+      "operationId": "32ab62a1-aa12-40d2-b2ae-ebfc958aa53c"
+    },
+    {
+      "round": 13,
+      "action": "leave",
+      "milliseconds": 166.5,
+      "operationId": "ff6d6f09-a25f-40db-b6c7-43e3ee3cb497"
+    },
+    {
+      "round": 13,
+      "action": "join-before-call",
+      "milliseconds": 198.66,
+      "operationId": "30512d11-5dbf-4e7e-a456-7554c8529992"
+    },
+    {
+      "round": 13,
+      "action": "call-topic",
+      "milliseconds": 179.79,
+      "operationId": "8742fb18-3c18-4bad-a5ed-7e43448db407"
+    },
+    {
+      "round": 13,
+      "action": "complete",
+      "milliseconds": 111.25,
+      "operationId": "a0f7e598-f4ce-4723-a9de-5ec3c00efa1d"
+    },
+    {
+      "round": 13,
+      "action": "join-before-next",
+      "milliseconds": 150.2,
+      "operationId": "ce4486be-338d-4054-9da9-2787003e8c16"
+    },
+    {
+      "round": 13,
+      "action": "call-next",
+      "milliseconds": 153.14,
+      "operationId": "9ce5e9b0-9337-4c95-bfe9-8eede85cb6cd"
+    },
+    {
+      "round": 13,
+      "action": "complete-after-next",
+      "milliseconds": 148.14,
+      "operationId": "77b0aed2-714a-451c-b931-d38922a7907e"
+    },
+    {
+      "round": 14,
+      "action": "pause",
+      "milliseconds": 165.25,
+      "operationId": "114be143-ae17-4cd6-abb3-51341b4e0e1a"
+    },
+    {
+      "round": 14,
+      "action": "open",
+      "milliseconds": 179.09,
+      "operationId": "cc51ffc7-8dd0-4003-a018-d1fcb7fa5147"
+    },
+    {
+      "round": 14,
+      "action": "join-before-leave",
+      "milliseconds": 195.33,
+      "operationId": "dd69e8a5-13b9-44d5-a1b9-2beab848b50f"
+    },
+    {
+      "round": 14,
+      "action": "leave",
+      "milliseconds": 164.35,
+      "operationId": "9ebfaf6f-c2b2-4040-828e-ff808b92e1cf"
+    },
+    {
+      "round": 14,
+      "action": "join-before-call",
+      "milliseconds": 149.93,
+      "operationId": "c5a5aead-6fbc-4e23-bdc4-8881dc44f851"
+    },
+    {
+      "round": 14,
+      "action": "call-topic",
+      "milliseconds": 136.75,
+      "operationId": "9e8dfaad-b298-4bc9-969c-cfa3419f4a29"
+    },
+    {
+      "round": 14,
+      "action": "complete",
+      "milliseconds": 173.12,
+      "operationId": "2b7f1101-8fb8-47f3-ad7c-bb5817a3940f"
+    },
+    {
+      "round": 14,
+      "action": "join-before-next",
+      "milliseconds": 153.96,
+      "operationId": "ae684477-2e86-4369-be7a-b1ed0b2abed7"
+    },
+    {
+      "round": 14,
+      "action": "call-next",
+      "milliseconds": 177.31,
+      "operationId": "e358b162-f2f8-4aee-83e9-6fd1b1b8b554"
+    },
+    {
+      "round": 14,
+      "action": "complete-after-next",
+      "milliseconds": 181.28,
+      "operationId": "1adaca15-e975-4ec1-b86f-8ce499564c60"
+    },
+    {
+      "round": 15,
+      "action": "pause",
+      "milliseconds": 160.91,
+      "operationId": "7981b42d-5586-4b78-aae0-5a30530f06bc"
+    },
+    {
+      "round": 15,
+      "action": "open",
+      "milliseconds": 88.81,
+      "operationId": "39889472-cfc2-49e2-9c0b-f4d6cc210dba"
+    },
+    {
+      "round": 15,
+      "action": "join-before-leave",
+      "milliseconds": 136.59,
+      "operationId": "959a76c7-c1fd-4378-8050-75efcbab4510"
+    },
+    {
+      "round": 15,
+      "action": "leave",
+      "milliseconds": 154.75,
+      "operationId": "7a97cbb0-2717-411a-bbc8-e67cb47f144d"
+    },
+    {
+      "round": 15,
+      "action": "join-before-call",
+      "milliseconds": 155.01,
+      "operationId": "bcd1d4d1-b10c-434a-9442-0f33e0f7410d"
+    },
+    {
+      "round": 15,
+      "action": "call-topic",
+      "milliseconds": 154.48,
+      "operationId": "9bb9f6fb-511d-4105-9945-7f248645cc45"
+    },
+    {
+      "round": 15,
+      "action": "complete",
+      "milliseconds": 164.35,
+      "operationId": "dc461970-c45c-46fd-a825-9a315faa7247"
+    },
+    {
+      "round": 15,
+      "action": "join-before-next",
+      "milliseconds": 148.51,
+      "operationId": "a76abec1-7ece-442e-967e-f17d5a28046b"
+    },
+    {
+      "round": 15,
+      "action": "call-next",
+      "milliseconds": 179.25,
+      "operationId": "c6fffc12-3bf1-4ed1-a984-c31a093c3812"
+    },
+    {
+      "round": 15,
+      "action": "complete-after-next",
+      "milliseconds": 149.5,
+      "operationId": "d539d7d1-6d20-46b8-a80d-e50ea2220d76"
+    },
+    {
+      "round": 16,
+      "action": "pause",
+      "milliseconds": 118.01,
+      "operationId": "595a1df4-818d-4640-adf0-0dbf514c4f5e"
+    },
+    {
+      "round": 16,
+      "action": "open",
+      "milliseconds": 156.27,
+      "operationId": "0c281251-1c05-4584-b705-4c89d7615da8"
+    },
+    {
+      "round": 16,
+      "action": "join-before-leave",
+      "milliseconds": 178.29,
+      "operationId": "7a4afaa5-4dab-41a6-be82-89a118d720a5"
+    },
+    {
+      "round": 16,
+      "action": "leave",
+      "milliseconds": 165.92,
+      "operationId": "3e79d9ba-a076-4383-9740-5f61246be929"
+    },
+    {
+      "round": 16,
+      "action": "join-before-call",
+      "milliseconds": 197.78,
+      "operationId": "f7c972ec-6d7c-4643-b3f0-cfee7ff76d50"
+    },
+    {
+      "round": 16,
+      "action": "call-topic",
+      "milliseconds": 177.87,
+      "operationId": "8966c985-3716-44ed-ad13-dab3111e3058"
+    },
+    {
+      "round": 16,
+      "action": "complete",
+      "milliseconds": 155.42,
+      "operationId": "654a6c8d-3906-4b9b-93b8-b35f080dd549"
+    },
+    {
+      "round": 16,
+      "action": "join-before-next",
+      "milliseconds": 179.43,
+      "operationId": "25a0149c-8a9d-4f63-a90e-03553167b564"
+    },
+    {
+      "round": 16,
+      "action": "call-next",
+      "milliseconds": 194.25,
+      "operationId": "d55f7ab1-ab2b-457c-980b-e784a0687e50"
+    },
+    {
+      "round": 16,
+      "action": "complete-after-next",
+      "milliseconds": 102.49,
+      "operationId": "f9c1179a-cc8d-4639-9d84-ab4a547f6bce"
+    },
+    {
+      "round": 17,
+      "action": "pause",
+      "milliseconds": 176.54,
+      "operationId": "91f0419e-4300-4562-92e9-0ef7e509cd33"
+    },
+    {
+      "round": 17,
+      "action": "open",
+      "milliseconds": 176.4,
+      "operationId": "d87d8d33-6d8f-42f6-911d-2c035b413886"
+    },
+    {
+      "round": 17,
+      "action": "join-before-leave",
+      "milliseconds": 180.17,
+      "operationId": "c8a4ed9c-b58f-4c5b-b842-24182318286e"
+    },
+    {
+      "round": 17,
+      "action": "leave",
+      "milliseconds": 155.54,
+      "operationId": "76686808-ecfc-437f-a260-987b36771b8b"
+    },
+    {
+      "round": 17,
+      "action": "join-before-call",
+      "milliseconds": 177.49,
+      "operationId": "9e899ddf-13df-48aa-bddd-8d6da24906d2"
+    },
+    {
+      "round": 17,
+      "action": "call-topic",
+      "milliseconds": 177,
+      "operationId": "7bd8314c-a3f8-4004-a31d-cb06fa91ef41"
+    },
+    {
+      "round": 17,
+      "action": "complete",
+      "milliseconds": 169.79,
+      "operationId": "e30b6a49-61fb-4d53-9a78-3992aea8dab3"
+    },
+    {
+      "round": 17,
+      "action": "join-before-next",
+      "milliseconds": 119.94,
+      "operationId": "86eda49a-ffeb-473f-8136-eb96982be59a"
+    },
+    {
+      "round": 17,
+      "action": "call-next",
+      "milliseconds": 137.92,
+      "operationId": "abe60a18-7215-4fd7-ae3c-120fb04770fd"
+    },
+    {
+      "round": 17,
+      "action": "complete-after-next",
+      "milliseconds": 147.59,
+      "operationId": "747e358a-753b-457f-aa41-2d79b5040420"
+    },
+    {
+      "round": 18,
+      "action": "pause",
+      "milliseconds": 169.59,
+      "operationId": "8704fe10-5edf-4233-88f5-c55995e9774a"
+    },
+    {
+      "round": 18,
+      "action": "open",
+      "milliseconds": 145.9,
+      "operationId": "cd4ae8cd-553c-4f1a-ab11-eb51e0952a49"
+    },
+    {
+      "round": 18,
+      "action": "join-before-leave",
+      "milliseconds": 196.74,
+      "operationId": "8558bdfc-cecc-46e7-9b3a-46192569b180"
+    },
+    {
+      "round": 18,
+      "action": "leave",
+      "milliseconds": 128.03,
+      "operationId": "5d0a9aee-c6d2-4219-8fb0-5d83b619eeef"
+    },
+    {
+      "round": 18,
+      "action": "join-before-call",
+      "milliseconds": 146.42,
+      "operationId": "32427580-14cc-47f2-9d98-b94897c23b10"
+    },
+    {
+      "round": 18,
+      "action": "call-topic",
+      "milliseconds": 148.64,
+      "operationId": "d35770c6-c5e8-4750-9f8d-62d22133a3bc"
+    },
+    {
+      "round": 18,
+      "action": "complete",
+      "milliseconds": 165.21,
+      "operationId": "86ada776-9d51-4f56-97f7-bc4a05677d52"
+    },
+    {
+      "round": 18,
+      "action": "join-before-next",
+      "milliseconds": 177.89,
+      "operationId": "9542e83c-5fe3-46d2-88b2-17c85e0bb39b"
+    },
+    {
+      "round": 18,
+      "action": "call-next",
+      "milliseconds": 152.07,
+      "operationId": "a8b11470-c09f-422f-b77b-730687933660"
+    },
+    {
+      "round": 18,
+      "action": "complete-after-next",
+      "milliseconds": 150.74,
+      "operationId": "940a89fe-528e-4c82-81d7-dd140368e467"
+    },
+    {
+      "round": 19,
+      "action": "pause",
+      "milliseconds": 168.42,
+      "operationId": "e1b69962-4f70-4916-b960-71ba85c43fc0"
+    },
+    {
+      "round": 19,
+      "action": "open",
+      "milliseconds": 176.93,
+      "operationId": "62bf0c78-5800-4164-be57-837039585730"
+    },
+    {
+      "round": 19,
+      "action": "join-before-leave",
+      "milliseconds": 154.74,
+      "operationId": "1a917a97-f50f-4ac1-a029-5296b88c5e61"
+    },
+    {
+      "round": 19,
+      "action": "leave",
+      "milliseconds": 173.03,
+      "operationId": "6871b1f9-cbf2-422b-93e8-ea191aaa45c1"
+    },
+    {
+      "round": 19,
+      "action": "join-before-call",
+      "milliseconds": 197.36,
+      "operationId": "f2722f89-8d0d-4bad-824c-327c10b5f1a8"
+    },
+    {
+      "round": 19,
+      "action": "call-topic",
+      "milliseconds": 155.62,
+      "operationId": "03c555a8-f292-45c8-ac1d-932a7d051b4f"
+    },
+    {
+      "round": 19,
+      "action": "complete",
+      "milliseconds": 110.66,
+      "operationId": "e1e766f5-f518-4204-94aa-5ecc45a7f99d"
+    },
+    {
+      "round": 19,
+      "action": "join-before-next",
+      "milliseconds": 154.99,
+      "operationId": "8656e527-5aa0-49ab-85b7-16906a10cb61"
+    },
+    {
+      "round": 19,
+      "action": "call-next",
+      "milliseconds": 154.67,
+      "operationId": "f3091bee-7b15-47f3-9baa-a7ec3efc2f05"
+    },
+    {
+      "round": 19,
+      "action": "complete-after-next",
+      "milliseconds": 176.96,
+      "operationId": "95cbc336-7526-4010-a48d-d12f7e3c21ad"
+    },
+    {
+      "round": 20,
+      "action": "pause",
+      "milliseconds": 167.6,
+      "operationId": "5d435251-5134-4a6e-8755-ae40c8eaf64e"
+    },
+    {
+      "round": 20,
+      "action": "open",
+      "milliseconds": 175.87,
+      "operationId": "3b165b72-b4ad-4fba-bef5-5f0474acbc30"
+    },
+    {
+      "round": 20,
+      "action": "join-before-leave",
+      "milliseconds": 155.24,
+      "operationId": "5f848365-4b91-4013-b362-5ea062c4c442"
+    },
+    {
+      "round": 20,
+      "action": "leave",
+      "milliseconds": 174.31,
+      "operationId": "e15b3ea7-7f12-430d-b3e5-fdc745a39239"
+    },
+    {
+      "round": 20,
+      "action": "join-before-call",
+      "milliseconds": 157.58,
+      "operationId": "423ad355-ab40-4795-87f5-e55859fe15bc"
+    },
+    {
+      "round": 20,
+      "action": "call-topic",
+      "milliseconds": 139.51,
+      "operationId": "8ee0c2c2-342a-4169-bf16-b392932a1e8b"
+    },
+    {
+      "round": 20,
+      "action": "complete",
+      "milliseconds": 147.15,
+      "operationId": "a07b003f-03c3-44a2-944b-f26c3cd3659d"
+    },
+    {
+      "round": 20,
+      "action": "join-before-next",
+      "milliseconds": 147.43,
+      "operationId": "69c38b8d-d890-4b36-abb0-cbf2b0d8351b"
+    },
+    {
+      "round": 20,
+      "action": "call-next",
+      "milliseconds": 176.81,
+      "operationId": "e58e485d-eb2a-4bfd-a8b9-ddf55d9f5bfc"
+    },
+    {
+      "round": 20,
+      "action": "complete-after-next",
+      "milliseconds": 135.64,
+      "operationId": "0cbd02ed-44cb-412f-8aca-832b88a17e02"
+    },
+    {
+      "round": 21,
+      "action": "pause",
+      "milliseconds": 132.25,
+      "operationId": "8ffae2af-4efb-4956-8a63-e41f7b479544"
+    },
+    {
+      "round": 21,
+      "action": "open",
+      "milliseconds": 138.53,
+      "operationId": "5f086cbb-1e90-4ffc-a8fd-c99466497578"
+    },
+    {
+      "round": 21,
+      "action": "join-before-leave",
+      "milliseconds": 213.13,
+      "operationId": "5c930df8-f67b-4c0e-8b26-ca4e9cf41fba"
+    },
+    {
+      "round": 21,
+      "action": "leave",
+      "milliseconds": 178.38,
+      "operationId": "f36e6695-acdf-4a26-bb48-b118acd26060"
+    },
+    {
+      "round": 21,
+      "action": "join-before-call",
+      "milliseconds": 153.02,
+      "operationId": "2d2ef3a9-147a-4797-936f-6b58c16f03ad"
+    },
+    {
+      "round": 21,
+      "action": "call-topic",
+      "milliseconds": 162.67,
+      "operationId": "05d2aa02-c6ef-46f7-883b-d405e76f5a87"
+    },
+    {
+      "round": 21,
+      "action": "complete",
+      "milliseconds": 173.4,
+      "operationId": "65d399d6-9205-4196-bc3e-da1370644097"
+    },
+    {
+      "round": 21,
+      "action": "join-before-next",
+      "milliseconds": 196.33,
+      "operationId": "253510c7-45d0-4d94-8500-bceff8e457d1"
+    },
+    {
+      "round": 21,
+      "action": "call-next",
+      "milliseconds": 175.62,
+      "operationId": "fb93c35b-bdd5-47b9-8303-c16fc8959a11"
+    },
+    {
+      "round": 21,
+      "action": "complete-after-next",
+      "milliseconds": 178.16,
+      "operationId": "76b499f5-59ec-47c8-aa41-a5fd6f589927"
+    },
+    {
+      "round": 22,
+      "action": "pause",
+      "milliseconds": 166.01,
+      "operationId": "57042832-0fef-4bf1-abed-f68027f684fe"
+    },
+    {
+      "round": 22,
+      "action": "open",
+      "milliseconds": 173.3,
+      "operationId": "02cc6050-6f48-487d-ac8d-8e1b4208e6d3"
+    },
+    {
+      "round": 22,
+      "action": "join-before-leave",
+      "milliseconds": 210.94,
+      "operationId": "6f092f65-5f1b-4e77-a18f-0e3e30731f5d"
+    },
+    {
+      "round": 22,
+      "action": "leave",
+      "milliseconds": 172.74,
+      "operationId": "2590ff8c-b2b6-4b1d-832f-077a4acdc8e2"
+    },
+    {
+      "round": 22,
+      "action": "join-before-call",
+      "milliseconds": 173.52,
+      "operationId": "6f979952-fd09-44e4-8b0e-15c2fbaf6c8e"
+    },
+    {
+      "round": 22,
+      "action": "call-topic",
+      "milliseconds": 193.56,
+      "operationId": "65bc8a6f-fc3a-45bb-ae6a-571980df00b0"
+    },
+    {
+      "round": 22,
+      "action": "complete",
+      "milliseconds": 165.27,
+      "operationId": "586606d6-aee4-4bcf-a6ff-6f0a7f15f718"
+    },
+    {
+      "round": 22,
+      "action": "join-before-next",
+      "milliseconds": 194.4,
+      "operationId": "e74bbf1c-18a4-4804-93aa-9e9de1638faf"
+    },
+    {
+      "round": 22,
+      "action": "call-next",
+      "milliseconds": 135.31,
+      "operationId": "cf0008d1-2ba6-46f4-b7c5-c694ea10ab7b"
+    },
+    {
+      "round": 22,
+      "action": "complete-after-next",
+      "milliseconds": 138.45,
+      "operationId": "ecc1f05c-952d-4666-8529-9107c2d697dc"
+    },
+    {
+      "round": 23,
+      "action": "pause",
+      "milliseconds": 164.86,
+      "operationId": "fd764b9c-fa8d-4eb8-9dd7-cdcfc931d7b3"
+    },
+    {
+      "round": 23,
+      "action": "open",
+      "milliseconds": 135.82,
+      "operationId": "825c1f7b-987a-4a3e-830c-dd05ea63e8bd"
+    },
+    {
+      "round": 23,
+      "action": "join-before-leave",
+      "milliseconds": 197,
+      "operationId": "af151e3d-e86e-4eb5-bd94-1ef70e55f85e"
+    },
+    {
+      "round": 23,
+      "action": "leave",
+      "milliseconds": 179.07,
+      "operationId": "06092680-752b-43c8-9b61-0565acd6a4f4"
+    },
+    {
+      "round": 23,
+      "action": "join-before-call",
+      "milliseconds": 133.57,
+      "operationId": "e0135393-d7bd-4db0-b282-ab714de9d58e"
+    },
+    {
+      "round": 23,
+      "action": "call-topic",
+      "milliseconds": 152.95,
+      "operationId": "db099cf4-b75d-43a7-bdd8-4eb95b39a328"
+    },
+    {
+      "round": 23,
+      "action": "complete",
+      "milliseconds": 154.21,
+      "operationId": "55983a2a-ebf0-4403-8984-c24b4bbe3de7"
+    },
+    {
+      "round": 23,
+      "action": "join-before-next",
+      "milliseconds": 156.21,
+      "operationId": "92960ac8-2921-4887-b90d-bd503e1884a2"
+    },
+    {
+      "round": 23,
+      "action": "call-next",
+      "milliseconds": 177.65,
+      "operationId": "413deba3-b19d-42cd-8f4a-1d15b34b27cf"
+    },
+    {
+      "round": 23,
+      "action": "complete-after-next",
+      "milliseconds": 145.97,
+      "operationId": "3d41767f-c243-4110-836c-6fa6735de0fc"
+    },
+    {
+      "round": 24,
+      "action": "pause",
+      "milliseconds": 146.75,
+      "operationId": "0a156579-c178-4816-94d3-65d28a312c3d"
+    },
+    {
+      "round": 24,
+      "action": "open",
+      "milliseconds": 176.62,
+      "operationId": "d8cc46e7-f4cb-41c1-a424-b40fd841a77e"
+    },
+    {
+      "round": 24,
+      "action": "join-before-leave",
+      "milliseconds": 213.13,
+      "operationId": "47401dbf-bd37-4a4b-898b-4b09bc4ea9c6"
+    },
+    {
+      "round": 24,
+      "action": "leave",
+      "milliseconds": 180.8,
+      "operationId": "732a2c99-6e32-43c8-8652-2eb589404891"
+    },
+    {
+      "round": 24,
+      "action": "join-before-call",
+      "milliseconds": 131.23,
+      "operationId": "87b837c8-4a86-42f7-959b-5e2e175a07ee"
+    },
+    {
+      "round": 24,
+      "action": "call-topic",
+      "milliseconds": 153.09,
+      "operationId": "17494cfa-2c31-4fee-9965-6e764fff362d"
+    },
+    {
+      "round": 24,
+      "action": "complete",
+      "milliseconds": 187.98,
+      "operationId": "30f944d8-4d71-4ee1-bc9f-837d3cc9f67d"
+    },
+    {
+      "round": 24,
+      "action": "join-before-next",
+      "milliseconds": 197.51,
+      "operationId": "d4d88e62-4ada-4711-81dc-e1645c4779ec"
+    },
+    {
+      "round": 24,
+      "action": "call-next",
+      "milliseconds": 151.56,
+      "operationId": "17b9523d-47ac-4319-9720-baa9c5afc5a7"
+    },
+    {
+      "round": 24,
+      "action": "complete-after-next",
+      "milliseconds": 196.12,
+      "operationId": "a5041833-ab59-4e73-a108-be1f2f81d85f"
+    },
+    {
+      "round": 25,
+      "action": "pause",
+      "milliseconds": 168.12,
+      "operationId": "326af87f-1812-4947-88b5-736ba15fad93"
+    },
+    {
+      "round": 25,
+      "action": "open",
+      "milliseconds": 152.46,
+      "operationId": "6c8d7d5f-5e73-46e3-ab08-773ac0395b06"
+    },
+    {
+      "round": 25,
+      "action": "join-before-leave",
+      "milliseconds": 163.97,
+      "operationId": "2af24af3-f6d0-4169-9838-1fd5cfc704d1"
+    },
+    {
+      "round": 25,
+      "action": "leave",
+      "milliseconds": 177.22,
+      "operationId": "97e26004-b791-4360-8ee8-73d054b9c00c"
+    },
+    {
+      "round": 25,
+      "action": "join-before-call",
+      "milliseconds": 162.71,
+      "operationId": "dacb1750-87cd-4f14-a684-5a2e69f9e944"
+    },
+    {
+      "round": 25,
+      "action": "call-topic",
+      "milliseconds": 152.39,
+      "operationId": "b9997d63-513c-4d75-98bd-4bb3e3896427"
+    },
+    {
+      "round": 25,
+      "action": "complete",
+      "milliseconds": 150.82,
+      "operationId": "2cee68a8-41f5-46ab-9351-b474a1cd99a9"
+    },
+    {
+      "round": 25,
+      "action": "join-before-next",
+      "milliseconds": 196.17,
+      "operationId": "99b71cf8-344f-4903-9291-12b45ce24fd6"
+    },
+    {
+      "round": 25,
+      "action": "call-next",
+      "milliseconds": 160.67,
+      "operationId": "585bb20e-c2eb-40f3-9bdc-7d26777dd599"
+    },
+    {
+      "round": 25,
+      "action": "complete-after-next",
+      "milliseconds": 178.68,
+      "operationId": "5e20d9af-6b9d-4c35-9cfd-cfcae47b58da"
+    },
+    {
+      "round": 26,
+      "action": "pause",
+      "milliseconds": 146.53,
+      "operationId": "26f191ba-531a-4c83-8904-7e9e7f4ee9a0"
+    },
+    {
+      "round": 26,
+      "action": "open",
+      "milliseconds": 175.76,
+      "operationId": "6566301f-22d5-42c2-abee-bf14c4a594de"
+    },
+    {
+      "round": 26,
+      "action": "join-before-leave",
+      "milliseconds": 146.69,
+      "operationId": "9aea2021-f96a-43ca-b388-62f10e4cb1b2"
+    },
+    {
+      "round": 26,
+      "action": "leave",
+      "milliseconds": 144.84,
+      "operationId": "63d11002-303d-402f-b628-0245739c4bba"
+    },
+    {
+      "round": 26,
+      "action": "join-before-call",
+      "milliseconds": 194.68,
+      "operationId": "1ba8e0a1-08f9-486a-b91c-c0bd2001bef0"
+    },
+    {
+      "round": 26,
+      "action": "call-topic",
+      "milliseconds": 195.65,
+      "operationId": "7b2dc440-315f-4ac5-8e26-5907a901c757"
+    },
+    {
+      "round": 26,
+      "action": "complete",
+      "milliseconds": 178.39,
+      "operationId": "f574afe0-8d66-48cd-96a6-cd0aecbf4f75"
+    },
+    {
+      "round": 26,
+      "action": "join-before-next",
+      "milliseconds": 131.86,
+      "operationId": "b0d97c29-8c76-4d98-a9c2-a78055e088e7"
+    },
+    {
+      "round": 26,
+      "action": "call-next",
+      "milliseconds": 137.64,
+      "operationId": "01843c05-7e45-4bac-bd21-3bcbdbc15341"
+    },
+    {
+      "round": 26,
+      "action": "complete-after-next",
+      "milliseconds": 138.8,
+      "operationId": "b251c714-0ea6-416f-8f6a-1d314c6748a3"
+    },
+    {
+      "round": 27,
+      "action": "pause",
+      "milliseconds": 144.73,
+      "operationId": "f5341c54-dcc0-4bb6-a6ad-447f228ce231"
+    },
+    {
+      "round": 27,
+      "action": "open",
+      "milliseconds": 138.06,
+      "operationId": "61c9d545-dea2-4ac7-af1f-e35fcbd81e9e"
+    },
+    {
+      "round": 27,
+      "action": "join-before-leave",
+      "milliseconds": 180.24,
+      "operationId": "4835aec3-3a27-4df0-8e07-18c0034a6c16"
+    },
+    {
+      "round": 27,
+      "action": "leave",
+      "milliseconds": 165.88,
+      "operationId": "d9a30243-19d6-459d-b8f7-50add986be05"
+    },
+    {
+      "round": 27,
+      "action": "join-before-call",
+      "milliseconds": 148.52,
+      "operationId": "277ef669-e727-4f38-88b7-1b9051ed0272"
+    },
+    {
+      "round": 27,
+      "action": "call-topic",
+      "milliseconds": 156.37,
+      "operationId": "07a8455f-4916-4285-aced-189bdbfe8cb2"
+    },
+    {
+      "round": 27,
+      "action": "complete",
+      "milliseconds": 183.45,
+      "operationId": "78aa64d2-f1ce-4261-9c66-6243afc31251"
+    },
+    {
+      "round": 27,
+      "action": "join-before-next",
+      "milliseconds": 166.36,
+      "operationId": "8e0b1ba5-ff54-4ba3-80de-beb93eb66a4c"
+    },
+    {
+      "round": 27,
+      "action": "call-next",
+      "milliseconds": 189.03,
+      "operationId": "2eefa6d3-e534-4456-8772-489d77f7866a"
+    },
+    {
+      "round": 27,
+      "action": "complete-after-next",
+      "milliseconds": 149.95,
+      "operationId": "3b378e31-d276-4e24-9996-c71fcf62a311"
+    },
+    {
+      "round": 28,
+      "action": "pause",
+      "milliseconds": 160.66,
+      "operationId": "6892cc19-3b67-419f-9c82-0405c819e70b"
+    },
+    {
+      "round": 28,
+      "action": "open",
+      "milliseconds": 179.62,
+      "operationId": "0128d9e6-cabd-4252-b2e7-be845f9b6c8d"
+    },
+    {
+      "round": 28,
+      "action": "join-before-leave",
+      "milliseconds": 196.44,
+      "operationId": "fd2fd8f7-40d1-4dc4-86b6-9fe9789392d0"
+    },
+    {
+      "round": 28,
+      "action": "leave",
+      "milliseconds": 177.43,
+      "operationId": "44afece0-4dcc-4731-989a-500600674205"
+    },
+    {
+      "round": 28,
+      "action": "join-before-call",
+      "milliseconds": 147.46,
+      "operationId": "e733db05-18d0-4ab1-a74d-5f3621aa1d04"
+    },
+    {
+      "round": 28,
+      "action": "call-topic",
+      "milliseconds": 196.64,
+      "operationId": "e3147e2e-109c-4e0c-b614-6e570a810d4a"
+    },
+    {
+      "round": 28,
+      "action": "complete",
+      "milliseconds": 163.91,
+      "operationId": "8e7b2f4a-4086-49a3-840b-1ed6d9436904"
+    },
+    {
+      "round": 28,
+      "action": "join-before-next",
+      "milliseconds": 175.76,
+      "operationId": "970d881a-4746-4b72-8b67-66bd4e19f9a2"
+    },
+    {
+      "round": 28,
+      "action": "call-next",
+      "milliseconds": 192.84,
+      "operationId": "157b9a16-f03e-475d-bab5-a713ce36b10f"
+    },
+    {
+      "round": 28,
+      "action": "complete-after-next",
+      "milliseconds": 148.72,
+      "operationId": "0454ed73-46eb-4e37-a1a1-53ead85a6115"
+    },
+    {
+      "round": 29,
+      "action": "pause",
+      "milliseconds": 168.21,
+      "operationId": "1bfe2936-f331-44a0-9a98-112e405dd8aa"
+    },
+    {
+      "round": 29,
+      "action": "open",
+      "milliseconds": 182.15,
+      "operationId": "d9c763e0-6d71-438d-a087-51791b1c810d"
+    },
+    {
+      "round": 29,
+      "action": "join-before-leave",
+      "milliseconds": 163.24,
+      "operationId": "41429a6d-5e65-43d8-a708-c762dadef8f5"
+    },
+    {
+      "round": 29,
+      "action": "leave",
+      "milliseconds": 144.9,
+      "operationId": "d8fd9742-3c24-4cfd-867b-870726a2f5d3"
+    },
+    {
+      "round": 29,
+      "action": "join-before-call",
+      "milliseconds": 200.16,
+      "operationId": "8782bbf0-821c-46d1-b978-b448a1e91609"
+    },
+    {
+      "round": 29,
+      "action": "call-topic",
+      "milliseconds": 193.2,
+      "operationId": "b41bf73f-b1d5-41de-957a-4bcb615e4551"
+    },
+    {
+      "round": 29,
+      "action": "complete",
+      "milliseconds": 181.24,
+      "operationId": "0d577620-becb-4820-8bf8-4020675f7193"
+    },
+    {
+      "round": 29,
+      "action": "join-before-next",
+      "milliseconds": 129.17,
+      "operationId": "2dbecadf-06ca-433e-a8e7-c8c925dcb9c7"
+    },
+    {
+      "round": 29,
+      "action": "call-next",
+      "milliseconds": 197.68,
+      "operationId": "a31a9819-3af8-412d-bf8d-9e08f9f70c4c"
+    },
+    {
+      "round": 29,
+      "action": "complete-after-next",
+      "milliseconds": 150,
+      "operationId": "0858c450-0111-4574-8a99-a92b2fbb2892"
+    },
+    {
+      "round": 30,
+      "action": "pause",
+      "milliseconds": 166.27,
+      "operationId": "e1ba86a1-251b-4e85-8361-176d93e4dfff"
+    },
+    {
+      "round": 30,
+      "action": "open",
+      "milliseconds": 161.59,
+      "operationId": "d31f4b8f-4ae0-4528-8c9c-90ab4a0124bc"
+    },
+    {
+      "round": 30,
+      "action": "join-before-leave",
+      "milliseconds": 178.02,
+      "operationId": "989717bc-5bd9-4888-a104-d953603611d5"
+    },
+    {
+      "round": 30,
+      "action": "leave",
+      "milliseconds": 156.67,
+      "operationId": "95819420-e5ae-4fdd-b965-19b38cdbf282"
+    },
+    {
+      "round": 30,
+      "action": "join-before-call",
+      "milliseconds": 163.15,
+      "operationId": "be0a8482-5457-47b2-b447-9cc01f2f2666"
+    },
+    {
+      "round": 30,
+      "action": "call-topic",
+      "milliseconds": 146.81,
+      "operationId": "44c2145b-671f-4e5f-9834-1f68e708e8ce"
+    },
+    {
+      "round": 30,
+      "action": "complete",
+      "milliseconds": 179.36,
+      "operationId": "245ef25c-323a-4775-ad4e-58b60ab73864"
+    },
+    {
+      "round": 30,
+      "action": "join-before-next",
+      "milliseconds": 113.74,
+      "operationId": "2bdfc24e-bd7d-4b83-87f2-983440f66b9e"
+    },
+    {
+      "round": 30,
+      "action": "call-next",
+      "milliseconds": 148.61,
+      "operationId": "f99e5253-2a29-4794-81b5-3b788f454b4a"
+    },
+    {
+      "round": 30,
+      "action": "complete-after-next",
+      "milliseconds": 179.5,
+      "operationId": "3d948d44-283f-40d6-a52a-19d7e697b773"
+    }
+  ]
+}

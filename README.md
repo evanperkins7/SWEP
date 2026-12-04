@@ -2,6 +2,8 @@
 
 A shared office-hours queue for CS 5213, built with React and TypeScript. A host creates a room, students join with its code, and live updates keep independent browsers on the same queue. P2 is the implementation baseline.
 
+For the class submission, start with the [evaluation report](docs/evaluation/REPORT.md), [fresh-clone test results](docs/evaluation/CANDIDATE.md), [presentation](docs/demo/TAble.pptx) and [live demo guide](docs/demo/LIVE_DEMO.md).
+
 ## Run from a fresh clone
 
 Install Node.js 24, npm 10 or newer, and a Java 21+ JDK. Check `node --version`, `npm --version`, and `java -version` first.
@@ -54,12 +56,14 @@ Stop a manually running emulator suite before running integration or browser com
 
 For the extended evaluation, run `npm run test:restart` to exercise persistent browser profiles and an emulator snapshot import. Run `npm run test:latency` to measure action-to-render time at classroom sizes of 10, 25 and 50. The latter takes several minutes.
 
+Use `npm run report:latency` after a measurement, or supply a saved results directory. The command prints sample counts, percentiles and threshold misses. It exits with status 1 when an observation exceeds P2’s two seconds.
+
 `npm run build` builds the frontend and managed functions. `npm run format` applies formatting. See the [student guide](docs/guides/STUDENT.md), [host manual](docs/guides/HOST.md) and [maintainer guide](docs/development/MAINTAINER.md).
 
 ## Delivery status
 
 See [implementation status](docs/IMPLEMENTATION_STATUS.md), [requirements reconciliation](docs/requirements/P1_P2_RECONCILIATION.md), and [the branch roadmap](docs/PROJECT_COMPLETION_PLAN.md).
 
-The [acceptance results](docs/evaluation/ACCEPTANCE.md) cover the host and student workflows. The [timing report](docs/evaluation/PERFORMANCE.md) includes both cold-start misses and all 900 warm observations. Physical devices, a production classroom and outside-team sessions remain open.
+The [acceptance results](docs/evaluation/ACCEPTANCE.md) cover the host and student workflows. The [timing report](docs/evaluation/PERFORMANCE.md) includes all four cold-start misses and 1,800 warm observations across two runs. Physical devices, a production classroom and outside-team sessions remain open.
 
 The first room starts empty. Illustrations are original SVG pixel art. The build bundles DM Sans and Space Grotesk with their licenses in `public/licenses/`.
