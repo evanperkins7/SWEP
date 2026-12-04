@@ -13,7 +13,7 @@ P2 is the source of truth. Implementation starts from planning commit `1814d71` 
 | B07 atomic host actions | Local checks passed | Seven backend scenarios passed on the emulators, including simultaneous call/leave, group/next, empty-queue replay after a later arrival, and duplicate completion. Host feedback uses the committed result. |
 | B08 realtime and recovery | Local checks passed | 21 unit/controller tests and both builds passed. Two new Chrome scenarios passed in 19.9 s. One cut the database socket while the host called the student. One discarded a successful call reply while two students waited. |
 | B09 browser regressions | Local checks passed | Windows Chrome verified adjacent field errors, focus and corrected fields, normalized pasted codes, both table views at 0/1/8/9/16/50 students, and position 50 after a search. The classroom fixture signs in each student separately and uses the managed join command. |
-| B10 accessibility and browsers | Pending | |
+| B10 accessibility and browsers | Local browser matrix passed | Six lifecycle scenarios passed on Chrome, Playwright Firefox and WebKit at desktop and phone widths. A keyboard dialog test and axe scans on settings and join passed after fixing 22 student-form contrast findings. Physical devices, branded Safari and screen-reader observation are pending. |
 | B11 acceptance and races | Pending | |
 | B12 nonfunctional evaluation | Pending | |
 | B13 outside users | Pending human sessions | No participants have been recruited or observed |
