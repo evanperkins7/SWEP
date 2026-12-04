@@ -70,7 +70,7 @@
 }
 .character-preview > span:last-child {
   font:
-    600 9px "Space Grotesk",
+    600 9px "Space Grotesk Variable",
     monospace;
   letter-spacing: 1px;
   margin-top: 12px;
@@ -246,7 +246,7 @@
   left: calc(50% - 49px);
   color: #778761;
   font:
-    500 11px "Space Grotesk",
+    500 11px "Space Grotesk Variable",
     monospace;
 }
 .seat-name {
@@ -345,7 +345,7 @@
   width: 240px;
   color: #805f38;
   font:
-    600 23px "Space Grotesk",
+    600 23px "Space Grotesk Variable",
     monospace;
   letter-spacing: -1px;
 }
@@ -353,7 +353,7 @@
   flex-basis: 100%;
   text-align: center;
   font:
-    500 8px "Space Grotesk",
+    500 8px "Space Grotesk Variable",
     monospace;
   letter-spacing: 1px;
 }
