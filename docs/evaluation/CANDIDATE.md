@@ -14,7 +14,7 @@ The [case-by-case record](../evidence/candidate-checks.json) includes test names
 
 ## Findings during release verification
 
-- A mobile-width WebKit run reached the join form after the student immediately reloaded a visible ticket. The app now saves student and host references before painting the new state. A second observed run failed earlier during keyboard entry, when the name input stayed empty. The matrix checks each typed field before submission.
+- A mobile-width WebKit run reached the join form after the student immediately reloaded a visible ticket. The app now saves student and host references before painting the new state. A second observed run failed earlier during keyboard entry, when the name input stayed empty. The matrix now brings the student browser to the foreground, sends keys to each named control and checks the actual field value. All six configurations passed with this change, followed by four consecutive WebKit phone-width passes without retries.
 - The original lock produced four high production dependency findings on the Firestore-to-gRPC path. TAble uses Realtime Database. The scoped override selects gRPC 1.14.7, already used by Firebase Admin. Compatible patch updates also moved Vite to 6.4.6. The revised clean install's `npm audit --omit=dev` reported **zero** findings. The full install still reported **14 moderate and one high** in development dependencies. The remaining high finding involves the CLI's transitive `tar` package. These counts describe the registry advisory database on the test date.
 - Vite reported a bundle-size warning during the production build. The [latency evaluation](PERFORMANCE.md) records the browser-observed behavior. The [review log](CODE_REVIEW.md) records defects found by code inspection.
 
