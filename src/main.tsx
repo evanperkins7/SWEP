@@ -38,6 +38,12 @@ import { createControllers } from "./controllers.ts";
 import { useSharedRooms } from "./useSharedRooms.ts";
 import { emptySession, loadSession, saveSession } from "./session.ts";
 import type { TicketReference } from "./session.ts";
+import {
+  ValidatedForm,
+  FieldInput,
+  FieldTextarea,
+  FieldError,
+} from "./ValidatedForm";
 import "./styles.css";
 import "./shared.css";
 import "./avatars.css";
@@ -679,7 +685,10 @@ function App({ backend }: { backend: SharedBackend }) {
                                 <strong>
                                   {t.name} <span>· {students.length}</span>
                                 </strong>
-                                <button onClick={() => callTopic(t.id)}>
+                                <button
+                                  title={`Call all ${waiting.filter((s) => s.topicId === t.id).length} waiting for ${t.name}`}
+                                  onClick={() => callTopic(t.id)}
+                                >
                                   Help group <ArrowRight size={14} />
                                 </button>
                               </div>
@@ -944,7 +953,7 @@ function App({ backend }: { backend: SharedBackend }) {
                         </button>
                       </div>
                     ) : selectedStudentRoom ? (
-                      <form
+                      <ValidatedForm
                         key={selectedStudentRoom.code}
                         onSubmit={(e) => {
                           e.preventDefault();
@@ -985,7 +994,7 @@ function App({ backend }: { backend: SharedBackend }) {
                         <h2>{selectedStudentRoom.course}</h2>
                         <label>
                           Your name
-                          <input
+                          <FieldInput
                             name="name"
                             required
                             maxLength={60}
@@ -993,13 +1002,14 @@ function App({ backend }: { backend: SharedBackend }) {
                             autoComplete="name"
                           />
                         </label>
+                        <FieldError name="name" />
                         <AvatarBuilder value={avatar} onChange={setAvatar} />
                         <fieldset>
                           <legend>What brings you in?</legend>
                           <div className="student-topic-options">
                             {selectedStudentRoom.topics.map((t) => (
                               <label key={t.id} className={t.color}>
-                                <input
+                                <FieldInput
                                   type="radio"
                                   name="topic"
                                   value={t.id}
@@ -1010,9 +1020,10 @@ function App({ backend }: { backend: SharedBackend }) {
                             ))}
                           </div>
                         </fieldset>
+                        <FieldError name="topic" />
                         <label>
                           Your question
-                          <textarea
+                          <FieldTextarea
                             name="question"
                             required
                             maxLength={300}
@@ -1020,6 +1031,7 @@ function App({ backend }: { backend: SharedBackend }) {
                             placeholder="Where are you getting stuck?"
                           />
                         </label>
+                        <FieldError name="question" />
                         {error && (
                           <p role="alert" className="form-error">
                             {error}
@@ -1036,9 +1048,9 @@ function App({ backend }: { backend: SharedBackend }) {
                         >
                           Take a seat <ArrowRight size={17} />
                         </button>
-                      </form>
+                      </ValidatedForm>
                     ) : (
-                      <form
+                      <ValidatedForm
                         onSubmit={(e) => {
                           e.preventDefault();
                           void runAction(async () => {
@@ -1055,20 +1067,21 @@ function App({ backend }: { backend: SharedBackend }) {
                         <p>Enter the code from your TA or instructor.</p>
                         <label>
                           Room code
-                          <input
+                          <FieldInput
+                            name="roomCode"
                             className="code-input"
                             placeholder="ABC123"
                             value={joinCode}
                             onChange={(e) =>
-                              setJoinCode(e.target.value.toUpperCase())
+                              setJoinCode(e.target.value.trim().toUpperCase())
                             }
                             required
-                            maxLength={6}
-                            minLength={6}
+
                             autoCapitalize="characters"
                             autoComplete="off"
                           />
                         </label>
+                        <FieldError name="roomCode" />
                         {error && (
                           <p role="alert" className="form-error">
                             {error}
@@ -1077,14 +1090,16 @@ function App({ backend }: { backend: SharedBackend }) {
                         <button className="button primary full-button">
                           Find my room <ArrowRight size={17} />
                         </button>
-                        <button
-                          type="button"
-                          className="try-demo"
-                          onClick={() => setJoinCode(room.code)}
-                        >
-                          Trying it out? Use <b>{room.code}</b>
-                        </button>
-                      </form>
+                        {ownedCodes.includes(room.code) && (
+                          <button
+                            type="button"
+                            className="try-demo"
+                            onClick={() => setJoinCode(room.code)}
+                          >
+                            Trying it out? Use <b>{room.code}</b>
+                          </button>
+                        )}
+                      </ValidatedForm>
                     )}
                   </div>
                   <div className="student-welcome">
@@ -1135,7 +1150,7 @@ function App({ backend }: { backend: SharedBackend }) {
           <X size={20} />
         </button>
         {modal === "room" && (
-          <form
+          <ValidatedForm
             onSubmit={(e) => {
               e.preventDefault();
               const data = new FormData(e.currentTarget);
@@ -1158,22 +1173,24 @@ function App({ backend }: { backend: SharedBackend }) {
             <p>Set up your office hours. We’ll handle the line.</p>
             <label>
               Course or room name
-              <input
+              <FieldInput
                 name="course"
                 required
                 maxLength={60}
                 placeholder="CS 241 · Office hours"
               />
             </label>
+            <FieldError name="course" />
             <label>
               A welcome for your students
-              <input
+              <FieldInput
                 name="title"
                 required
                 maxLength={75}
                 defaultValue="Let’s figure it out, together."
               />
             </label>
+            <FieldError name="title" />
             {error && (
               <p role="alert" className="form-error">
                 {error}
@@ -1185,7 +1202,7 @@ function App({ backend }: { backend: SharedBackend }) {
             >
               Create room <Plus size={16} />
             </button>
-          </form>
+          </ValidatedForm>
         )}
         {modal === "settings" && (
           <SettingsForm
@@ -1250,8 +1267,19 @@ function SettingsForm({
 }) {
   const [topics, setTopics] = useState(room.topics.map((t) => ({ ...t })));
   const [topicName, setTopicName] = useState("");
+  const topicError =
+    topicName && !topicName.trim()
+      ? "Enter a topic name."
+      : topicName &&
+          topics.some(
+            (t) => t.name.toLowerCase() === topicName.trim().toLowerCase(),
+          )
+        ? "A topic with this name already exists."
+        : topicName && topics.length >= 8
+          ? "This room already has eight topics."
+          : "";
   return (
-    <form
+    <ValidatedForm
       onSubmit={(e) => {
         e.preventDefault();
         const data = new FormData(e.currentTarget);
@@ -1264,17 +1292,24 @@ function SettingsForm({
       <h2>Room settings</h2>
       <label>
         Course or room name
-        <input
+        <FieldInput
           name="course"
           required
           maxLength={60}
           defaultValue={room.course}
         />
       </label>
+      <FieldError name="course" />
       <label>
         Welcome message
-        <input name="title" required maxLength={75} defaultValue={room.title} />
+        <FieldInput
+          name="title"
+          required
+          maxLength={75}
+          defaultValue={room.title}
+        />
       </label>
+      <FieldError name="title" />
       <label>Help topics</label>
       <div className="editable-topics">
         {topics.map((t) => {
@@ -1301,6 +1336,8 @@ function SettingsForm({
       </div>
       <div className="topic-input">
         <input
+          aria-invalid={Boolean(topicError)}
+          aria-describedby={topicError ? "new-topic-error" : undefined}
           aria-label="New topic name"
           value={topicName}
           maxLength={30}
@@ -1332,6 +1369,11 @@ function SettingsForm({
           <Plus size={16} /> Add
         </button>
       </div>
+      {topicError && (
+        <p className="form-error" role="alert" id="new-topic-error">
+          {topicError}
+        </p>
+      )}
       <p className="form-hint">
         Up to 8 topics. Topics with waiting students stay available.
       </p>
@@ -1343,7 +1385,7 @@ function SettingsForm({
       <button className="button primary full-button" disabled={pending}>
         Save changes <Check size={16} />
       </button>
-    </form>
+    </ValidatedForm>
   );
 }
 
