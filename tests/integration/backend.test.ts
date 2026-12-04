@@ -236,3 +236,76 @@ test("closed rooms and missing identity are rejected by the managed controller",
   const body = (await response.json()) as { error: { status: string } };
   assert.equal(body.error.status, "UNAUTHENTICATED");
 });
+
+test("a call racing a leave produces exactly one legal outcome", async () => {
+  const code = await create();
+  const {
+    ids: [id],
+  } = await alice.execute(code, op(), {
+    action: "join",
+    student: student("Alice"),
+  });
+  const [call, leave] = await Promise.all([
+    host.execute(code, op(), { action: "callNext" }),
+    alice.execute(code, op(), { action: "leave", id }).then(
+      () => "left",
+      (error: Error) => {
+        assert.match(error.message, /already been called/);
+        return "helping";
+      },
+    ),
+  ]);
+  assert.deepEqual(call.ids, leave === "left" ? [] : [id]);
+  const room = await host.lookup(code);
+  assert.deepEqual(
+    room.students.map((s) => [s.id, s.status]),
+    [[id, leave]],
+  );
+});
+
+test("a group and next claim each ticket once, and completion can be safely replayed", async () => {
+  const code = await create();
+  const first = await alice.execute(code, op(), {
+    action: "join",
+    student: student("Alice"),
+  });
+  const second = await bob.execute(code, op(), {
+    action: "join",
+    student: student("Bob"),
+  });
+  const calls = await Promise.all([
+    host.execute(code, op(), { action: "callTopic", topicId: "concept" }),
+    host.execute(code, op(), { action: "callNext" }),
+  ]);
+  assert.deepEqual(
+    calls.flatMap((result) => result.ids).sort(),
+    [...first.ids, ...second.ids].sort(),
+  );
+  const empty = op();
+  assert.deepEqual(
+    (await host.execute(code, empty, { action: "callNext" })).ids,
+    [],
+  );
+  const completion = { action: "complete" as const, id: first.ids[0] };
+  const completed = await Promise.all([
+    host.execute(code, op(), completion),
+    host.execute(code, op(), completion),
+  ]);
+  for (const result of completed) assert.deepEqual(result.ids, first.ids);
+  await assert.rejects(
+    host.execute(code, op(), { action: "call", id: first.ids[0] }),
+    /no longer waiting/,
+  );
+  const later = await alice.execute(code, op(), {
+    action: "join",
+    student: student("Alice returns"),
+  });
+  assert.deepEqual(
+    (await host.execute(code, empty, { action: "callNext" })).ids,
+    [],
+  );
+  assert.deepEqual(
+    (await host.execute(code, op(), { action: "callNext" })).ids,
+    later.ids,
+  );
+});
