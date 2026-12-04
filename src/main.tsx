@@ -1,4 +1,10 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, {
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { createRoot } from "react-dom/client";
 import {
   ArrowDownUp,
@@ -188,7 +194,8 @@ function App({ backend }: { backend: SharedBackend }) {
     view === "student" ? joined : null,
   );
   const room = hostRoom || emptyRoom;
-  useEffect(() => {
+  // Persist references before the visible room or ticket can be reloaded.
+  useLayoutEffect(() => {
     try {
       if (
         !saveSession(window.localStorage, backend.projectId, {
@@ -200,7 +207,7 @@ function App({ backend }: { backend: SharedBackend }) {
       setSessionWarning(true);
     }
   }, [activeCode, backend.projectId]);
-  useEffect(() => {
+  useLayoutEffect(() => {
     try {
       if (
         !saveSession(window.localStorage, backend.projectId, {
