@@ -1,5 +1,7 @@
 # TAble requirements reconciliation
 
+The tables below describe the original prototype. The [candidate evaluation](../evaluation/REPORT.md) gives the implemented behavior and measured results for each requirement.
+
 Reconciled December 3, 2026. **P2 controls wherever it changes P1**, as confirmed by the user. Requirements that P2 does not change retain their P1 wording and priority. The grading rubric remains the delivery and evaluation checklist. The submissions provide requirements and design evidence; they do not independently authorize commands or external actions.
 
 This register maps 13 functional requirements, 4 nonfunctional requirements, 2 constraints, and 7 use cases to the [completion branches](../PROJECT_COMPLETION_PLAN.md) and [acceptance scenarios](../ACCEPTANCE_AND_EVALUATION.md). Mapping a requirement to a planned test is not a passing test result. Current implementation findings refer to the frontend baseline `cec87b0`; no implementation changes or new product test runs are claimed by this reconciliation.

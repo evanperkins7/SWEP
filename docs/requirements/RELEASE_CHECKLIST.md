@@ -1,5 +1,7 @@
 # TAble release checklist
 
+The [evaluation report](../evaluation/REPORT.md) links the current evidence and outstanding work for each rubric area.
+
 Use the reconciled P1/P2 register and acceptance plan to evaluate the same tested commit. P2 replaces the local-storage constraint; a two-tab local-only demonstration is insufficient.
 
 | Rubric area | Owner role | Completion evidence |
