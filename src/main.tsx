@@ -36,6 +36,8 @@ import type { SharedBackend } from "./backend/firebase.ts";
 import { readBackendConfig } from "./config.ts";
 import { createControllers } from "./controllers.ts";
 import { useSharedRooms } from "./useSharedRooms.ts";
+import { emptySession, loadSession, saveSession } from "./session.ts";
+import type { TicketReference } from "./session.ts";
 import "./styles.css";
 import "./shared.css";
 import "./avatars.css";
@@ -122,8 +124,16 @@ function Classroom() {
   );
 }
 function App({ backend }: { backend: SharedBackend }) {
+  const [initialSession] = useState(() => {
+    try {
+      return loadSession(window.localStorage, backend.projectId);
+    } catch {
+      return emptySession();
+    }
+  });
+  const [sessionWarning, setSessionWarning] = useState(false);
   const controllers = useMemo(() => createControllers(backend), [backend]);
-  const [activeCode, setActiveCode] = useState("");
+  const [activeCode, setActiveCode] = useState(initialSession.activeCode || "");
   const [pending, setPending] = useState(false);
   const pendingRef = useRef(false);
   const [view, setCurrentView] = useState<AppView>(viewFromHash);
@@ -145,10 +155,12 @@ function App({ backend }: { backend: SharedBackend }) {
   const [toast, setToast] = useState("");
   const [now, setNow] = useState(Date.now());
   const [joinCode, setJoinCode] = useState("");
-  const [joined, setJoined] = useState<{ code: string; id: string } | null>(
-    null,
+  const [joined, setJoined] = useState<TicketReference | null>(
+    initialSession.joined,
   );
-  const [studentRoom, setStudentRoom] = useState<string | null>(null);
+  const [studentRoom, setStudentRoom] = useState<string | null>(
+    initialSession.studentCode,
+  );
   const [error, setError] = useState("");
   const [avatar, setAvatar] = useState<Avatar>({ ...defaultAvatar });
   const {
@@ -157,11 +169,30 @@ function App({ backend }: { backend: SharedBackend }) {
     loading,
     connected,
     error: connectionError,
+    ticketIssue,
+    ticketLoading,
   } = useSharedRooms(backend, studentRoom, joined);
   const room =
     rooms.find((r) => r.code === activeCode && ownedCodes.includes(r.code)) ||
     rooms.find((r) => ownedCodes.includes(r.code)) ||
     emptyRoom;
+  useEffect(() => {
+    try {
+      setSessionWarning(
+        !saveSession(window.localStorage, backend.projectId, {
+          activeCode: activeCode || null,
+          studentCode: studentRoom,
+          joined,
+        }),
+      );
+    } catch {
+      setSessionWarning(true);
+    }
+  }, [activeCode, studentRoom, joined, backend.projectId]);
+  useEffect(() => {
+    if (!loading && ownedCodes.length && !ownedCodes.includes(activeCode))
+      setActiveCode(ownedCodes[0]);
+  }, [loading, ownedCodes.join("|"), activeCode]);
   const waiting = waitingStudents(room);
   const helping = room.students.filter((s) => s.status === "helping");
   const done = room.students.filter((s) => s.status === "done");
@@ -293,13 +324,22 @@ function App({ backend }: { backend: SharedBackend }) {
   const selectedStudentRoom = rooms.find((r) => r.code === studentRoom);
   const joinedRoom = rooms.find((r) => r.code === joined?.code);
   const currentStudent = joinedRoom?.students.find((s) => s.id === joined?.id);
+  useEffect(() => {
+    if (currentStudent?.status === "left") {
+      setJoined(null);
+      setStudentRoom(null);
+      setToast(
+        "You left the queue. Your request was removed from the active line.",
+      );
+    }
+  }, [currentStudent?.status]);
   return (
     <div
       className="app-shell"
       aria-busy={pending}
       data-connection={connected ? "connected" : "disconnected"}
     >
-      {(loading || !connected || connectionError) && (
+      {(loading || !connected || connectionError || sessionWarning) && (
         <div
           className="connection-banner"
           role={connectionError ? "alert" : "status"}
@@ -307,7 +347,9 @@ function App({ backend }: { backend: SharedBackend }) {
           {connectionError ||
             (loading
               ? "Connecting to your office hours…"
-              : "Connection lost. Your queue will return when the service is available.")}
+              : !connected
+                ? "Connection lost. Your queue will return when the service is available."
+                : "Your browser cannot save ticket references. Keep this tab open.")}
           {connectionError && (
             <button
               className="text-button"
@@ -803,7 +845,26 @@ function App({ backend }: { backend: SharedBackend }) {
                 </p>
                 <div className="student-layout">
                   <div className="student-form-panel">
-                    {currentStudent && joinedRoom ? (
+                    {joined && ticketLoading ? (
+                      <div className="ticket" role="status">
+                        <h2>Restoring your ticket…</h2>
+                      </div>
+                    ) : joined && ticketIssue ? (
+                      <div className="ticket">
+                        <h2>We could not restore this ticket</h2>
+                        <p role="alert">{ticketIssue}</p>
+                        <button
+                          className="button neutral"
+                          onClick={() => {
+                            setJoined(null);
+                            setStudentRoom(null);
+                            setError("");
+                          }}
+                        >
+                          Back to join
+                        </button>
+                      </div>
+                    ) : currentStudent && joinedRoom ? (
                       <div className="ticket">
                         <div className="ticket-character">
                           <PixelAvatar
@@ -895,7 +956,12 @@ function App({ backend }: { backend: SharedBackend }) {
                                 avatar: { ...avatar },
                               },
                             );
-                            setJoined({ code: result.code, id: result.ids[0] });
+                            setJoined({
+                              code: result.code,
+                              id: result.ids[0],
+                              studentId: await backend.ready,
+                            });
+                            requestAnimationFrame(() => window.scrollTo(0, 0));
                             setError("");
                           });
                         }}
