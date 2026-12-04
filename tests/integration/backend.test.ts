@@ -345,24 +345,25 @@ test("closing arrivals concurrently with a join preserves the committed result",
 test("saving metadata during join, call and completion retains every committed field", async () => {
   const code = await create();
   const topics = (await host.lookup(code)).topics;
-  const save = (title: string) =>
+  const save = (title: string, expectedVersion: number) =>
     host.execute(code, op(), {
       action: "settings",
       course: "Concurrent editing",
+      expectedVersion,
       title,
       topics,
     });
   const [joined] = await Promise.all([
     alice.execute(code, op(), { action: "join", student: student("Alice") }),
-    save("Arriving"),
+    save("Arriving", 0),
   ]);
   await Promise.all([
     host.execute(code, op(), { action: "callNext" }),
-    save("Helping"),
+    save("Helping", 1),
   ]);
   await Promise.all([
     host.execute(code, op(), { action: "complete", id: joined.ids[0] }),
-    save("Finished"),
+    save("Finished", 2),
   ]);
   const room = await roomUntil(
     host,

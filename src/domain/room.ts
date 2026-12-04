@@ -48,6 +48,7 @@ export function publicQueue(record: RoomRecord) {
     topics: record.topics,
     createdAt: record.createdAt,
     revision: record.revision,
+    settingsVersion: record.settingsVersion || 0,
     // Question text and ownership stay private. The public queue carries only display information.
     students: Object.fromEntries(
       Object.values(record.requests || {}).map((request) => {
@@ -157,6 +158,12 @@ export function applyCommand(
       break;
     }
     case "settings": {
+      const version = record.settingsVersion || 0;
+      if ((input.expectedVersion || 0) !== version)
+        throw new QueueError(
+          "failed-precondition",
+          "Room settings changed in another tab. Close and reopen settings before saving.",
+        );
       const kept = new Set(input.topics.map((t) => t.id));
       if (
         Object.values(requests).some((r) => isActive(r) && !kept.has(r.topicId))
@@ -166,6 +173,7 @@ export function applyCommand(
           "A removed topic now has active students. Reload the topics and try again.",
           "topics",
         );
+      record.settingsVersion = version + 1;
       record.course = input.course;
       record.title = input.title;
       record.topics = input.topics;

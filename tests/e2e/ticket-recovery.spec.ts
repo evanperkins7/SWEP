@@ -41,7 +41,7 @@ test("Waiting and Helping tickets restore after refresh and page reopening", asy
     ).toBeDisabled();
     await student.page.close();
     const reopened = await student.context.newPage();
-    await reopened.goto("http://127.0.0.1:5173/#/student");
+    await reopened.goto("http://127.0.0.1:5173/");
     await connected(reopened);
     await expect(
       reopened.getByRole("heading", {

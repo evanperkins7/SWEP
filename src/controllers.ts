@@ -67,8 +67,13 @@ export function createControllers(
           gateway.create(parsed, id),
         );
       },
-      save: (code: string, details: RoomDetails, topics: Topic[]) =>
-        run(code, { action: "settings", ...details, topics }),
+      save: (
+        code: string,
+        details: RoomDetails,
+        topics: Topic[],
+        expectedVersion = 0,
+      ) =>
+        run(code, { action: "settings", ...details, topics, expectedVersion }),
       setOpen: (code: string, open: boolean) =>
         run(code, { action: "setOpen", open }),
     },
