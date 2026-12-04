@@ -16,7 +16,7 @@ P2 is the source of truth. Implementation starts from planning commit `1814d71` 
 | B10 accessibility and browsers | Local browser matrix passed | Six lifecycle scenarios passed on Chrome, Playwright Firefox and WebKit at desktop and phone widths. A keyboard dialog test and axe scans on settings and join passed after fixing 22 student-form contrast findings. Physical devices, branded Safari and screen-reader observation are pending. |
 | B11 acceptance and races | Local suites passed | 11 backend scenarios, 17 browser scenarios in the full run, then 4 targeted passes after extending FIFO and unknown-code coverage (19 distinct browser scenarios total). See the [scenario results](evaluation/ACCEPTANCE.md). |
 | B12 nonfunctional evaluation | Measured on local services | Two cold-start timings missed 2 s. All 900 warm observations passed. Persistent browser profiles recovered the room and ticket. Importing an emulator export restored the records and invalidated prior anonymous sessions. See [timings](evaluation/PERFORMANCE.md) and [recovery](evaluation/RECOVERY.md). |
-| B13 outside users | Pending human sessions | No participants have been recruited or observed |
+| B13 outside users | Protocol ready, zero recorded participants | The [five-task session guide](evaluation/OUTSIDE_USERS.md) includes consent, observation, triage and retest fields. Actual outside-team findings remain outstanding. |
 | B14 guides and developer docs | Pending | |
 | B15 review and release candidate | Pending teammate review | |
 | B16 demo and submission | Pending deadline and rehearsal | |
