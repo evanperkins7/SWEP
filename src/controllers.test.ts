@@ -66,3 +66,33 @@ test("invalid commands never cross the controller gateway", () => {
   );
   assert.equal(invocations, 0);
 });
+
+test("an unconfirmed call reuses its receipt across automatic and manual retries", async () => {
+  const ids: string[] = [];
+  let counter = 0;
+  const controller = createControllers(
+    {
+      async create() {
+        return { code: "ABC234" };
+      },
+      async execute(code, id) {
+        ids.push(id);
+        if (ids.length <= 2)
+          throw Object.assign(new Error("lost reply"), {
+            code: "functions/unavailable",
+          });
+        return { code, ids: [id] };
+      },
+    },
+    () => "command-" + ++counter,
+  );
+  await assert.rejects(
+    controller.queue.callNext("ABC234"),
+    /could not confirm/,
+  );
+  assert.deepEqual((await controller.queue.callNext("ABC234")).ids, [
+    "command-1",
+  ]);
+  await controller.queue.callNext("ABC234");
+  assert.deepEqual(ids, ["command-1", "command-1", "command-1", "command-2"]);
+});
