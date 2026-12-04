@@ -256,22 +256,28 @@ function App({ backend }: { backend: SharedBackend }) {
   }
   function callNext() {
     void runAction(async () => {
-      await controllers.queue.callNext(room.code);
-      setToast("The next waiting student has been called.");
+      const { ids } = await controllers.queue.callNext(room.code);
+      setToast(
+        ids.length
+          ? "The next waiting student has been called."
+          : "Nobody is waiting now.",
+      );
     });
   }
   function callTopic(topicId: string) {
     void runAction(async () => {
-      await controllers.queue.callTopic(room.code, topicId);
-      setToast("Students waiting for this topic have been called.");
+      const { ids } = await controllers.queue.callTopic(room.code, topicId);
+      setToast(
+        ids.length
+          ? `Called ${ids.length} for this topic.`
+          : "Nobody is waiting for this topic now.",
+      );
     });
   }
-  function status(ids: string[], next: Student["status"]) {
-    if (!ids[0]) return;
+  function status(id: string, next: "helping" | "done") {
     void runAction(async () => {
-      if (next === "helping") await controllers.queue.call(room.code, ids[0]);
-      else if (next === "done")
-        await controllers.queue.complete(room.code, ids[0]);
+      if (next === "helping") await controllers.queue.call(room.code, id);
+      else await controllers.queue.complete(room.code, id);
       setToast(
         next === "helping"
           ? "You’re up! The student has been called."
@@ -312,10 +318,7 @@ function App({ backend }: { backend: SharedBackend }) {
           <Clock3 size={14} />
           {minutes(s.joinedAt)}
         </span>
-        <button
-          className="help-button"
-          onClick={() => status([s.id], "helping")}
-        >
+        <button className="help-button" onClick={() => status(s.id, "helping")}>
           Help <ArrowRight size={16} />
         </button>
       </article>
@@ -584,7 +587,7 @@ function App({ backend }: { backend: SharedBackend }) {
                   key={room.code}
                   students={waiting}
                   topics={room.topics}
-                  onHelp={(id) => status([id], "helping")}
+                  onHelp={(id) => status(id, "helping")}
                 />
                 <div className="content-grid">
                   <section className="queue-panel">
@@ -746,7 +749,7 @@ function App({ backend }: { backend: SharedBackend }) {
                             </p>
                             <button
                               className="button complete-button"
-                              onClick={() => status([s.id], "done")}
+                              onClick={() => status(s.id, "done")}
                             >
                               <Check size={16} /> Mark as helped
                             </button>

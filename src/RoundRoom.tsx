@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { PixelAvatar } from "./Character";
 import { waitingStudents } from "./queue";
-import type { Room, Student } from "./queue";
+import type { Room } from "./queue";
 import "./round-room.css";
 
 const SPOTS = [
@@ -37,7 +37,7 @@ type Props = {
   onCreateRoom: () => void;
   onCopyCode: () => void;
   onToggleOpen: () => void;
-  onStatus: (ids: string[], status: Student["status"]) => void;
+  onStatus: (id: string, status: "helping" | "done") => void;
 };
 
 export function RoundRoom({
@@ -344,7 +344,7 @@ export function RoundRoom({
                 className="round-button dark round-call"
                 onClick={() =>
                   onStatus(
-                    [selected.id],
+                    selected.id,
                     selected.status === "waiting" ? "helping" : "done",
                   )
                 }
