@@ -44,7 +44,7 @@
   font-size: 12px;
   line-height: 1.7;
   margin-top: 7px;
-  color: #778569;
+  color: #506145;
 }
 .avatar-editor {
   display: grid;
@@ -74,7 +74,7 @@
     monospace;
   letter-spacing: 1px;
   margin-top: 12px;
-  color: #667953;
+  color: #50633e;
   background: #edf0e0;
   padding: 5px;
 }
@@ -167,7 +167,7 @@
 }
 .avatar-hint {
   margin-top: 15px;
-  color: #819071;
+  color: #536546;
   font-size: 11px;
   line-height: 1.6;
 }
