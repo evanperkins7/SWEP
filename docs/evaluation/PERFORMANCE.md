@@ -1,6 +1,10 @@
 # Action-to-render measurements
 
-**NFR02 missed its two-second target on cold start.** The first room creation took 3,550.87 ms to show its code to the host. The first join took 3,609.75 ms to appear for the host in another browser context. All 900 measured warm updates stayed below two seconds. The slowest warm observation took 411.73 ms.
+**NFR02 missed its two-second target on cold start in both runs.** The four cold observations ranged from 3,550.87 to 4,105.04 ms. All 1,800 measured warm updates stayed below two seconds. The slowest warm observation across the two runs took 411.73 ms.
+
+## Initial evaluation
+
+The first room creation took 3,550.87 ms to show its code to the host. The first join took 3,609.75 ms to appear for the host in another browser context.
 
 | Active load during join | Warm observations | p50 (ms) | p95 (ms) | Maximum (ms) | Above 2,000 ms |
 | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -21,3 +25,15 @@ Nearest-rank percentiles use the 300 measured observations at each load. The raw
 Run `npm run test:latency` with the emulator ports free. The suite writes JSON to `test-results/`. All four cases completed in 5.4 minutes. The automated suite verifies that the observations exist; the two-second verdict comes from the raw values above.
 
 Raw data: [cold start](../evidence/latency/cold.json), [10 requests](../evidence/latency/10.json), [25 requests](../evidence/latency/25.json), [50 requests](../evidence/latency/50.json).
+
+## Release candidate repeat
+
+The [release candidate](https://github.com/evanperkins7/SWEP/commit/8e9b960) ran the same workload in an isolated production-mode bundle. A production project setting in the shell confirmed the evaluation build still used the local emulators. The first creation took 4,105.04 ms and the first join took 3,626.26 ms. The four scenarios took 5.2 minutes. Both runs used a developer workstation with other release activity, so the difference between runs cannot be attributed to a particular code change.
+
+| Active load during join | Warm observations | p50 (ms) | p95 (ms) | Maximum (ms) | Above 2,000 ms |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 10 | 300 | 155.01 | 196.17 | 213.13 | 0 |
+| 25 | 300 | 152.39 | 196.76 | 270.82 | 0 |
+| 50 | 300 | 171.91 | 197.78 | 225.08 | 0 |
+
+All 30 repeat warmups were also under the threshold. Recalculate the verdict with `npm run report:latency -- docs/evidence/latency-repeat`. The report exits with status 1 for the two cold misses. The [cold data](../evidence/latency-repeat/cold.json), [10-request data](../evidence/latency-repeat/10.json), [25-request data](../evidence/latency-repeat/25.json) and [50-request data](../evidence/latency-repeat/50.json) include the tested revision.
