@@ -23,3 +23,16 @@
 button:disabled {
   cursor: not-allowed;
 }
+
+.ticket,
+.student-info,
+.helping-card,
+.student-form-panel,
+.round-selected-person,
+.round-question-text,
+.seat-details,
+.group-heading,
+.course-label {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}

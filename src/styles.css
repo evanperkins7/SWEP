@@ -354,7 +354,7 @@ h2 {
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 1.8px;
-  color: #859175;
+  color: #556747;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -506,19 +506,19 @@ h2 {
 }
 .sage {
   background: var(--sage);
-  color: #637951;
+  color: #4d643c;
 }
 .peach {
   background: var(--peach);
-  color: #aa7857;
+  color: #815031;
 }
 .lilac {
   background: var(--lilac);
-  color: #88779b;
+  color: #625071;
 }
 .sand {
   background: var(--sand);
-  color: #9d8b5c;
+  color: #736031;
 }
 .stat > div > span {
   font-size: 12px;
@@ -595,7 +595,7 @@ h2 {
 }
 .text-button {
   font-size: 12px;
-  color: #8e977f;
+  color: #556348;
   white-space: nowrap;
 }
 .queue-toolbar {
@@ -1034,7 +1034,7 @@ form label {
   display: block;
   font-size: 14px;
   font-weight: 500;
-  color: #6e805d;
+  color: #4e6441;
   margin-top: 22px;
 }
 form label > input,
@@ -1205,7 +1205,7 @@ form textarea {
   padding: 5px 9px;
   background: #e8eedb;
   border-radius: 4px;
-  color: #84986e;
+  color: #526541;
   font-size: 12px;
   letter-spacing: 1px;
   margin: 22px 0 12px;
@@ -1220,7 +1220,7 @@ form textarea {
 }
 .student-form-panel legend {
   font-size: 14px;
-  color: #6e805d;
+  color: #4e6441;
   font-weight: 500;
 }
 .student-topic-options {
@@ -1250,7 +1250,7 @@ form textarea {
 }
 .optional {
   font-weight: 400;
-  color: #a0ab94;
+  color: #58674e;
 }
 .form-error {
   color: #a4523a !important;
