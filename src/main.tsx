@@ -142,7 +142,9 @@ function App({ backend }: { backend: SharedBackend }) {
   const [activeCode, setActiveCode] = useState(initialSession.activeCode || "");
   const [pending, setPending] = useState(false);
   const pendingRef = useRef(false);
-  const [view, setCurrentView] = useState<AppView>(viewFromHash);
+  const [view, setCurrentView] = useState<AppView>(() =>
+    !window.location.hash && initialSession.joined ? "student" : viewFromHash(),
+  );
   function setView(next: AppView) {
     setCurrentView(next);
     window.location.hash = next === "round" ? "/room" : `/${next}`;
@@ -184,17 +186,29 @@ function App({ backend }: { backend: SharedBackend }) {
     emptyRoom;
   useEffect(() => {
     try {
-      setSessionWarning(
+      if (
         !saveSession(window.localStorage, backend.projectId, {
           activeCode: activeCode || null,
-          studentCode: studentRoom,
-          joined,
-        }),
-      );
+        })
+      )
+        setSessionWarning(true);
     } catch {
       setSessionWarning(true);
     }
-  }, [activeCode, studentRoom, joined, backend.projectId]);
+  }, [activeCode, backend.projectId]);
+  useEffect(() => {
+    try {
+      if (
+        !saveSession(window.localStorage, backend.projectId, {
+          studentCode: studentRoom,
+          joined,
+        })
+      )
+        setSessionWarning(true);
+    } catch {
+      setSessionWarning(true);
+    }
+  }, [studentRoom, joined, backend.projectId]);
   useEffect(() => {
     if (!loading && ownedCodes.length && !ownedCodes.includes(activeCode))
       setActiveCode(ownedCodes[0]);

@@ -54,3 +54,16 @@ test("blocked browser storage reports failed persistence without crashing or inv
   assert.deepEqual(loadSession(blocked, "demo-table"), emptySession());
   assert.equal(saveSession(blocked, "demo-table", emptySession()), false);
 });
+
+test("a host tab switching rooms preserves a student tab's newer ticket", () => {
+  const storage = memory();
+  saveSession(storage, "demo-table", { activeCode: "ABC234" });
+  const ticket = { code: "ABC234", id: "request-1", studentId: "ada" };
+  saveSession(storage, "demo-table", { studentCode: "ABC234", joined: ticket });
+  saveSession(storage, "demo-table", { activeCode: "XYZ234" });
+  assert.deepEqual(loadSession(storage, "demo-table"), {
+    activeCode: "XYZ234",
+    studentCode: "ABC234",
+    joined: ticket,
+  });
+});

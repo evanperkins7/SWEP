@@ -25,11 +25,13 @@ export function loadSession(
 ): SessionReferences {
   try {
     const raw: unknown = JSON.parse(storage.getItem(SESSION_KEY) || "null");
-    if (!raw || typeof raw !== "object" || Array.isArray(raw))
-      return emptySession();
-    const data = raw as Record<string, unknown>;
-    if (data.version !== 2 || data.projectId !== projectId)
-      return emptySession();
+    const legacy =
+      raw && typeof raw === "object" && !Array.isArray(raw)
+        ? (raw as Record<string, unknown>)
+        : {};
+    const data =
+      legacy.version === 2 && legacy.projectId === projectId ? legacy : {};
+    const host = storage.getItem("table-host-v2-" + projectId);
     let joined: TicketReference | null = null;
     if (
       data.joined &&
@@ -44,7 +46,7 @@ export function loadSession(
         joined = { code: ticketCode, id: ticketId, studentId };
     }
     return {
-      activeCode: code(data.activeCode),
+      activeCode: code(host === null ? data.activeCode : host),
       studentCode: code(data.studentCode),
       joined,
     };
@@ -55,13 +57,26 @@ export function loadSession(
 export function saveSession(
   storage: Pick<ReferenceStorage, "setItem">,
   projectId: string,
-  references: SessionReferences,
+  references:
+    | Pick<SessionReferences, "activeCode">
+    | Pick<SessionReferences, "studentCode" | "joined">,
 ): boolean {
   try {
-    storage.setItem(
-      SESSION_KEY,
-      JSON.stringify({ version: 2, projectId, ...references }),
-    );
+    if ("activeCode" in references)
+      storage.setItem(
+        "table-host-v2-" + projectId,
+        references.activeCode || "",
+      );
+    if ("joined" in references)
+      storage.setItem(
+        SESSION_KEY,
+        JSON.stringify({
+          version: 2,
+          projectId,
+          studentCode: references.studentCode,
+          joined: references.joined,
+        }),
+      );
     return true;
   } catch {
     return false;
