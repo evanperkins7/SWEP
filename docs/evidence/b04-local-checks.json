@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-03",
+  "branch": "codex/shared-data-and-identity",
+  "testedCommit": "eccd9dd5f827da55c6bcf2c5863b560a2e683166",
+  "environment": {
+    "os": "Windows",
+    "node": "24.22.0",
+    "java": "21.0.4",
+    "project": "demo-table",
+    "backend": "Firebase Auth + Realtime Database + Functions emulators",
+    "productionDeployment": false
+  },
+  "checks": {
+    "lint": "PASS",
+    "format": "PASS",
+    "typecheck": "PASS",
+    "unitAndControllerTests": {
+      "result": "PASS",
+      "count": 17
+    },
+    "frontendBuild": "PASS",
+    "functionsBuild": "PASS",
+    "emulatorIntegration": {
+      "result": "PASS",
+      "count": 5,
+      "durationMs": 31678
+    }
+  },
+  "integrationCoverage": [
+    "independent identities and shared persistence",
+    "private own-ticket reads and denied foreign reads",
+    "denied direct database writes and forged host actions",
+    "concurrent joins and competing call-next claims",
+    "idempotent create join and call retries",
+    "stale topic edits and all-matching topic calls",
+    "closed-room and unauthenticated command rejection"
+  ],
+  "cleanup": "Test fixtures explicitly sign out disposable emulator identities before deleting SDK apps; suite and emulators exit cleanly.",
+  "performanceObservation": {
+    "firstCreateFunctionMs": 3140.4828,
+    "source": "Functions emulator execution log from final run",
+    "verdict": "No NFR02 compliance claim. Observed cold execution exceeds the two-second target; action-to-render cold/warm measurements and mitigation belong in B12."
+  },
+  "limitations": [
+    "The frontend is not yet wired to the shared adapter",
+    "No production, physical-device, or external-user evaluation",
+    "Functions target Node 22; local emulator used installed Node 24"
+  ]
+}
