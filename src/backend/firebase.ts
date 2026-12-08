@@ -24,7 +24,7 @@ import type {
   Student,
 } from "../domain/types.ts";
 import { byArrival } from "../domain/room.ts";
-import { QueueError, roomCode } from "../domain/validation.ts";
+import { QueueError, identifier, roomCode } from "../domain/validation.ts";
 
 export type StopWatching = () => void;
 export type WatchError = (error: Error) => void;
@@ -157,7 +157,13 @@ export function createFirebaseBackend(config: BackendConfig, name = "table") {
       return afterIdentity(
         () =>
           onValue(
-            ref(database, "rooms/" + roomCode(code) + "/requests/" + id),
+            ref(
+              database,
+              "rooms/" +
+                roomCode(code) +
+                "/requests/" +
+                identifier(id, "request"),
+            ),
             (snapshot) => next(snapshot.val() as Student | null),
             (reason) => error(asError(reason)),
           ),

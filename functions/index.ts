@@ -11,10 +11,15 @@ import {
   roomDetails,
 } from "../src/domain/validation.ts";
 
-const projectId = process.env.GCLOUD_PROJECT || "demo-table";
-initializeApp({
-  databaseURL: "https://" + projectId + "-default-rtdb.firebaseio.com",
-});
+if (process.env.FIREBASE_DATABASE_EMULATOR_HOST) {
+  const projectId = process.env.GCLOUD_PROJECT || "demo-table";
+  initializeApp({
+    databaseURL: "https://" + projectId + "-default-rtdb.firebaseio.com",
+  });
+} else {
+  // Managed Functions supplies FIREBASE_CONFIG with the project's real database URL.
+  initializeApp();
+}
 const repository = new FirebaseRoomRepository(getDatabase());
 const options = { region: "us-central1", maxInstances: 10 };
 

@@ -23,7 +23,7 @@ In a second terminal in the same directory:
 npm run dev
 ```
 
-Open the address Vite prints. Keep both terminals running. The backend uses loopback ports 9099, 9000, and 5001. Local emulator data resets when the suite stops; production persistence and later development export tooling are separate from page-refresh behavior.
+Open the address Vite prints. Keep both terminals running. The backend uses loopback ports 9099, 9000, and 5001. For a reusable development room, start with `npm run emulators:saved` and stop it with Ctrl+C so Firebase exports the classroom into the ignored `.firebase/classroom` directory. Restart with the same command and browser profile. Automated tests always start fresh.
 
 `.env.example` documents configuration. Defaults already select the isolated `demo-table` emulator project. Production mode must be selected explicitly and rejects missing public Firebase project settings.
 
