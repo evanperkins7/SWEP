@@ -1,0 +1,65 @@
+import { expect, test } from "@playwright/test";
+import { AxeBuilder } from "@axe-core/playwright";
+import { connected, createRoom, studentPage } from "./helpers.ts";
+
+test("keyboard dialog focus, Escape and labels are usable with a keyboard", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await connected(page);
+  const trigger = page.getByRole("button", {
+    name: "Create room",
+    exact: true,
+  });
+  await trigger.focus();
+  await page.keyboard.press("Enter");
+  const dialog = page.getByRole("dialog", {
+    name: "A new place for questions.",
+  });
+  await expect(
+    dialog.getByRole("textbox", { name: "Course or room name" }),
+  ).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(
+    dialog.getByRole("textbox", { name: "A welcome for your students" }),
+  ).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(dialog).not.toBeVisible();
+  await expect(trigger).toBeFocused();
+});
+
+test("WCAG A and AA scan of the room dialog and student join form", async ({
+  page,
+  browser,
+}, info) => {
+  const code = await createRoom(page);
+  await page
+    .getByRole("button", { name: "Room settings", exact: true })
+    .click();
+  const student = await studentPage(browser, code);
+  try {
+    for (const [surface, target, selector] of [
+      ["settings", page, "dialog"],
+      ["join", student.page, ".student-form-panel"],
+    ] as const) {
+      const { violations } = await new AxeBuilder({ page: target })
+        .include(selector)
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+        .analyze();
+      const findings = violations.map((v) => ({
+        rule: v.id,
+        nodes: v.nodes.map((n) => ({
+          target: n.target,
+          issue: n.failureSummary,
+        })),
+      }));
+      await info.attach(surface + "-accessibility", {
+        body: JSON.stringify(findings, null, 2),
+        contentType: "application/json",
+      });
+      expect.soft(findings, surface).toEqual([]);
+    }
+  } finally {
+    await student.context.close();
+  }
+});

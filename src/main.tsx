@@ -218,8 +218,12 @@ function App({ backend }: { backend: SharedBackend }) {
     return () => clearTimeout(timer);
   }, [toast]);
   useEffect(() => {
-    if (modal) dialogRef.current?.showModal();
-    else dialogRef.current?.close();
+    if (modal) {
+      dialogRef.current?.showModal();
+      dialogRef.current
+        ?.querySelector<HTMLInputElement>("input[name=course]")
+        ?.focus();
+    } else dialogRef.current?.close();
   }, [modal]);
   async function runAction(action: () => Promise<void>) {
     if (pendingRef.current) return false;
@@ -885,7 +889,7 @@ function App({ backend }: { backend: SharedBackend }) {
                           />
                         </div>
                         <span className="eyebrow">{joinedRoom.course}</span>
-                        <h2>
+                        <h2 aria-live="polite" aria-atomic="true">
                           {currentStudent.status === "done"
                             ? "You’re all set!"
                             : currentStudent.status === "helping"
@@ -1136,6 +1140,7 @@ function App({ backend }: { backend: SharedBackend }) {
         </div>
       )}
       <dialog
+        aria-labelledby="room-dialog-title"
         ref={dialogRef}
         onCancel={() => setModal(null)}
         onClick={(e) => {
@@ -1169,7 +1174,7 @@ function App({ backend }: { backend: SharedBackend }) {
             }}
           >
             <span className="eyebrow">MAKE SOME ROOM</span>
-            <h2>A new place for questions.</h2>
+            <h2 id="room-dialog-title">A new place for questions.</h2>
             <p>Set up your office hours. We’ll handle the line.</p>
             <label>
               Course or room name
@@ -1223,7 +1228,7 @@ function App({ backend }: { backend: SharedBackend }) {
           <div className="about">
             <PixelPlant small />
             <span className="eyebrow">A LITTLE HELP</span>
-            <h2>Everyone gets a seat.</h2>
+            <h2 id="room-dialog-title">Everyone gets a seat.</h2>
             <p>
               Create a room and share its six-character code. Students join,
               choose a topic, and keep their place in line.
@@ -1289,7 +1294,7 @@ function SettingsForm({
       }}
     >
       <span className="eyebrow">MAKE IT YOURS</span>
-      <h2>Room settings</h2>
+      <h2 id="room-dialog-title">Room settings</h2>
       <label>
         Course or room name
         <FieldInput
