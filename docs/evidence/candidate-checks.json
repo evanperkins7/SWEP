@@ -1,0 +1,287 @@
+{
+  "commit": "a39d2c2d99479cf1ce54201c1503731f5e40b634",
+  "localDate": "2026-12-03",
+  "timeZone": "America/Chicago",
+  "environment": {
+    "os": "Windows",
+    "node": "24.22.0",
+    "npm": "10.9.0",
+    "java": "21.0.4",
+    "services": "Firebase emulators on loopback",
+    "browsers": [
+      "Chrome",
+      "Playwright Firefox",
+      "Playwright WebKit"
+    ]
+  },
+  "install": "npm ci from a new GitHub clone",
+  "commands": {
+    "npm run check": [
+      {
+        "case": "a fresh clone defaults to an isolated demo emulator project",
+        "durationMs": 1.4126
+      },
+      {
+        "case": "emulator mode cannot silently point at a real Firebase project",
+        "durationMs": 0.6822
+      },
+      {
+        "case": "production mode fails clearly instead of falling back to local state",
+        "durationMs": 0.2996
+      },
+      {
+        "case": "controllers normalize codes and run a complete lifecycle through the command seam",
+        "durationMs": 6.4705
+      },
+      {
+        "case": "invalid commands never cross the controller gateway",
+        "durationMs": 2.8533
+      },
+      {
+        "case": "an unconfirmed call reuses its receipt across automatic and manual retries",
+        "durationMs": 1.2064
+      },
+      {
+        "case": "P2 permits Waiting to Helping to Helped, with no recall or leave after call",
+        "durationMs": 3.5078
+      },
+      {
+        "case": "only a waiting ticket can leave, and the terminal ticket stays out of calls",
+        "durationMs": 1.1998
+      },
+      {
+        "case": "active-ticket uniqueness and operation replay survive retries and room closure",
+        "durationMs": 0.6647
+      },
+      {
+        "case": "arrival sequence beats forged clocks, and topic calls include every matching waiter",
+        "durationMs": 0.458
+      },
+      {
+        "case": "stale settings cannot remove a newly used topic or overwrite a new request",
+        "durationMs": 0.5007
+      },
+      {
+        "case": "host authority and private questions cannot be gained from public room access",
+        "durationMs": 0.3877
+      },
+      {
+        "case": "validation rejects unsafe paths, empty questions, duplicate topics, and invalid payloads",
+        "durationMs": 0.508
+      },
+      {
+        "case": "custom characters survive persistence and completion through the shared domain",
+        "durationMs": 4.8832
+      },
+      {
+        "case": "legacy and incomplete characters receive valid defaults",
+        "durationMs": 0.2994
+      },
+      {
+        "case": "the visible waiting list preserves the server order after a group call",
+        "durationMs": 1.4315
+      },
+      {
+        "case": "paused rooms and absent topics refuse a new request",
+        "durationMs": 1.4898
+      },
+      {
+        "case": "a waiting student must be called before completion and cannot be recalled afterward",
+        "durationMs": 0.9838
+      },
+      {
+        "case": "ticket and selected-room references survive a round trip without storing room snapshots",
+        "durationMs": 2.109
+      },
+      {
+        "case": "malformed references and another project's state cannot become active tickets",
+        "durationMs": 0.3487
+      },
+      {
+        "case": "blocked browser storage reports failed persistence without crashing or inventing a queue",
+        "durationMs": 0.2363
+      },
+      {
+        "case": "a host tab switching rooms preserves a student tab's newer ticket",
+        "durationMs": 0.3341
+      }
+    ],
+    "npm run test:integration": [
+      {
+        "case": "independent identities share rooms, retain private tickets, and cannot write records directly",
+        "durationMs": 8410.0275
+      },
+      {
+        "case": "concurrent joins survive and competing call-next actions claim different requests",
+        "durationMs": 3515.7738
+      },
+      {
+        "case": "join and host action retries are idempotent at the real persistence layer",
+        "durationMs": 3434.7291
+      },
+      {
+        "case": "topic edits validate current usage and topic calls claim every matching waiter",
+        "durationMs": 140.8551
+      },
+      {
+        "case": "closed rooms and missing identity are rejected by the managed controller",
+        "durationMs": 83.905
+      },
+      {
+        "case": "a call racing a leave produces exactly one legal outcome",
+        "durationMs": 136.0747
+      },
+      {
+        "case": "a group and next claim each ticket once, and completion can be safely replayed",
+        "durationMs": 305.4343
+      },
+      {
+        "case": "closing arrivals concurrently with a join preserves the committed result",
+        "durationMs": 67.776
+      },
+      {
+        "case": "saving metadata during join, call and completion retains every committed field",
+        "durationMs": 144.5415
+      },
+      {
+        "case": "duplicate display names keep distinct tickets and a later arrival misses a completed group call",
+        "durationMs": 128.7997
+      },
+      {
+        "case": "occupied room codes are preserved and creation stops after ten collisions",
+        "durationMs": 266.7491
+      }
+    ],
+    "npm run test:e2e": [
+      {
+        "case": "tests\\e2e\\accessibility.spec.ts:5:1 › keyboard dialog focus, Escape and labels are usable with a keyboard",
+        "durationSeconds": 1.3
+      },
+      {
+        "case": "tests\\e2e\\accessibility.spec.ts:31:1 › WCAG A and AA scan of the room dialog and student join form",
+        "durationSeconds": 8.2
+      },
+      {
+        "case": "tests\\e2e\\group-workflow.spec.ts:3:1 › host calls a filtered topic group while another student stays waiting",
+        "durationSeconds": 9.2
+      },
+      {
+        "case": "tests\\e2e\\group-workflow.spec.ts:46:1 › the host can call the next arrival while another student is being helped",
+        "durationSeconds": 4.5
+      },
+      {
+        "case": "tests\\e2e\\queue-views.spec.ts:4:1 › both table views preserve counts and selection at classroom page boundaries",
+        "durationSeconds": 12.0
+      },
+      {
+        "case": "tests\\e2e\\reconnect.spec.ts:5:1 › a disconnected student sees a missed call after the database reconnects",
+        "durationSeconds": 4.0
+      },
+      {
+        "case": "tests\\e2e\\reconnect.spec.ts:52:1 › losing the first call response cannot call a second waiting student",
+        "durationSeconds": 4.4
+      },
+      {
+        "case": "tests\\e2e\\shared-room.spec.ts:4:1 › host creates a shared room, edits topics, and controls arrivals",
+        "durationSeconds": 2.0
+      },
+      {
+        "case": "tests\\e2e\\shared-room.spec.ts:33:1 › independent student and host complete the live help lifecycle",
+        "durationSeconds": 3.2
+      },
+      {
+        "case": "tests\\e2e\\shared-room.spec.ts:79:1 › saving a stale topic removal preserves the newly joined student's topic",
+        "durationSeconds": 2.9
+      },
+      {
+        "case": "tests\\e2e\\shared-room.spec.ts:115:1 › closed arrivals disable joining and reopen live for another browser",
+        "durationSeconds": 2.8
+      },
+      {
+        "case": "tests\\e2e\\shared-room.spec.ts:140:1 › stale settings in another host tab cannot erase a saved topic",
+        "durationSeconds": 2.5
+      },
+      {
+        "case": "tests\\e2e\\ticket-recovery.spec.ts:4:1 › Waiting and Helping tickets restore after refresh and page reopening",
+        "durationSeconds": 4.2
+      },
+      {
+        "case": "tests\\e2e\\ticket-recovery.spec.ts:63:1 › leaving clears the persisted ticket and keeps the student out after reload",
+        "durationSeconds": 3.0
+      },
+      {
+        "case": "tests\\e2e\\ticket-recovery.spec.ts:97:1 › the selected host room restores when several owned rooms exist",
+        "durationSeconds": 2.5
+      },
+      {
+        "case": "tests\\e2e\\ticket-recovery.spec.ts:112:1 › an identity-mismatched ticket offers recovery without deleting the active request",
+        "durationSeconds": 3.4
+      },
+      {
+        "case": "tests\\e2e\\ticket-recovery.spec.ts:151:1 › malformed saved references cannot crash the entry page or invent a room",
+        "durationSeconds": 0.821
+      },
+      {
+        "case": "tests\\e2e\\ticket-recovery.spec.ts:171:1 › blocked reference storage keeps the page usable and explains recovery limits",
+        "durationSeconds": 0.863
+      },
+      {
+        "case": "tests\\e2e\\validation.spec.ts:4:1 › invalid room, code and ticket fields expose nearby errors and focus the first problem",
+        "durationSeconds": 2.9
+      },
+      {
+        "case": "tests\\e2e\\validation.spec.ts:57:1 › an unknown room code keeps the student at entry with an actionable message",
+        "durationSeconds": 0.85
+      }
+    ],
+    "npm run test:compat": [
+      {
+        "case": "[chromium-desktop] › tests\\compat\\lifecycle.spec.ts:4:1 › keyboard entry, ticket restoration and live call on the selected viewport",
+        "durationSeconds": 10.6
+      },
+      {
+        "case": "[chromium-phone] › tests\\compat\\lifecycle.spec.ts:4:1 › keyboard entry, ticket restoration and live call on the selected viewport",
+        "durationSeconds": 3.6
+      },
+      {
+        "case": "[firefox-desktop] › tests\\compat\\lifecycle.spec.ts:4:1 › keyboard entry, ticket restoration and live call on the selected viewport",
+        "durationSeconds": 6.1
+      },
+      {
+        "case": "[firefox-phone] › tests\\compat\\lifecycle.spec.ts:4:1 › keyboard entry, ticket restoration and live call on the selected viewport",
+        "durationSeconds": 16.4
+      },
+      {
+        "case": "[webkit-desktop] › tests\\compat\\lifecycle.spec.ts:4:1 › keyboard entry, ticket restoration and live call on the selected viewport",
+        "durationSeconds": 6.8
+      },
+      {
+        "case": "[webkit-phone] › tests\\compat\\lifecycle.spec.ts:4:1 › keyboard entry, ticket restoration and live call on the selected viewport",
+        "durationSeconds": 5.8
+      }
+    ],
+    "npm run test:restart": [
+      {
+        "case": "tests\\restart\\workflow.spec.ts:6:1 › recover browser profiles and verify the imported classroom",
+        "durationSeconds": 14.4
+      },
+      {
+        "case": "tests\\restart\\workflow.spec.ts:6:1 › recover browser profiles and verify the imported classroom",
+        "durationSeconds": 2.8
+      }
+    ]
+  },
+  "productionAudit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "fullInstallAudit": {
+    "moderate": 14,
+    "high": 1,
+    "total": 15
+  }
+}
