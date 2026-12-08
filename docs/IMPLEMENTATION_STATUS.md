@@ -10,7 +10,7 @@ P2 is the source of truth. Implementation starts from planning commit `1814d71` 
 | B04 shared data and identity | Complete; local and CI passed | At eccd9dd: lint/format/typecheck, 17 unit/controller tests, frontend/functions builds, and 5 real emulator integration tests passed. |
 | B05 room management | Local and CI passed | Four independent-browser scenarios passed. [CI run](https://github.com/evanperkins7/SWEP/actions/runs/47232310650) |
 | B06 student ticket lifecycle | Local checks passed | At `7d57a0c`, 20 unit tests and 10 browser scenarios passed in Windows Chrome. Before recovery, refreshing returned a waiting student to code entry. Before bundling fonts, a Google stylesheet blocked reopening until a 60 s timeout. With bundled fonts the refresh/reopen scenario took 5.1 s, the whole browser suite 50.8 s. |
-| B07 atomic host actions | Pending | |
+| B07 atomic host actions | Local checks passed | Seven backend scenarios passed on the emulators, including simultaneous call/leave, group/next, empty-queue replay after a later arrival, and duplicate completion. Host feedback uses the committed result. |
 | B08 realtime and recovery | Pending | |
 | B09 browser regressions | Pending | |
 | B10 accessibility and browsers | Pending | |
