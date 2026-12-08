@@ -385,7 +385,10 @@ function App({ backend }: { backend: SharedBackend }) {
     <div
       className="app-shell"
       aria-busy={pending}
-      data-connection={connected ? "connected" : "disconnected"}
+      // "connected" only once actions are accepted, matching runAction's guard.
+      data-connection={
+        loading ? "connecting" : connected ? "connected" : "disconnected"
+      }
     >
       {(loading || !connected || connectionError || sessionWarning) && (
         <div
