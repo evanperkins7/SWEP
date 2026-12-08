@@ -8,8 +8,8 @@ P2 is the source of truth. Implementation starts from planning commit `1814d71` 
 | B02 reproducible build and CI | Complete; local and CI passed | Windows clean npm ci plus lint, format, typecheck, 8 tests, production build passed at e7f9316. CI configured for Windows/Linux. Backend emulator verification follows B04. |
 | B03 domain and controller modules | Complete; local and CI passed | 17 tests, lint, format, typecheck, production build passed at 653a56f. Shared backend and UI integration follow. |
 | B04 shared data and identity | Complete; local and CI passed | At eccd9dd: lint/format/typecheck, 17 unit/controller tests, frontend/functions builds, and 5 real emulator integration tests passed. |
-| B05 room management | Complete locally; CI pending | Shared UI wiring, 4 independent-browser acceptance scenarios passed; 17 unit/controller tests and builds passed. Stable tested code is mirrored to codex/p2-integration. |
-| B06 student ticket lifecycle | Pending | |
+| B05 room management | Local and CI passed | Four independent-browser scenarios passed. [CI run](https://github.com/evanperkins7/SWEP/actions/runs/47232310650) |
+| B06 student ticket lifecycle | Local checks passed | At `7d57a0c`, 20 unit tests and 10 browser scenarios passed in Windows Chrome. Before recovery, refreshing returned a waiting student to code entry. Before bundling fonts, a Google stylesheet blocked reopening until a 60 s timeout. With bundled fonts the refresh/reopen scenario took 5.1 s, the whole browser suite 50.8 s. |
 | B07 atomic host actions | Pending | |
 | B08 realtime and recovery | Pending | |
 | B09 browser regressions | Pending | |

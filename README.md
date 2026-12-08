@@ -57,6 +57,6 @@ Stop a manually running emulator suite before running integration/browser comman
 
 See [implementation status](docs/IMPLEMENTATION_STATUS.md), [requirements reconciliation](docs/requirements/P1_P2_RECONCILIATION.md), and [the branch roadmap](docs/PROJECT_COMPLETION_PLAN.md).
 
-The shared room/lifecycle implementation is available on the implementation branches. Active ticket and selected-room restoration after refresh are still being implemented in the next branch. The default branch remains the original prototype until reviewed branches merge. No production deployment, real outside-user evaluation, physical-phone/Safari verification, or final NFR02 compliance is claimed. Cold-start performance remains a measured concern.
+The integration branch restores the selected host room and the student's ticket after refresh or reopening in the same browser profile. Lost storage or a different identity produces a recovery prompt. Evaluation of cold starts, production hosting, real devices and outside users is tracked in the implementation status.
 
-The first room starts empty. No fictional student is silently inserted into shared state. Illustrations are original SVG pixel art. Existing fonts use Google Fonts with local fallbacks.
+The first room starts empty. Illustrations are original SVG pixel art. The build bundles DM Sans and Space Grotesk with their licenses in `public/licenses/`.
