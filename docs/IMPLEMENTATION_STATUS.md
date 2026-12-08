@@ -15,7 +15,7 @@ P2 is the source of truth. Implementation starts from planning commit `1814d71` 
 | B09 browser regressions | Local checks passed | Windows Chrome verified adjacent field errors, focus and corrected fields, normalized pasted codes, both table views at 0/1/8/9/16/50 students, and position 50 after a search. The classroom fixture signs in each student separately and uses the managed join command. |
 | B10 accessibility and browsers | Local browser matrix passed | Six lifecycle scenarios passed on Chrome, Playwright Firefox and WebKit at desktop and phone widths. A keyboard dialog test and axe scans on settings and join passed after fixing 22 student-form contrast findings. Physical devices, branded Safari and screen-reader observation are pending. |
 | B11 acceptance and races | Local suites passed | 11 backend scenarios, 17 browser scenarios in the full run, then 4 targeted passes after extending FIFO and unknown-code coverage (19 distinct browser scenarios total). See the [scenario results](evaluation/ACCEPTANCE.md). |
-| B12 nonfunctional evaluation | Pending | |
+| B12 nonfunctional evaluation | Measured on local services | Two cold-start timings missed 2 s. All 900 warm observations passed. Persistent browser profiles recovered the room and ticket. Importing an emulator export restored the records and invalidated prior anonymous sessions. See [timings](evaluation/PERFORMANCE.md) and [recovery](evaluation/RECOVERY.md). |
 | B13 outside users | Pending human sessions | No participants have been recruited or observed |
 | B14 guides and developer docs | Pending | |
 | B15 review and release candidate | Pending teammate review | |

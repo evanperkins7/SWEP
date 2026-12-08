@@ -136,3 +136,27 @@ test("closed arrivals disable joining and reopen live for another browser", asyn
     await student.context.close();
   }
 });
+
+test("stale settings in another host tab cannot erase a saved topic", async ({
+  page,
+  context,
+}) => {
+  const code = await createRoom(page);
+  const other = await context.newPage();
+  await other.goto("/#/instructor");
+  await expect(other.locator(".join-code-card strong")).toHaveText(code);
+  for (const tab of [page, other])
+    await tab
+      .getByRole("button", { name: "Room settings", exact: true })
+      .click();
+  await page.getByLabel("New topic name").fill("Saved topic");
+  await page.getByRole("button", { name: "Add", exact: true }).click();
+  await page.getByRole("button", { name: "Save changes", exact: true }).click();
+  await expect(page.locator("dialog")).not.toBeVisible();
+  await other.locator("dialog [name=title]").fill("Another welcome");
+  await other.getByRole("button", { name: "Save changes" }).click();
+  await expect(other.locator("dialog [role=alert]")).toContainText(
+    "changed in another tab",
+  );
+  await expect(page.locator(".topic-summary")).toContainText("Saved topic");
+});
