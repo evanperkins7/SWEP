@@ -1,0 +1,25 @@
+.connection-banner {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  max-width: min(90vw, 640px);
+  background: #fff8eb;
+  border: 1px solid #ac8061;
+  border-radius: 10px;
+  padding: 10px 16px;
+  box-shadow: 0 4px 20px #372c2920;
+  font-size: 14px;
+}
+.connection-banner button {
+  margin-left: 12px;
+}
+.setup-error {
+  max-width: 640px;
+  margin: 10vh auto;
+  padding: 24px;
+}
+button:disabled {
+  cursor: not-allowed;
+}
