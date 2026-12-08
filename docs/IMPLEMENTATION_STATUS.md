@@ -1,0 +1,24 @@
+# TAble implementation status
+
+P2 is the source of truth. Implementation starts from planning commit `1814d71` in a clean managed worktree; existing uncommitted source-checkout files remain untouched. Branches are stacked for review rather than merged into the default branch without teammate review. Record real checks below as work proceeds.
+
+| Branch | State | Evidence |
+| --- | --- | --- |
+| B01 requirements baseline | Implementing | Reconciled register, glossary, backend decision, release checklist |
+| B02 reproducible build and CI | Pending | |
+| B03 domain and controller modules | Pending | |
+| B04 shared data and identity | Pending | |
+| B05 room management | Pending | |
+| B06 student ticket lifecycle | Pending | |
+| B07 atomic host actions | Pending | |
+| B08 realtime and recovery | Pending | |
+| B09 browser regressions | Pending | |
+| B10 accessibility and browsers | Pending | |
+| B11 acceptance and races | Pending | |
+| B12 nonfunctional evaluation | Pending | |
+| B13 outside users | Pending human sessions | No participants have been recruited or observed |
+| B14 guides and developer docs | Pending | |
+| B15 review and release candidate | Pending teammate review | |
+| B16 demo and submission | Pending deadline and rehearsal | |
+
+Human inputs still needed later: submission deadline, teammate review, outside-user participation, and production Firebase project access if an online deployment is requested. These do not block the local shared implementation and emulator tests.
