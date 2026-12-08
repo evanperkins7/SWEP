@@ -1,0 +1,31 @@
+TAble UML class diagram - source and assumptions
+
+Source: replacement p2 Import.pdf, copied to repository p2.pdf.
+Class names: page 1; dependencies: architecture on page 2 and interfaces on page 3;
+operations and creation: UC01, UC03 and UC06 on pages 5-9.
+
+All 15 source classes are included. Class names and controller/repository method names
+come from P2. GUI handlers and every parameter signature, field, type and visibility
+are proposed design choices. Fields capture data described in the source, rather
+than claiming an original class specification exists. RequestStatus is modeled as
+an enumeration; its values map to the source's Waiting, Helping, Left queue and Helped.
+
+Proposed associations: a Room has zero or more Topics and Requests; each Topic and
+Request belongs to one Room; a Request has zero or one Topic; a Topic can be used by
+many Requests. Optional topics are an assumption. Request uses RequestStatus as its
+status type, represented by the gold dependency to the enumeration. Relationships
+use plain associations because ownership and deletion semantics are unspecified.
+
+Blue dashed arrows represent P2 calls and creation; red dashed callback arrows
+represent runtime notifications shown in the sequence diagrams. Callbacks do not
+prove compile-time dependencies on concrete GUI types. Database and Login are
+external services, omitted from the application class model. No inheritance is shown.
+
+The prior fan-in/fan-out report counted explicit interactions only. This proposed
+class model adds data associations and type use; its full static coupling would
+therefore require a separate calculation under a stated static dependency convention.
+
+Editable model: output/p2/uml-class-diagram.puml
+Vector image: output/p2/uml-class-diagram.svg
+Print version: output/pdf/p2-uml-class-diagram.pdf
+Reproduce: python scripts/draw_p2_uml.py

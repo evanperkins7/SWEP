@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="2400" height="2060" preserveAspectRatio="xMinYMin meet" viewBox="0 0 2400 2060" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="2400" height="2060"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-2060)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="2400" height="2060" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="80" y="1995" style="font-family: Helvetica-Bold; font-size: 38px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,3990) scale(1,-1)">TAble | UML Class Diagram</text>
+			<text x="80" y="1955" style="font-family: Helvetica; font-size: 22px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,3910) scale(1,-1)">Based on replacement P2 (p2 Import.pdf), pp. 1-9 | 15 application classes</text>
+			<text x="80" y="1923" style="font-family: Helvetica; font-size: 18px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,3846) scale(1,-1)">Proposed model: fields, GUI handlers, parameter signatures and gold relationships are inferred; class and called-operation names follow P2.</text>
+			<text x="80" y="1885" style="font-family: Helvetica-Bold; font-size: 16px;fill: rgb(38%,45%,54%); stroke:none;" transform="translate(0,3770) scale(1,-1)">PAGES</text>
+			<text x="80" y="1550" style="font-family: Helvetica-Bold; font-size: 16px;fill: rgb(38%,45%,54%); stroke:none;" transform="translate(0,3100) scale(1,-1)">CONTROLLERS</text>
+			<text x="80" y="1050" style="font-family: Helvetica-Bold; font-size: 16px;fill: rgb(38%,45%,54%); stroke:none;" transform="translate(0,2100) scale(1,-1)">DATA ACCESS / SUPPORT</text>
+			<text x="80" y="530" style="font-family: Helvetica-Bold; font-size: 16px;fill: rgb(38%,45%,54%); stroke:none;" transform="translate(0,1060) scale(1,-1)">DOMAIN MODEL</text>
+			<polyline points="280 1730, 280 1620, 580 1620, 580 1530" style="stroke: rgb(19%,37%,54%); stroke-linecap: butt; stroke-width: 2; fill: None; fill-rule: evenodd; stroke-dasharray: 9, 6;"/>
+			<polyline points="573.0579 1544.416, 580 1530, 586.9421 1544.416" style="stroke: rgb(19%,37%,54%); stroke-linecap: butt; stroke-width: 2; fill: None; fill-rule: evenodd;"/>
+			<rect x="345.048" y="1628" width="49.903999999999996" height="23" style="stroke: none; stroke-linecap: butt; stroke-width: 1.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="352.048" y="1633" style="font-family: Helvetica; font-size: 17px;fill: rgb(19%,37%,54%); stroke:none;" transform="translate(0,3266) scale(1,-1)">uses</text>
+			<polyline points="720 1698, 720 1530" style="stroke: rgb(19%,37%,54%); stroke-linecap: butt; stroke-width: 2; fill: None; fill-rule: evenodd; stroke-dasharray: 9, 6;"/>
+			<polyline points="713.0579 1544.416, 720 1530, 726.9421 1544.416" style="stroke: rgb(19%,37%,54%); stroke-linecap: butt; stroke-width: 2; fill: None; fill-rule: evenodd;"/>
+			<rect x="730.048" y="1591" width="49.903999999999996" height="23" style="stroke: none; stroke-linecap: butt; stroke-width: 1.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="737.048" y="1596" style="font-family: Helvetica; font-size: 17px;fill: rgb(19%,37%,54%); stroke:none;" transform="translate(0,3192) scale(1,-1)">uses</text>
+			<polyline points="1200 1674, 1200 1610, 1450 1610, 1450 1530" style="stroke: rgb(19%,37%,54%); stroke-linecap: butt; stroke-width: 2; fill: None; fill-rule: evenodd; stroke-dasharray: 9, 6;"/>
+			<polyline points="1443.058 1544.416, 1450 1530, 1456.942 1544.416" style="stroke: rgb(19%,37%,54%); stroke-linecap: butt; stroke-width: 2; fill: None; fill-rule: evenodd;"/>
+			<rect x="1305.048" y="1617" width="49.903999999999996" height="23" style="stroke: none; stroke-linecap: butt; stroke-width: 1.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="1312.048" y="1622" style="font-family: Helvetica; font-size: 17px;fill: rgb(19%,37%,54%); stroke:none;" transform="translate(0,3244) scale(1,-1)">uses</text>
+			<polyline points="1620 1706, 1620 1530" style="stroke: rgb(19%,37%,54%); stroke-linecap: butt; stroke-width: 2; fill: None; fill-rule: evenodd; stroke-dasharray: 9, 6;"/>
+			<polyline points="1613.058 1544.416, 1620 1530, 1626.942 1544.416" style="stroke: rgb(19%,37%,54%); stroke-linecap: butt; stroke-width: 2; fill: None; fill-rule: evenodd;"/>
+			<rect x="1632.048" y="1591" width="49.903999999999996" height="23" style="stroke: none; stroke-linecap: butt; stroke-width: 1.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="1639.048" y="1596" style="font-family: Helvetica; font-size: 17px;fill: rgb(19%,37%,54%); stroke:none;" transform="translate(0,3192) scale(1,-1)">uses</text>
+			<polyline points="2070 1706, 2070 1595, 1860 1595, 1860 1530" style="stroke: rgb(19%,37%,54%); stroke-linecap: butt; stroke-width: 2; fill: None; fill-rule: evenodd; stroke-dasharray: 9, 6;"/>
+			<polyline points="1853.058 1544.416, 1860 1530, 1866.942 1544.416" style="stroke: rgb(19%,37%,54%); stroke-linecap: butt; stroke-width: 2; fill: None; fill-rule: evenodd;"/>
+			<rect x="1925.048" y="1604" width="49.903999999999996" height="23" style="stroke: none; stroke-linecap: butt; stroke-width: 1.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="1932.048" y="1609" style="font-family: Helvetica; font-size: 17px;fill: rgb(19%,37%,54%); stroke:none;" transform="translate(0,3218) scale(1,-1)">uses</text>
+			<polyline points="550 1306, 550 1180, 390 1180, 390 1030" style="stroke: rgb(19%,37%,54%); stroke-linecap: butt; stroke-width: 2; fill: None; fill-rule: evenodd; stroke-dasharray: 9, 6;"/>
+			<polyline points="383.0579 1044.416, 390 1030, 396.9421 1044.416" style="stroke: rgb(19%,37%,54%); stroke-linecap: butt; stroke-width: 2; fill: None; fill-rule: evenodd;"/>
+			<rect x="395.048" y="1189" width="49.903999999999996" height="23" style="stroke: none; stroke-linecap: butt; stroke-width: 1.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="402.048" y="1194" style="font-family: Helvetica; font-size: 17px;fill: rgb(19%,37%,54%); stroke:none;" transform="translate(0,2388) scale(1,-1)">uses</text>
+			<polyline points="650 1306, 650 1150, 930 1150, 930 1030" style="stroke: rgb(19%,37%,54%); stroke-linecap: butt; stroke-width: 2; fill: None; fill-rule: evenodd; stroke-dasharray: 9, 6;"/>
+			<polyline points="923.0579 1044.416, 930 1030, 936.9421 1044.416" style="stroke: rgb(19%,37%,54%); stroke-linecap: butt; stroke-width: 2; fill: None; fill-rule: evenodd;"/>
+			<rect x="775.048" y="1158" width="49.903999999999996" height="23" style="stroke: none; stroke-linecap: butt; stroke-width: 1.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="782.048" y="1163" style="font-family: Helvetica; font-size: 17px;fill: rgb(19%,37%,54%); stroke:none;" transform="translate(0,2326) scale(1,-1)">uses</text>
+			<polyline points="1040 1450, 1245 1450, 1245 1160, 2210 1160, 2210 1030" style="stroke: rgb(19%,37%,54%); stroke-linecap: butt; stroke-width: 2; fill: None; fill-rule: evenodd; stroke-dasharray: 9, 6;"/>
+			<polyline points="2203.058 1044.416, 2210 1030, 2216.942 1044.416" style="stroke: rgb(19%,37%,54%); stroke-linecap: butt; stroke-width: 2; fill: None; fill-rule: evenodd;"/>
+			<rect x="2135.048" y="1168" width="49.903999999999996" height="23" style="stroke: none; stroke-linecap: butt; stroke-width: 1.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="2142.048" y="1173" style="font-family: Helvetica; font-size: 17px;fill: rgb(19%,37%,54%); stroke:none;" transform="translate(0,2346) scale(1,-1)">uses</text>
+			<polyline points="440 1405, 42 1405, 42 575, 240 575, 240 510" style="stroke: rgb(19%,37%,54%); stroke-linecap: butt; stroke-width: 2; fill: None; fill-rule: evenodd; stroke-dasharray: 9, 6;"/>
+			<polyline points="233.0579 524.4155, 240 510, 246.9421 524.4155" style="stroke: rgb(19%,37%,54%); stroke-linecap: butt; stroke-width: 2; fill: None; fill-rule: evenodd;"/>
+			<rect x="135.1285" y="583" width="69.743" height="23" style="stroke: none; stroke-linecap: butt; stroke-width: 1.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="142.1285" y="588" style="font-family: Helvetica; font-size: 17px;fill: rgb(19%,37%,54%); stroke:none;" transform="translate(0,1176) scale(1,-1)">creates</text>
+			<polyline points="1450 1234, 1450 1085, 1100 1085, 1100 1030" style="stroke: rgb(19%,37%,54%); stroke-linecap: butt; stroke-width: 2; fill: None; fill-rule: evenodd; stroke-dasharray: 9, 6;"/>
+			<polyline points="1093.058 1044.416, 1100 1030, 1106.942 1044.416" style="stroke: rgb(19%,37%,54%); stroke-linecap: butt; stroke-width: 2; fill: None; fill-rule: evenodd;"/>
+			<rect x="1113.048" y="1093" width="49.903999999999996" height="23" style="stroke: none; stroke-linecap: butt; stroke-width: 1.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="1120.048" y="1098" style="font-family: Helvetica; font-size: 17px;fill: rgb(19%,37%,54%); stroke:none;" transform="translate(0,2196) scale(1,-1)">uses</text>
+			<polyline points="1320 1365, 1270 1365, 1270 1110, 555 1110, 555 1030" style="stroke: rgb(19%,37%,54%); stroke-linecap: butt; stroke-width: 2; fill: None; fill-rule: evenodd; stroke-dasharray: 9, 6;"/>
+			<polyline points="548.0579 1044.416, 555 1030, 561.9421 1044.416" style="stroke: rgb(19%,37%,54%); stroke-linecap: butt; stroke-width: 2; fill: None; fill-rule: evenodd;"/>
+			<rect x="665.048" y="1118" width="49.903999999999996" height="23" style="stroke: none; stroke-linecap: butt; stroke-width: 1.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="672.048" y="1123" style="font-family: Helvetica; font-size: 17px;fill: rgb(19%,37%,54%); stroke:none;" transform="translate(0,2246) scale(1,-1)">uses</text>
+			<polyline points="1750 1234, 1750 1030" style="stroke: rgb(19%,37%,54%); stroke-linecap: butt; stroke-width: 2; fill: None; fill-rule: evenodd; stroke-dasharray: 9, 6;"/>
+			<polyline points="1743.058 1044.416, 1750 1030, 1756.942 1044.416" style="stroke: rgb(19%,37%,54%); stroke-linecap: butt; stroke-width: 2; fill: None; fill-rule: evenodd;"/>
+			<rect x="1763.048" y="1109" width="49.903999999999996" height="23" style="stroke: none; stroke-linecap: butt; stroke-width: 1.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="1770.048" y="1114" style="font-family: Helvetica; font-size: 17px;fill: rgb(19%,37%,54%); stroke:none;" transform="translate(0,2228) scale(1,-1)">uses</text>
+			<polyline points="2020 1330, 2060 1330, 2060 600, 1480 600, 1480 510" style="stroke: rgb(19%,37%,54%); stroke-linecap: butt; stroke-width: 2; fill: None; fill-rule: evenodd; stroke-dasharray: 9, 6;"/>
+			<polyline points="1473.058 524.4155, 1480 510, 1486.942 524.4155" style="stroke: rgb(19%,37%,54%); stroke-linecap: butt; stroke-width: 2; fill: None; fill-rule: evenodd;"/>
+			<rect x="1495.1285" y="609" width="69.74299999999994" height="23" style="stroke: none; stroke-linecap: butt; stroke-width: 1.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="1502.1285" y="614" style="font-family: Helvetica; font-size: 17px;fill: rgb(19%,37%,54%); stroke:none;" transform="translate(0,1228) scale(1,-1)">creates</text>
+			<polyline points="1330 930, 1220 930, 1220 1565, 1140 1565, 1140 1674" style="stroke: rgb(66%,29%,23%); stroke-linecap: butt; stroke-width: 2; fill: None; fill-rule: evenodd; stroke-dasharray: 9, 6;"/>
+			<polyline points="1146.942 1659.584, 1140 1674, 1133.058 1659.584" style="stroke: rgb(66%,29%,23%); stroke-linecap: butt; stroke-width: 2; fill: None; fill-rule: evenodd;"/>
+			<rect x="1043.014" y="1045" width="117.97199999999998" height="23" style="stroke: none; stroke-linecap: butt; stroke-width: 1.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="1050.014" y="1050" style="font-family: Helvetica; font-size: 17px;fill: rgb(66%,29%,23%); stroke:none;" transform="translate(0,2100) scale(1,-1)">queue update</text>
+			<polyline points="2040 840, 2370 840, 2370 1650, 2190 1650, 2190 1706" style="stroke: rgb(66%,29%,23%); stroke-linecap: butt; stroke-width: 2; fill: None; fill-rule: evenodd; stroke-dasharray: 9, 6;"/>
+			<polyline points="2196.942 1691.584, 2190 1706, 2183.058 1691.584" style="stroke: rgb(66%,29%,23%); stroke-linecap: butt; stroke-width: 2; fill: None; fill-rule: evenodd;"/>
+			<rect x="2194.2965" y="851" width="127.40700000000015" height="23" style="stroke: none; stroke-linecap: butt; stroke-width: 1.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="2201.2965" y="856" style="font-family: Helvetica; font-size: 17px;fill: rgb(66%,29%,23%); stroke:none;" transform="translate(0,1712) scale(1,-1)">request update</text>
+			<polyline points="580 430, 680 430" style="stroke: rgb(64%,42%,8%); stroke-linecap: butt; stroke-width: 2; fill: None; fill-rule: evenodd;"/>
+			<rect x="600.798" y="455" width="58.403999999999996" height="23" style="stroke: none; stroke-linecap: butt; stroke-width: 1.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="607.798" y="460" style="font-family: Helvetica; font-size: 17px;fill: rgb(64%,42%,8%); stroke:none;" transform="translate(0,920) scale(1,-1)">topics</text>
+			<polyline points="420 282, 420 180, 1320 180, 1320 210" style="stroke: rgb(64%,42%,8%); stroke-linecap: butt; stroke-width: 2; fill: None; fill-rule: evenodd;"/>
+			<rect x="780.4025" y="189" width="79.19500000000005" height="23" style="stroke: none; stroke-linecap: butt; stroke-width: 1.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="787.4025" y="194" style="font-family: Helvetica; font-size: 17px;fill: rgb(64%,42%,8%); stroke:none;" transform="translate(0,388) scale(1,-1)">requests</text>
+			<polyline points="1100 390, 1010 390" style="stroke: rgb(64%,42%,8%); stroke-linecap: butt; stroke-width: 2; fill: None; fill-rule: evenodd;"/>
+			<rect x="1030.048" y="332" width="49.903999999999996" height="23" style="stroke: none; stroke-linecap: butt; stroke-width: 1.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="1037.048" y="337" style="font-family: Helvetica; font-size: 17px;fill: rgb(64%,42%,8%); stroke:none;" transform="translate(0,674) scale(1,-1)">topic</text>
+			<polyline points="1720 410, 1860 410" style="stroke: rgb(64%,42%,8%); stroke-linecap: butt; stroke-width: 2; fill: None; fill-rule: evenodd; stroke-dasharray: 9, 6;"/>
+			<polyline points="1845.584 403.0579, 1860 410, 1845.584 416.9421" style="stroke: rgb(64%,42%,8%); stroke-linecap: butt; stroke-width: 2; fill: None; fill-rule: evenodd;"/>
+			<rect x="1760.322" y="430" width="59.355999999999995" height="23" style="stroke: none; stroke-linecap: butt; stroke-width: 1.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="1767.322" y="435" style="font-family: Helvetica; font-size: 17px;fill: rgb(64%,42%,8%); stroke:none;" transform="translate(0,870) scale(1,-1)">status</text>
+			<rect x="584.274" y="395" width="23.451999999999998" height="23" style="stroke: none; stroke-linecap: butt; stroke-width: 1.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="591.274" y="400" style="font-family: Helvetica; font-size: 17px;fill: rgb(64%,42%,8%); stroke:none;" transform="translate(0,800) scale(1,-1)">1</text>
+			<rect x="625.2415" y="395" width="39.51700000000005" height="23" style="stroke: none; stroke-linecap: butt; stroke-width: 1.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="632.2415" y="400" style="font-family: Helvetica; font-size: 17px;fill: rgb(64%,42%,8%); stroke:none;" transform="translate(0,800) scale(1,-1)">0..*</text>
+			<rect x="438.274" y="245" width="23.451999999999998" height="23" style="stroke: none; stroke-linecap: butt; stroke-width: 1.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="445.274" y="250" style="font-family: Helvetica; font-size: 17px;fill: rgb(64%,42%,8%); stroke:none;" transform="translate(0,500) scale(1,-1)">1</text>
+			<rect x="1340.2415" y="180" width="39.51700000000005" height="23" style="stroke: none; stroke-linecap: butt; stroke-width: 1.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="1347.2415" y="185" style="font-family: Helvetica; font-size: 17px;fill: rgb(64%,42%,8%); stroke:none;" transform="translate(0,370) scale(1,-1)">0..*</text>
+			<rect x="1005.822" y="400" width="42.35599999999988" height="23" style="stroke: none; stroke-linecap: butt; stroke-width: 1.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="1012.822" y="405" style="font-family: Helvetica; font-size: 17px;fill: rgb(64%,42%,8%); stroke:none;" transform="translate(0,810) scale(1,-1)">0..1</text>
+			<rect x="1045.2415" y="400" width="39.51700000000005" height="23" style="stroke: none; stroke-linecap: butt; stroke-width: 1.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="1052.2415" y="405" style="font-family: Helvetica; font-size: 17px;fill: rgb(64%,42%,8%); stroke:none;" transform="translate(0,810) scale(1,-1)">0..*</text>
+			<rect x="80" y="1730" width="380" height="140" style="stroke: rgb(10%,17%,24%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="80" y="1802" width="380" height="68" style="stroke: rgb(10%,17%,24%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(91%,94%,98%); fill-rule: evenodd;"/>
+			<text x="221.2125" y="1846" style="font-family: Helvetica; font-size: 15px;fill: rgb(32%,39%,46%); stroke:none;" transform="translate(0,3692) scale(1,-1)">&lt;&lt;boundary&gt;&gt;</text>
+			<text x="217.606" y="1818" style="font-family: Helvetica-Bold; font-size: 23px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,3636) scale(1,-1)">HomeGUI</text>
+			<text x="96" y="1774" style="font-family: Helvetica; font-size: 17px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,3548) scale(1,-1)">+ createRoom(name)</text>
+			<rect x="530" y="1698" width="380" height="172" style="stroke: rgb(10%,17%,24%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="530" y="1802" width="380" height="68" style="stroke: rgb(10%,17%,24%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(91%,94%,98%); fill-rule: evenodd;"/>
+			<text x="671.2125" y="1846" style="font-family: Helvetica; font-size: 15px;fill: rgb(32%,39%,46%); stroke:none;" transform="translate(0,3692) scale(1,-1)">&lt;&lt;boundary&gt;&gt;</text>
+			<text x="621.606" y="1818" style="font-family: Helvetica-Bold; font-size: 23px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,3636) scale(1,-1)">RoomSettingsGUI</text>
+			<text x="546" y="1774" style="font-family: Helvetica; font-size: 17px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,3548) scale(1,-1)">+ addTopic(roomId, name)</text>
+			<text x="546" y="1746" style="font-family: Helvetica; font-size: 17px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,3492) scale(1,-1)">+ removeTopic(roomId, topicId)</text>
+			<text x="546" y="1718" style="font-family: Helvetica; font-size: 17px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,3436) scale(1,-1)">+ setRoomOpen(roomId, open)</text>
+			<rect x="980" y="1674" width="380" height="196" style="stroke: rgb(10%,17%,24%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="980" y="1802" width="380" height="68" style="stroke: rgb(10%,17%,24%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(91%,94%,98%); fill-rule: evenodd;"/>
+			<text x="1121.2125" y="1846" style="font-family: Helvetica; font-size: 15px;fill: rgb(32%,39%,46%); stroke:none;" transform="translate(0,3692) scale(1,-1)">&lt;&lt;boundary&gt;&gt;</text>
+			<text x="1091.4205" y="1818" style="font-family: Helvetica-Bold; font-size: 23px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,3636) scale(1,-1)">HostRoomGUI</text>
+			<text x="996" y="1774" style="font-family: Helvetica; font-size: 17px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,3548) scale(1,-1)">+ callNext(roomId)</text>
+			<text x="996" y="1746" style="font-family: Helvetica; font-size: 17px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,3492) scale(1,-1)">+ callTopic(roomId, topicId)</text>
+			<text x="996" y="1718" style="font-family: Helvetica; font-size: 17px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,3436) scale(1,-1)">+ markHelped(roomId, requestId)</text>
+			<text x="996" y="1690" style="font-family: Helvetica; font-size: 17px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,3380) scale(1,-1)">+ onQueueChanged(queue)</text>
+			<rect x="1430" y="1706" width="380" height="164" style="stroke: rgb(10%,17%,24%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1430" y="1802" width="380" height="68" style="stroke: rgb(10%,17%,24%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(91%,94%,98%); fill-rule: evenodd;"/>
+			<text x="1571.2125" y="1846" style="font-family: Helvetica; font-size: 15px;fill: rgb(32%,39%,46%); stroke:none;" transform="translate(0,3692) scale(1,-1)">&lt;&lt;boundary&gt;&gt;</text>
+			<text x="1543.3295" y="1818" style="font-family: Helvetica-Bold; font-size: 23px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,3636) scale(1,-1)">RoomJoinGUI</text>
+			<text x="1446" y="1774" style="font-family: Helvetica; font-size: 17px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,3548) scale(1,-1)">+ joinQueue(code, name, question, topicId)</text>
+			<text x="1446" y="1746" style="font-family: Helvetica; font-size: 17px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,3492) scale(1,-1)">+ saveRequestId(roomId, requestId)</text>
+			<rect x="1880" y="1706" width="380" height="164" style="stroke: rgb(10%,17%,24%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1880" y="1802" width="380" height="68" style="stroke: rgb(10%,17%,24%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(91%,94%,98%); fill-rule: evenodd;"/>
+			<text x="2021.2125" y="1846" style="font-family: Helvetica; font-size: 15px;fill: rgb(32%,39%,46%); stroke:none;" transform="translate(0,3692) scale(1,-1)">&lt;&lt;boundary&gt;&gt;</text>
+			<text x="1971.606" y="1818" style="font-family: Helvetica-Bold; font-size: 23px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,3636) scale(1,-1)">StudentStatusGUI</text>
+			<text x="1896" y="1774" style="font-family: Helvetica; font-size: 17px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,3548) scale(1,-1)">+ leaveQueue(roomId, requestId)</text>
+			<text x="1896" y="1746" style="font-family: Helvetica; font-size: 17px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,3492) scale(1,-1)">+ onRequestChanged(request)</text>
+			<rect x="440" y="1306" width="600" height="224" style="stroke: rgb(10%,17%,24%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="440" y="1462" width="600" height="68" style="stroke: rgb(10%,17%,24%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(90%,94%,92%); fill-rule: evenodd;"/>
+			<text x="699.9725" y="1506" style="font-family: Helvetica; font-size: 15px;fill: rgb(32%,39%,46%); stroke:none;" transform="translate(0,3012) scale(1,-1)">&lt;&lt;control&gt;&gt;</text>
+			<text x="652.4735000000001" y="1478" style="font-family: Helvetica-Bold; font-size: 23px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,2956) scale(1,-1)">RoomController</text>
+			<text x="456" y="1434" style="font-family: Helvetica; font-size: 20px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,2868) scale(1,-1)">+ createRoom(name)</text>
+			<text x="456" y="1406" style="font-family: Helvetica; font-size: 20px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,2812) scale(1,-1)">+ addTopic(roomId, name)</text>
+			<text x="456" y="1378" style="font-family: Helvetica; font-size: 20px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,2756) scale(1,-1)">+ removeTopic(roomId, topicId)</text>
+			<text x="456" y="1350" style="font-family: Helvetica; font-size: 20px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,2700) scale(1,-1)">+ setRoomOpen(roomId, open)</text>
+			<rect x="1320" y="1234" width="700" height="296" style="stroke: rgb(10%,17%,24%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1320" y="1462" width="700" height="68" style="stroke: rgb(10%,17%,24%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(90%,94%,92%); fill-rule: evenodd;"/>
+			<text x="1629.9725" y="1506" style="font-family: Helvetica; font-size: 15px;fill: rgb(32%,39%,46%); stroke:none;" transform="translate(0,3012) scale(1,-1)">&lt;&lt;control&gt;&gt;</text>
+			<text x="1579.2649999999999" y="1478" style="font-family: Helvetica-Bold; font-size: 23px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,2956) scale(1,-1)">QueueController</text>
+			<text x="1336" y="1434" style="font-family: Helvetica; font-size: 20px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,2868) scale(1,-1)">+ joinQueue(code, name, question, topicId)</text>
+			<text x="1336" y="1406" style="font-family: Helvetica; font-size: 20px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,2812) scale(1,-1)">+ leaveQueue(roomId, requestId)</text>
+			<text x="1336" y="1378" style="font-family: Helvetica; font-size: 20px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,2756) scale(1,-1)">+ callNext(roomId)</text>
+			<text x="1336" y="1350" style="font-family: Helvetica; font-size: 20px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,2700) scale(1,-1)">+ callTopic(roomId, topicId)</text>
+			<text x="1336" y="1322" style="font-family: Helvetica; font-size: 20px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,2644) scale(1,-1)">+ markHelped(roomId, requestId)</text>
+			<text x="1336" y="1294" style="font-family: Helvetica; font-size: 20px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,2588) scale(1,-1)">+ subscribeToQueue(roomId)</text>
+			<text x="1336" y="1266" style="font-family: Helvetica; font-size: 20px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,2532) scale(1,-1)">+ subscribeToRequest(requestId)</text>
+			<rect x="90" y="806" width="600" height="224" style="stroke: rgb(10%,17%,24%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="90" y="962" width="600" height="68" style="stroke: rgb(10%,17%,24%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(92%,94%,96%); fill-rule: evenodd;"/>
+			<text x="339.555" y="1006" style="font-family: Helvetica; font-size: 15px;fill: rgb(32%,39%,46%); stroke:none;" transform="translate(0,2012) scale(1,-1)">&lt;&lt;repository&gt;&gt;</text>
+			<text x="297.356" y="978" style="font-family: Helvetica-Bold; font-size: 23px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,1956) scale(1,-1)">RoomRepository</text>
+			<text x="106" y="934" style="font-family: Helvetica; font-size: 20px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,1868) scale(1,-1)">+ save(room)</text>
+			<text x="106" y="906" style="font-family: Helvetica; font-size: 20px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,1812) scale(1,-1)">+ findByCode(code)</text>
+			<text x="106" y="878" style="font-family: Helvetica; font-size: 20px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,1756) scale(1,-1)">+ addTopic(roomId, name)</text>
+			<text x="106" y="850" style="font-family: Helvetica; font-size: 20px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,1700) scale(1,-1)">+ removeTopic(roomId, topicId)</text>
+			<text x="106" y="822" style="font-family: Helvetica; font-size: 20px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,1644) scale(1,-1)">+ setOpen(roomId, open)</text>
+			<rect x="800" y="894" width="400" height="136" style="stroke: rgb(10%,17%,24%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="800" y="962" width="400" height="68" style="stroke: rgb(10%,17%,24%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(92%,94%,96%); fill-rule: evenodd;"/>
+			<text x="958.7275" y="1006" style="font-family: Helvetica; font-size: 15px;fill: rgb(32%,39%,46%); stroke:none;" transform="translate(0,2012) scale(1,-1)">&lt;&lt;service&gt;&gt;</text>
+			<text x="932.8975" y="978" style="font-family: Helvetica-Bold; font-size: 23px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,1956) scale(1,-1)">AuthService</text>
+			<text x="816" y="934" style="font-family: Helvetica; font-size: 17px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,1868) scale(1,-1)">+ signIn(): String</text>
+			<rect x="1330" y="734" width="710" height="296" style="stroke: rgb(10%,17%,24%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1330" y="962" width="710" height="68" style="stroke: rgb(10%,17%,24%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(92%,94%,96%); fill-rule: evenodd;"/>
+			<text x="1634.555" y="1006" style="font-family: Helvetica; font-size: 15px;fill: rgb(32%,39%,46%); stroke:none;" transform="translate(0,2012) scale(1,-1)">&lt;&lt;repository&gt;&gt;</text>
+			<text x="1579.568" y="978" style="font-family: Helvetica-Bold; font-size: 23px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,1956) scale(1,-1)">RequestRepository</text>
+			<text x="1346" y="934" style="font-family: Helvetica; font-size: 20px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,1868) scale(1,-1)">+ add(roomId, request)</text>
+			<text x="1346" y="906" style="font-family: Helvetica; font-size: 20px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,1812) scale(1,-1)">+ getPosition(roomId, requestId)</text>
+			<text x="1346" y="878" style="font-family: Helvetica; font-size: 20px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,1756) scale(1,-1)">+ changeStatus(roomId, requestId, status)</text>
+			<text x="1346" y="850" style="font-family: Helvetica; font-size: 20px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,1700) scale(1,-1)">+ takeNext(roomId)</text>
+			<text x="1346" y="822" style="font-family: Helvetica; font-size: 20px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,1644) scale(1,-1)">+ takeTopic(roomId, topicId)</text>
+			<text x="1346" y="794" style="font-family: Helvetica; font-size: 20px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,1588) scale(1,-1)">+ watchRoom(roomId)</text>
+			<text x="1346" y="766" style="font-family: Helvetica; font-size: 20px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,1532) scale(1,-1)">+ watchRequest(requestId)</text>
+			<rect x="2080" y="894" width="260" height="136" style="stroke: rgb(10%,17%,24%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="2080" y="962" width="260" height="68" style="stroke: rgb(10%,17%,24%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(96%,93%,86%); fill-rule: evenodd;"/>
+			<text x="2175.395" y="1006" style="font-family: Helvetica; font-size: 15px;fill: rgb(32%,39%,46%); stroke:none;" transform="translate(0,2012) scale(1,-1)">&lt;&lt;utility&gt;&gt;</text>
+			<text x="2126.2915" y="978" style="font-family: Helvetica-Bold; font-size: 23px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,1956) scale(1,-1)">CodeGenerator</text>
+			<text x="2096" y="934" style="font-family: Helvetica; font-size: 17px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,1868) scale(1,-1)">+ generate(): String</text>
+			<rect x="80" y="282" width="500" height="228" style="stroke: rgb(10%,17%,24%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="80" y="442" width="500" height="68" style="stroke: rgb(10%,17%,24%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(98%,94%,89%); fill-rule: evenodd;"/>
+			<text x="294.555" y="486" style="font-family: Helvetica; font-size: 15px;fill: rgb(32%,39%,46%); stroke:none;" transform="translate(0,972) scale(1,-1)">&lt;&lt;entity&gt;&gt;</text>
+			<text x="297.4205" y="458" style="font-family: Helvetica-Bold; font-size: 23px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,916) scale(1,-1)">Room</text>
+			<text x="98" y="414" style="font-family: Helvetica; font-size: 19px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,828) scale(1,-1)">- id: String</text>
+			<text x="98" y="387" style="font-family: Helvetica; font-size: 19px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,774) scale(1,-1)">- name: String</text>
+			<text x="98" y="360" style="font-family: Helvetica; font-size: 19px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,720) scale(1,-1)">- code: String</text>
+			<text x="98" y="333" style="font-family: Helvetica; font-size: 19px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,666) scale(1,-1)">- hostId: String</text>
+			<text x="98" y="306" style="font-family: Helvetica; font-size: 19px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,612) scale(1,-1)">- isOpen: Boolean</text>
+			<rect x="680" y="354" width="330" height="156" style="stroke: rgb(10%,17%,24%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="680" y="442" width="330" height="68" style="stroke: rgb(10%,17%,24%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(98%,94%,89%); fill-rule: evenodd;"/>
+			<text x="809.555" y="486" style="font-family: Helvetica; font-size: 15px;fill: rgb(32%,39%,46%); stroke:none;" transform="translate(0,972) scale(1,-1)">&lt;&lt;entity&gt;&gt;</text>
+			<text x="814.3295" y="458" style="font-family: Helvetica-Bold; font-size: 23px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,916) scale(1,-1)">Topic</text>
+			<text x="698" y="414" style="font-family: Helvetica; font-size: 19px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,828) scale(1,-1)">- id: String</text>
+			<text x="698" y="387" style="font-family: Helvetica; font-size: 19px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,774) scale(1,-1)">- name: String</text>
+			<rect x="1100" y="210" width="620" height="300" style="stroke: rgb(10%,17%,24%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1100" y="442" width="620" height="68" style="stroke: rgb(10%,17%,24%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(98%,94%,89%); fill-rule: evenodd;"/>
+			<text x="1374.555" y="486" style="font-family: Helvetica; font-size: 15px;fill: rgb(32%,39%,46%); stroke:none;" transform="translate(0,972) scale(1,-1)">&lt;&lt;entity&gt;&gt;</text>
+			<text x="1364.6325" y="458" style="font-family: Helvetica-Bold; font-size: 23px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,916) scale(1,-1)">Request</text>
+			<text x="1118" y="414" style="font-family: Helvetica; font-size: 19px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,828) scale(1,-1)">- id: String</text>
+			<text x="1118" y="387" style="font-family: Helvetica; font-size: 19px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,774) scale(1,-1)">- studentId: String</text>
+			<text x="1118" y="360" style="font-family: Helvetica; font-size: 19px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,720) scale(1,-1)">- studentName: String</text>
+			<text x="1118" y="333" style="font-family: Helvetica; font-size: 19px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,666) scale(1,-1)">- question: String</text>
+			<text x="1118" y="306" style="font-family: Helvetica; font-size: 19px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,612) scale(1,-1)">- joinedAt: DateTime</text>
+			<text x="1118" y="279" style="font-family: Helvetica; font-size: 19px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,558) scale(1,-1)">- calledAt: DateTime [0..1]</text>
+			<text x="1118" y="252" style="font-family: Helvetica; font-size: 19px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,504) scale(1,-1)">- helpedAt: DateTime [0..1]</text>
+			<text x="1118" y="225" style="font-family: Helvetica; font-size: 19px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,450) scale(1,-1)">- status: RequestStatus</text>
+			<rect x="1860" y="306" width="360" height="204" style="stroke: rgb(10%,17%,24%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1860" y="442" width="360" height="68" style="stroke: rgb(10%,17%,24%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(98%,94%,89%); fill-rule: evenodd;"/>
+			<text x="1980.795" y="486" style="font-family: Helvetica; font-size: 15px;fill: rgb(32%,39%,46%); stroke:none;" transform="translate(0,972) scale(1,-1)">&lt;&lt;enumeration&gt;&gt;</text>
+			<text x="1959.4885" y="458" style="font-family: Helvetica-Bold; font-size: 23px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,916) scale(1,-1)">RequestStatus</text>
+			<text x="1878" y="414" style="font-family: Helvetica; font-size: 19px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,828) scale(1,-1)">Waiting</text>
+			<text x="1878" y="387" style="font-family: Helvetica; font-size: 19px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,774) scale(1,-1)">Helping</text>
+			<text x="1878" y="360" style="font-family: Helvetica; font-size: 19px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,720) scale(1,-1)">LeftQueue</text>
+			<text x="1878" y="333" style="font-family: Helvetica; font-size: 19px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,666) scale(1,-1)">Helped</text>
+			<text x="80" y="110" style="font-family: Helvetica-Bold; font-size: 16px;fill: rgb(38%,45%,54%); stroke:none;" transform="translate(0,220) scale(1,-1)">LEGEND</text>
+			<polyline points="80 80, 165 80" style="stroke: rgb(19%,37%,54%); stroke-linecap: butt; stroke-width: 2; fill: None; fill-rule: evenodd; stroke-dasharray: 9, 6;"/>
+			<polyline points="150.5845 73.05786, 165 80, 150.5845 86.94214" style="stroke: rgb(19%,37%,54%); stroke-linecap: butt; stroke-width: 2; fill: None; fill-rule: evenodd;"/>
+			<text x="185" y="74" style="font-family: Helvetica; font-size: 19px;fill: rgb(19%,37%,54%); stroke:none;" transform="translate(0,148) scale(1,-1)">P2 call / creation</text>
+			<polyline points="640 80, 725 80" style="stroke: rgb(66%,29%,23%); stroke-linecap: butt; stroke-width: 2; fill: None; fill-rule: evenodd; stroke-dasharray: 9, 6;"/>
+			<polyline points="710.5845 73.05786, 725 80, 710.5845 86.94214" style="stroke: rgb(66%,29%,23%); stroke-linecap: butt; stroke-width: 2; fill: None; fill-rule: evenodd;"/>
+			<text x="745" y="74" style="font-family: Helvetica; font-size: 19px;fill: rgb(66%,29%,23%); stroke:none;" transform="translate(0,148) scale(1,-1)">P2 runtime callback</text>
+			<polyline points="1230 80, 1315 80" style="stroke: rgb(64%,42%,8%); stroke-linecap: butt; stroke-width: 2; fill: None; fill-rule: evenodd;"/>
+			<text x="1335" y="74" style="font-family: Helvetica; font-size: 19px;fill: rgb(64%,42%,8%); stroke:none;" transform="translate(0,148) scale(1,-1)">Proposed association</text>
+			<polyline points="1840 80, 1925 80" style="stroke: rgb(64%,42%,8%); stroke-linecap: butt; stroke-width: 2; fill: None; fill-rule: evenodd; stroke-dasharray: 9, 6;"/>
+			<polyline points="1910.584 73.05786, 1925 80, 1910.584 86.94214" style="stroke: rgb(64%,42%,8%); stroke-linecap: butt; stroke-width: 2; fill: None; fill-rule: evenodd;"/>
+			<text x="1945" y="74" style="font-family: Helvetica; font-size: 19px;fill: rgb(64%,42%,8%); stroke:none;" transform="translate(0,148) scale(1,-1)">Proposed enum type use</text>
+			<text x="80" y="33" style="font-family: Helvetica; font-size: 18px;fill: rgb(10%,17%,24%); stroke:none;" transform="translate(0,66) scale(1,-1)">+ public operation   - private field   |   0..* many   0..1 optional   |   Plain associations: no ownership/lifetime claim; no inheritance specified in P2.</text>
+		</g>
+	</g>
+</svg>
