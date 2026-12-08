@@ -180,6 +180,7 @@ function App({ backend }: { backend: SharedBackend }) {
   const {
     hostRoom,
     studentView,
+    goneCode,
     roomList,
     ownedCodes,
     loading,
@@ -231,6 +232,28 @@ function App({ backend }: { backend: SharedBackend }) {
       setActiveCode(ownedCodes[0]);
     checkedSavedRoom.current = true;
   }, [loading, ownedCodes.join("|"), activeCode]);
+  // A room can be deleted here or in another tab. Never leave its dialog open
+  // over whichever room is shown next.
+  const knownCodes = useRef<string[]>([]);
+  useEffect(() => {
+    if (loading) return;
+    if (
+      activeCode &&
+      knownCodes.current.includes(activeCode) &&
+      !ownedCodes.includes(activeCode)
+    ) {
+      setActiveCode(ownedCodes[0] || "");
+      setModal(null);
+      setFilter("all");
+      setSearch("");
+    }
+    knownCodes.current = ownedCodes;
+  }, [loading, ownedCodes.join("|"), activeCode]);
+  useEffect(() => {
+    if (joined || !studentRoom || goneCode !== studentRoom) return;
+    setStudentRoom(null);
+    setError("That room is no longer available.");
+  }, [goneCode, studentRoom, joined]);
   const waiting = waitingStudents(room);
   const helping = room.students.filter((s) => s.status === "helping");
   const done = room.students.filter((s) => s.status === "done");
@@ -1258,24 +1281,37 @@ function App({ backend }: { backend: SharedBackend }) {
           </ValidatedForm>
         )}
         {modal === "settings" && (
-          <SettingsForm
+          <DeleteRoom
+            key={room.code}
             room={room}
-            onSave={(next) => {
+            pending={pending}
+            onDelete={() => {
               void runAction(async () => {
-                await controllers.rooms.save(
-                  room.code,
-                  next,
-                  next.topics,
-                  next.settingsVersion,
-                );
+                await controllers.rooms.delete(room.code);
                 setModal(null);
-                setToast("Room settings saved.");
-                setFilter("all");
+                setToast("Room deleted.");
               });
             }}
-            error={error}
-            pending={pending}
-          />
+          >
+            <SettingsForm
+              room={room}
+              onSave={(next) => {
+                void runAction(async () => {
+                  await controllers.rooms.save(
+                    room.code,
+                    next,
+                    next.topics,
+                    next.settingsVersion,
+                  );
+                  setModal(null);
+                  setToast("Room settings saved.");
+                  setFilter("all");
+                });
+              }}
+              error={error}
+              pending={pending}
+            />
+          </DeleteRoom>
         )}
         {modal === "about" && (
           <div className="about">
@@ -1310,6 +1346,60 @@ function App({ backend }: { backend: SharedBackend }) {
         )}
       </dialog>
     </div>
+  );
+}
+function DeleteRoom({
+  room,
+  pending,
+  onDelete,
+  children,
+}: {
+  room: Room;
+  pending: boolean;
+  onDelete: () => void;
+  children: React.ReactNode;
+}) {
+  const [confirming, setConfirming] = useState(false);
+  const active = room.students.filter(isActive).length;
+  return (
+    <>
+      {children}
+      <div className="delete-room">
+        {confirming ? (
+          <>
+            <p role="alert">
+              Delete <b>{room.course}</b> ({room.code})? This permanently
+              removes the room, its queue and its history. Students still in the
+              queue: {active}. This cannot be undone.
+            </p>
+            <button
+              type="button"
+              className="button neutral"
+              autoFocus
+              onClick={() => setConfirming(false)}
+            >
+              Keep room
+            </button>
+            <button
+              type="button"
+              className="button danger"
+              disabled={pending}
+              onClick={onDelete}
+            >
+              Delete permanently
+            </button>
+          </>
+        ) : (
+          <button
+            type="button"
+            className="text-button danger-text"
+            onClick={() => setConfirming(true)}
+          >
+            Delete room
+          </button>
+        )}
+      </div>
+    </>
   );
 }
 function SettingsForm({

@@ -36,3 +36,23 @@ button:disabled {
   overflow-wrap: anywhere;
   min-width: 0;
 }
+
+.delete-room {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #ddd6c4;
+}
+.delete-room p {
+  width: 100%;
+  margin: 0;
+}
+.button.danger {
+  background: #9b3b2d;
+  color: #fff;
+}
+.text-button.danger-text {
+  color: #9b3b2d;
+}

@@ -14,6 +14,7 @@ export function useSharedRooms(
   const [summaries, setSummaries] = useState<
     Record<string, Pick<Room, "course" | "open">>
   >({});
+  const [goneCode, setGoneCode] = useState<string | null>(null);
   const [ownedCodes, setOwnedCodes] = useState<string[]>([]);
   const [ticket, setTicket] = useState<Student | null>(null);
   const [ticketIssue, setTicketIssue] = useState("");
@@ -64,8 +65,17 @@ export function useSharedRooms(
   const publicCode = joined?.code || studentCode;
   useEffect(() => {
     setPublicRoom(null);
+    setGoneCode(null);
     if (!publicCode) return;
-    return backend.watchRoom(publicCode, false, setPublicRoom, report);
+    return backend.watchRoom(
+      publicCode,
+      false,
+      (room) => {
+        setPublicRoom(room);
+        setGoneCode(room ? null : publicCode);
+      },
+      report,
+    );
   }, [backend, publicCode]);
   useEffect(() => {
     setTicket(null);
@@ -133,6 +143,7 @@ export function useSharedRooms(
         ? hostRoom
         : null,
     studentView,
+    goneCode,
     roomList: ownedCodes.map((code) => ({ code, ...summaries[code] })),
     ownedCodes,
     loading,

@@ -445,3 +445,50 @@ test("occupied room codes are preserved and creation stops after ten collisions"
     await deleteAdmin(app);
   }
 });
+
+test("only the host can delete a room, and deletion clears every view", async () => {
+  const code = await create();
+  const joined = await alice.execute(code, op(), {
+    action: "join",
+    student: student("Alice"),
+  });
+  await assert.rejects(bob.delete(code), /Only this room's host/);
+  await roomUntil(host, code, (room) => room.students.length === 1);
+
+  const seen = <T>(
+    watch: (
+      next: (value: T) => void,
+      error: (reason: Error) => void,
+    ) => () => void,
+  ) => {
+    const values: T[] = [];
+    const errors: Error[] = [];
+    const stop = watch(
+      (value) => values.push(value),
+      (reason) => errors.push(reason),
+    );
+    return { values, errors, stop };
+  };
+  const hostView = seen<Room | null>((next, error) =>
+    host.watchRoom(code, true, next, error),
+  );
+  const ticket = seen<unknown>((next, error) =>
+    alice.watchTicket(code, joined.ids[0], next, error),
+  );
+  try {
+    await host.delete(code);
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    assert.equal(hostView.values.at(-1), null);
+    assert.equal(ticket.values.at(-1), null);
+    assert.deepEqual([...hostView.errors, ...ticket.errors], []);
+  } finally {
+    hostView.stop();
+    ticket.stop();
+  }
+  await assert.rejects(alice.lookup(code), /could not find that room/);
+  await assert.rejects(
+    host.execute(code, op(), { action: "callNext" }),
+    /could not find that room/,
+  );
+  await host.delete(code);
+});

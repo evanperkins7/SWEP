@@ -2,7 +2,7 @@
 
 **Start a session.** Open TAble in the browser profile you will use for office hours. Select **Create room**, enter the course or room name and a welcome message, then create it. A new room starts empty. Click the six-character code to copy it and share it with the classroom address. **Your rooms** switches between rooms you own. Refreshing restores the selection.
 
-**Set expectations.** Open **Room settings** to edit the room name, welcome message and help topics. Keep one to eight topics with distinct names. An active student's topic must stay available until help finishes or the student leaves. If a second host tab saved settings, close and reopen the dialog to review the current version before applying your edits. **Pause queue** closes new arrivals. You can still help students who have joined. **Open queue** resumes arrivals.
+**Set expectations.** Open **Room settings** to edit the room name, welcome message and help topics. Keep one to eight topics with distinct names. An active student's topic must stay available until help finishes or the student leaves. If a second host tab saved settings, close and reopen the dialog to review the current version before applying your edits. **Pause queue** closes new arrivals. You can still help students who have joined. **Open queue** resumes arrivals. To remove a room for good, choose **Delete room** at the bottom of **Room settings** and confirm. This erases its queue and history for you and your students and cannot be undone.
 
 | Host task | Action and visible result |
 | --- | --- |

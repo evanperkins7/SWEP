@@ -15,6 +15,9 @@ test("controllers normalize codes and run a complete lifecycle through the comma
   );
   let next = 0;
   const gateway: CommandGateway = {
+    async delete(code: string) {
+      return { code };
+    },
     async create() {
       return { code: "ABC234" };
     },
@@ -41,6 +44,9 @@ test("controllers normalize codes and run a complete lifecycle through the comma
 test("invalid commands never cross the controller gateway", () => {
   let invocations = 0;
   const gateway: CommandGateway = {
+    async delete(code: string) {
+      return { code };
+    },
     async create() {
       invocations++;
       return { code: "ABC234" };
@@ -72,6 +78,9 @@ test("an unconfirmed call reuses its receipt across automatic and manual retries
   let counter = 0;
   const controller = createControllers(
     {
+      async delete(code: string) {
+        return { code };
+      },
       async create() {
         return { code: "ABC234" };
       },

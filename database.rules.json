@@ -11,13 +11,13 @@
     },
     "rooms": {
       "$code": {
-        ".read": "auth != null && auth.uid === data.child('ownerId').val()",
+        ".read": "auth != null && (!data.exists() || auth.uid === data.child('ownerId').val())",
         "public": {
           ".read": "auth != null"
         },
         "requests": {
           "$id": {
-            ".read": "auth != null && auth.uid === data.child('studentId').val()"
+            ".read": "auth != null && (!data.exists() || auth.uid === data.child('studentId').val())"
           }
         }
       }
