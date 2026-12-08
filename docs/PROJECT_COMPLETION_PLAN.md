@@ -1,5 +1,7 @@
 # TAble project completion plan
 
+This roadmap describes the starting point. See the [branch status](IMPLEMENTATION_STATUS.md) and [evaluation report](evaluation/REPORT.md) for work delivered and evidence still outstanding.
+
 Prepared December 3, 2026 for the CS 5213 software project. Baseline: [`cec87b0`](https://github.com/evanperkins7/SWEP/commit/cec87b0c7cf8854e0123084cc046b67045a4e86a).
 
 TAble has a working frontend prototype, but it does not yet implement the shared, concurrent classroom system described in P2. Complete the shared queue and recovery behavior first, then collect evaluation evidence and finish the submission materials. The roadmap below contains **16 implementation branches and 96 proposed commits**, with explicit dependencies and completion gates.

@@ -1,0 +1,126 @@
+@startuml
+title TAble - proposed UML class diagram based on replacement P2
+left to right direction
+skinparam classAttributeIconSize 0
+hide empty members
+package "Pages" {
+  class HomeGUI <<boundary>> {
+    + createRoom(name)
+  }
+  class RoomSettingsGUI <<boundary>> {
+    + addTopic(roomId, name)
+    + removeTopic(roomId, topicId)
+    + setRoomOpen(roomId, open)
+  }
+  class HostRoomGUI <<boundary>> {
+    + callNext(roomId)
+    + callTopic(roomId, topicId)
+    + markHelped(roomId, requestId)
+    + onQueueChanged(queue)
+  }
+  class RoomJoinGUI <<boundary>> {
+    + joinQueue(code, name, question, topicId)
+    + saveRequestId(roomId, requestId)
+  }
+  class StudentStatusGUI <<boundary>> {
+    + leaveQueue(roomId, requestId)
+    + onRequestChanged(request)
+  }
+}
+package "Controllers" {
+  class RoomController <<control>> {
+    + createRoom(name)
+    + addTopic(roomId, name)
+    + removeTopic(roomId, topicId)
+    + setRoomOpen(roomId, open)
+  }
+  class QueueController <<control>> {
+    + joinQueue(code, name, question, topicId)
+    + leaveQueue(roomId, requestId)
+    + callNext(roomId)
+    + callTopic(roomId, topicId)
+    + markHelped(roomId, requestId)
+    + subscribeToQueue(roomId)
+    + subscribeToRequest(requestId)
+  }
+}
+package "Data access" {
+  class RoomRepository <<repository>> {
+    + save(room)
+    + findByCode(code)
+    + addTopic(roomId, name)
+    + removeTopic(roomId, topicId)
+    + setOpen(roomId, open)
+  }
+  class AuthService <<service>> {
+    + signIn(): String
+  }
+  class RequestRepository <<repository>> {
+    + add(roomId, request)
+    + getPosition(roomId, requestId)
+    + changeStatus(roomId, requestId, status)
+    + takeNext(roomId)
+    + takeTopic(roomId, topicId)
+    + watchRoom(roomId)
+    + watchRequest(requestId)
+  }
+}
+package "Domain" {
+  class CodeGenerator <<utility>> {
+    + generate(): String
+  }
+  class Room <<entity>> {
+    - id: String
+    - name: String
+    - code: String
+    - hostId: String
+    - isOpen: Boolean
+  }
+  class Topic <<entity>> {
+    - id: String
+    - name: String
+  }
+  class Request <<entity>> {
+    - id: String
+    - studentId: String
+    - studentName: String
+    - question: String
+    - joinedAt: DateTime
+    - calledAt: DateTime [0..1]
+    - helpedAt: DateTime [0..1]
+    - status: RequestStatus
+  }
+  enum RequestStatus <<enumeration>> {
+    Waiting
+    Helping
+    LeftQueue
+    Helped
+  }
+}
+HomeGUI .[#315f8c].> RoomController : uses
+RoomSettingsGUI .[#315f8c].> RoomController : uses
+HostRoomGUI .[#315f8c].> QueueController : uses
+RoomJoinGUI .[#315f8c].> QueueController : uses
+StudentStatusGUI .[#315f8c].> QueueController : uses
+RoomController .[#315f8c].> RoomRepository : uses
+RoomController .[#315f8c].> AuthService : uses
+RoomController .[#315f8c].> CodeGenerator : uses
+RoomController .[#315f8c].> Room : creates
+QueueController .[#315f8c].> AuthService : uses
+QueueController .[#315f8c].> RoomRepository : uses
+QueueController .[#315f8c].> RequestRepository : uses
+QueueController .[#315f8c].> Request : creates
+RequestRepository .[#aa4c3c].> HostRoomGUI : runtime callback
+RequestRepository .[#aa4c3c].> StudentStatusGUI : runtime callback
+Room "1" -[#a46c16]- "0..*" Topic : topics {inferred}
+Room "1" -[#a46c16]- "0..*" Request : requests {inferred}
+Request "0..*" -[#a46c16]- "0..1" Topic : topic {inferred}
+Request .[#a46c16].> RequestStatus : status {inferred}
+legend bottom
+  Source: replacement p2 Import.pdf, stored as p2.pdf.
+  Fields, types, parameter signatures and GUI handlers are proposed.
+  Gold relations/multiplicities are inferred; blue calls and red callbacks follow P2.
+  Callbacks show runtime messages, not proven concrete compile-time GUI dependencies.
+  No inheritance or composition/lifetime semantics are asserted.
+endlegend
+@enduml

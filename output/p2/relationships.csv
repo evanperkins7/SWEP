@@ -1,0 +1,16 @@
+source,target,kind,evidence
+HomeGUI,RoomController,call,p. 2 architecture I1; p. 5 UC01 step 2.2.1
+RoomSettingsGUI,RoomController,call,p. 2 architecture I1; p. 3 interface I1
+RoomJoinGUI,QueueController,call,p. 2 architecture I2; p. 6 UC03 step 2
+HostRoomGUI,QueueController,call,"p. 2 architecture I2; p. 8 UC06 steps 1, 4.1.2, 4.2.2"
+StudentStatusGUI,QueueController,call,p. 2 architecture I2; p. 3 interface I2
+RoomController,AuthService,call,p. 5 UC01 step 2.2.2
+RoomController,CodeGenerator,call,p. 5 UC01 step 2.2.4
+RoomController,Room,creation,p. 5 UC01 step 2.2.6
+RoomController,RoomRepository,call,p. 5 UC01 step 2.2.7
+QueueController,AuthService,call,p. 6 UC03 step 3
+QueueController,RoomRepository,call,p. 6 UC03 step 5
+QueueController,Request,creation,p. 6 UC03 step 7.2.1
+QueueController,RequestRepository,call,"p. 7 UC03 steps 7.2.2, 7.2.5; p. 8 UC06 steps 2, 4.1.3, 4.2.3"
+RequestRepository,HostRoomGUI,callback,p. 7 UC03 step 7.2.4; p. 8 UC06 step 3
+RequestRepository,StudentStatusGUI,callback,p. 8 UC06 step 5.2.2
