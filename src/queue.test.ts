@@ -4,7 +4,7 @@ import { defaultAvatar, normalizeAvatar } from "./avatar.ts";
 import { applyCommand, createRecord } from "./domain/room.ts";
 import { command } from "./domain/validation.ts";
 import type { RoomRecord, QueueCommand } from "./domain/types.ts";
-import { waitingStudents } from "./queue.ts";
+import { formatWait, waitingStudents } from "./queue.ts";
 
 const empty = () =>
   createRecord(
@@ -103,4 +103,13 @@ test("a waiting student must be called before completion and cannot be recalled 
     () => apply(finished, "host", "again", { action: "call", id: "a" }),
     /no longer waiting/,
   );
+});
+
+test("wait labels stay short for long-running rooms", () => {
+  const minute = 60000;
+  assert.equal(formatWait(1000, 0), "0 min");
+  assert.equal(formatWait(0, 59 * minute), "59 min");
+  assert.equal(formatWait(0, 60 * minute), "1 h");
+  assert.equal(formatWait(0, 125 * minute), "2 h 5 min");
+  assert.equal(formatWait(0, 50381 * minute), "34 d");
 });
