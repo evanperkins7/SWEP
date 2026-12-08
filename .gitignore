@@ -3,3 +3,13 @@ dist/
 *.tsbuildinfo
 .sites-runtime/
 .npm-cache/
+.env
+.env.*
+!.env.example
+.firebase/
+*debug.log
+functions/lib/
+coverage/
+playwright-report/
+test-results/
+tmp/

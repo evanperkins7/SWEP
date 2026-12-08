@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-03",
+  "branch": "codex/reproducible-build-ci",
+  "testedCommit": "e7f9316",
+  "environment": {
+    "os": "Windows",
+    "node": "24.22.0",
+    "npm": "10.9.0"
+  },
+  "checks": {
+    "npm ci": "PASS",
+    "npm run lint": "PASS",
+    "npm run format:check": "PASS",
+    "npm run typecheck": "PASS",
+    "npm test": {
+      "result": "PASS",
+      "tests": 8
+    },
+    "npm run build": "PASS"
+  },
+  "limitations": [
+    "No shared backend yet",
+    "CI results are separate from this local run",
+    "Not a full browser acceptance evaluation"
+  ]
+}
