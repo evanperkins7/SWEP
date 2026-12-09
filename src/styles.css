@@ -1962,3 +1962,8 @@ form textarea {
     padding: 12px 3px;
   }
 }
+
+.entry-page { margin: auto; padding: 24px; }
+.entry-card { max-width: 32rem; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: clamp(20px, 5vw, 48px); }
+.entry-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.entry-actions a { text-decoration: none; }

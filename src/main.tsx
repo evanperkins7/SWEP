@@ -426,7 +426,15 @@ function App({ backend }: { backend: SharedBackend }) {
       {view !== "student" && (!hostRoom || ownership !== "ready") ? (
         <main className="entry-page">
           {ownership === "ready" && !ownedCodes.length && !returnToTicket ? (
-            <button className="button primary" onClick={() => setModal("room")}>Create room</button>
+            <section className="entry-card">
+              <img src="/table.svg" alt="" width="44" height="44" />
+              <h1>Welcome to TAble.</h1>
+              <p>Join office hours with your room code, or create a room to host.</p>
+              <div className="entry-actions">
+                <a className="button primary" href="#/student">Join a room</a>
+                <button className="button neutral" onClick={() => setModal("room")}>Create room</button>
+              </div>
+            </section>
           ) : (
             <p role="status">{ownership === "failed" || connectionError ? "Room access is unavailable." : "Opening your office hours…"}</p>
           )}
