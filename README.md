@@ -11,8 +11,6 @@ Install Node.js 24, npm 10 or newer, and a Java 21+ JDK. Check `node --version`,
 ```sh
 git clone https://github.com/evanperkins7/SWEP.git
 cd SWEP
-# While implementation is under review, use the active implementation branch.
-git checkout codex/p2-integration
 npm ci
 npm run emulators
 ```
@@ -32,7 +30,7 @@ Open the address Vite prints. Keep both terminals running. The backend uses loop
 ## Use the room
 
 1. Choose **Create room**, enter a course/room name and welcome message, and share the six-character code.
-2. In a separate browser/profile, open **Student view**, find the code, enter a name and question, choose a topic, and optionally customize a character.
+2. In a separate browser/profile, select **Join a room**, find the code, enter a name and question, choose a topic, and optionally customize a character.
 3. The host sees students in server-assigned arrival order. **Help next** claims the next waiting request; **By topic** and **Help group** call all students currently waiting for that topic.
 4. The student's ticket changes when called. The host selects **Mark as helped** to complete the request.
 5. A waiting student may **Leave queue** and sees removal confirmation. A student already being helped cannot leave.
