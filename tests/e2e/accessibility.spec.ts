@@ -1,4 +1,6 @@
 import { expect, test } from "@playwright/test";
+import type { Page } from "@playwright/test";
+import { addWaiters } from "./classroom.ts";
 import { AxeBuilder } from "@axe-core/playwright";
 import { connected, createRoom, studentPage } from "./helpers.ts";
 
@@ -62,4 +64,22 @@ test("WCAG A and AA scan of the room dialog and student join form", async ({
   } finally {
     await student.context.close();
   }
+});
+
+async function checkContrast(page: Page) {
+  await page.evaluate(() => document.fonts.ready.then(() => true));
+  const { violations } = await new AxeBuilder({ page }).withRules(["color-contrast"]).analyze();
+  expect(violations.flatMap(v => v.nodes.map(n => [n.target,n.failureSummary]))).toEqual([]);
+}
+
+test("dashboard text is readable with empty and active queues", async ({page}) => {
+  const code = await createRoom(page);
+  await checkContrast(page);
+  await addWaiters(code, 1, 2);
+  await expect(page.locator(".queue-row")).toHaveCount(2);
+  await page.getByRole("button",{name:"Help next",exact:true}).click();
+  await expect(page.locator(".helping-card")).toHaveCount(1);
+  await checkContrast(page);
+  await page.getByRole("button",{name:"By topic"}).click();
+  await checkContrast(page);
 });

@@ -9,7 +9,7 @@
   font-size: 14px;
   font-weight: 400;
   --green: #285443;
-  --muted: #7a8178;
+  --muted: #535f4e;
   --line: #e5e8df;
   --paper: #fffef9;
   --sage: #e7eddc;
@@ -140,7 +140,7 @@ h2 {
 .workspace-label {
   font-size: 12px;
   letter-spacing: 1.6px;
-  color: #848c7a;
+  color: var(--muted);
   font-weight: 700;
   padding: 0 14px;
   margin-bottom: 14px;
@@ -159,7 +159,7 @@ h2 {
   padding: 13px 14px;
   border-radius: 6px;
   margin-bottom: 5px;
-  color: #747e6d;
+  color: var(--muted);
   font-size: 14px;
   font-weight: 500;
 }
@@ -233,7 +233,7 @@ h2 {
 }
 .sidebar-note > span {
   font-size: 12px;
-  color: #929884;
+  color: var(--muted);
 }
 .profile {
   display: flex;
@@ -244,7 +244,7 @@ h2 {
 }
 .profile-avatar {
   background: #e3d9c1;
-  color: #756447;
+  color: #665435;
   width: 33px;
   height: 33px;
   border-radius: 50%;
@@ -263,7 +263,7 @@ h2 {
 }
 .profile span {
   font-size: 12px;
-  color: #8d9386;
+  color: var(--muted);
   margin-top: 4px;
 }
 .main-shell {
@@ -284,7 +284,7 @@ h2 {
   display: flex;
   align-items: center;
   gap: 12px;
-  color: #90958a;
+  color: var(--muted);
   font-size: 14px;
 }
 .breadcrumb strong {
@@ -301,7 +301,7 @@ h2 {
   align-items: center;
   gap: 7px;
   font-size: 12px;
-  color: #808975;
+  color: var(--muted);
 }
 .demo-label > span {
   width: 5px;
@@ -374,7 +374,7 @@ h2 {
 }
 .page-title p {
   font-size: 14px;
-  color: #899080;
+  color: var(--muted);
   margin-top: 8px;
 }
 .page-title > .button {
@@ -402,7 +402,7 @@ h2 {
   align-items: center;
   gap: 7px;
   font-size: 12px;
-  color: #768261;
+  color: var(--muted);
   background: #e2e6ce;
   border: 1px solid #d9e0c5;
   padding: 5px 8px;
@@ -417,7 +417,7 @@ h2 {
 }
 .welcome-copy p {
   font-size: 12px;
-  color: #849070;
+  color: var(--muted);
   margin-top: 8px;
 }
 .banner-status {
@@ -425,7 +425,7 @@ h2 {
   align-items: center;
   gap: 7px;
   font-size: 12px;
-  color: #72835f;
+  color: var(--muted);
   margin-top: 23px;
 }
 .classroom {
@@ -460,7 +460,7 @@ h2 {
   font-size: 11px;
   letter-spacing: 1.2px;
   font-weight: 600;
-  color: #8a9278;
+  color: var(--muted);
 }
 .join-code-card button {
   display: flex;
@@ -479,7 +479,7 @@ h2 {
 }
 .join-code-card > div {
   font-size: 11px;
-  color: #949b84;
+  color: var(--muted);
 }
 .stats {
   display: grid;
@@ -523,7 +523,7 @@ h2 {
 }
 .stat > div > span {
   font-size: 12px;
-  color: #859078;
+  color: var(--muted);
 }
 .stat strong {
   display: flex;
@@ -538,7 +538,7 @@ h2 {
 .stat strong small {
   font-family: "DM Sans Variable", sans-serif;
   font-size: 12px;
-  color: #98a08e;
+  color: var(--muted);
   font-weight: 400;
 }
 .stat-decoration {
@@ -579,14 +579,14 @@ h2 {
 .section-heading p,
 .section-subtitle {
   font-size: 12px;
-  color: #969d8d;
+  color: var(--muted);
   margin-top: 7px;
 }
 .count-badge {
   font-family: "DM Sans Variable", sans-serif;
   border-radius: 4px;
   background: #eef1e7;
-  color: #849270;
+  color: var(--muted);
   font-size: 12px;
   font-weight: 500;
   min-width: 21px;
@@ -616,7 +616,7 @@ h2 {
 .view-toggle button {
   padding: 7px 10px;
   font-size: 12px;
-  color: #88937a;
+  color: var(--muted);
   border: 1px solid transparent;
   border-radius: 4px;
   white-space: nowrap;
@@ -634,7 +634,7 @@ h2 {
   border-radius: 4px;
   gap: 7px;
   padding: 7px 10px;
-  color: #a0a893;
+  color: var(--muted);
   width: 160px;
 }
 .search-box input {
@@ -647,7 +647,7 @@ h2 {
   box-shadow: none;
 }
 .search-box input::placeholder {
-  color: #a0a893;
+  color: var(--muted);
 }
 .topic-filters {
   display: flex;
@@ -657,7 +657,7 @@ h2 {
 }
 .topic-filters button {
   font-size: 11px;
-  color: #86917b;
+  color: var(--muted);
   padding: 5px 7px;
   white-space: nowrap;
   border-radius: 4px;
@@ -667,7 +667,7 @@ h2 {
 .topic-filters button.selected {
   background: #eff3e8;
   border-color: #e2e8d9;
-  color: #5d7749;
+  color: var(--muted);
 }
 .topic-filters button > span:not(.topic-dot) {
   font-size: 11px;
@@ -698,7 +698,7 @@ h2 {
   background: #f7f8f1;
   border-top: 1px solid #edf0e5;
   border-bottom: 1px solid #edf0e5;
-  color: #a2aa96;
+  color: var(--muted);
   font-size: 11px;
   letter-spacing: 1px;
 }
@@ -718,7 +718,7 @@ h2 {
 .position {
   font-family: "Space Grotesk Variable", sans-serif;
   font-size: 12px;
-  color: #a4ad98;
+  color: var(--muted);
   flex-shrink: 0;
   width: 16px;
 }
@@ -743,7 +743,7 @@ h2 {
 }
 .student-info p {
   font-size: 12px;
-  color: #969e8d;
+  color: var(--muted);
   line-height: 1.6;
   margin-top: 5px;
   display: -webkit-box;
@@ -766,7 +766,7 @@ h2 {
   align-items: center;
   gap: 4px;
   font-size: 11px;
-  color: #9ba48f;
+  color: var(--muted);
   white-space: nowrap;
   margin: 0 3px;
 }
@@ -778,7 +778,7 @@ h2 {
   background: #f5f8ee;
   border-radius: 4px;
   font-size: 11px;
-  color: #758b5d;
+  color: var(--muted);
   padding: 7px 8px;
   flex-shrink: 0;
   gap: 7px;
@@ -793,7 +793,7 @@ h2 {
   gap: 10px;
   padding: 14px 21px;
   font-size: 11px;
-  color: #a4ac99;
+  color: var(--muted);
   background: #fdfef8;
 }
 .queue-footer > span:first-child {
@@ -833,7 +833,7 @@ h2 {
 }
 .helping-person div > span {
   font-size: 11px;
-  color: #a29478;
+  color: #67583b;
   display: block;
   margin-top: 4px;
 }
@@ -847,14 +847,14 @@ h2 {
 .helping-card > p {
   font-size: 12px;
   line-height: 1.7;
-  color: #a39d8a;
+  color: #67583b;
   margin: 12px 0;
 }
 .complete-button {
   width: 100%;
   border-color: #e4ddc6;
   background: #fffdf4;
-  color: #8b8060;
+  color: #67583b;
   padding: 7px;
   font-size: 11px;
   min-height: 31px;
@@ -876,7 +876,7 @@ h2 {
   justify-content: flex-start;
   gap: 9px;
   font-size: 12px;
-  color: #838e75;
+  color: var(--muted);
   text-align: left;
 }
 .topic-icon {
@@ -891,7 +891,7 @@ h2 {
   margin-left: auto;
   font-size: 12px;
   font-weight: 400;
-  color: #9ba68d;
+  color: var(--muted);
 }
 .add-topic {
   border-top: 1px dashed #e2e7d8;
@@ -900,16 +900,16 @@ h2 {
   padding-top: 14px;
   justify-content: flex-start;
   font-size: 12px;
-  color: #919c81;
+  color: var(--muted);
 }
 .empty-state {
   text-align: center;
   padding: 65px 20px;
-  color: #91a27d;
+  color: var(--muted);
 }
 .empty-state h3 {
   font-size: 17px;
-  color: #5c7551;
+  color: var(--muted);
   margin: 16px 0 8px;
 }
 .empty-state p {
@@ -928,13 +928,10 @@ h2 {
 .group-heading strong {
   font-weight: 500;
 }
-.group-heading span {
-  opacity: 0.7;
-}
 .table-empty {
   padding: 25px 0 8px;
   text-align: center;
-  color: #97a584;
+  color: var(--muted);
 }
 .table-empty p {
   font-size: 12px;
