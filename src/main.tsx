@@ -181,6 +181,7 @@ function App({ backend }: { backend: SharedBackend }) {
     studentView,
     roomList,
     ownedCodes,
+    ownership,
     loading,
     connected,
     error: connectionError,
@@ -219,17 +220,16 @@ function App({ backend }: { backend: SharedBackend }) {
       setSessionWarning(true);
     }
   }, [studentRoom, joined, backend.projectId]);
-  const checkedSavedRoom = useRef(false);
   useEffect(() => {
-    if (loading) return;
-    if (
-      ownedCodes.length &&
-      (!activeCode ||
-        (!checkedSavedRoom.current && !ownedCodes.includes(activeCode)))
-    )
+    if (ownership === "ready" && ownedCodes.length && !ownedCodes.includes(activeCode) && !pending)
       setActiveCode(ownedCodes[0]);
-    checkedSavedRoom.current = true;
-  }, [loading, ownedCodes.join("|"), activeCode]);
+  }, [ownership, ownedCodes, activeCode, pending]);
+  const returnToTicket = view !== "student" && ownership === "ready" && !ownedCodes.length && Boolean(joined || studentRoom);
+  useEffect(() => {
+    if (!returnToTicket) return;
+    window.history.replaceState(null, "", "#/student");
+    setCurrentView("student");
+  }, [returnToTicket]);
   const waiting = waitingStudents(room);
   const helping = room.students.filter((s) => s.status === "helping");
   const done = room.students.filter((s) => s.status === "done");
@@ -423,7 +423,15 @@ function App({ backend }: { backend: SharedBackend }) {
             the original host profile or create a new room.
           </div>
         )}
-      {view === "round" ? (
+      {view !== "student" && (!hostRoom || ownership !== "ready") ? (
+        <main className="entry-page">
+          {ownership === "ready" && !ownedCodes.length && !returnToTicket ? (
+            <button className="button primary" onClick={() => setModal("room")}>Create room</button>
+          ) : (
+            <p role="status">{ownership === "failed" || connectionError ? "Room access is unavailable." : "Opening your office hours…"}</p>
+          )}
+        </main>
+      ) : view === "round" ? (
         <RoundRoom
           key={room.code}
           room={room}
