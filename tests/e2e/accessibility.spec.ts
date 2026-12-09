@@ -83,3 +83,19 @@ test("dashboard text is readable with empty and active queues", async ({page}) =
   await page.getByRole("button",{name:"By topic"}).click();
   await checkContrast(page);
 });
+
+test("room view text is readable when empty, waiting, helping, and paused", async ({page}) => {
+  const code=await createRoom(page);
+  await page.goto("/#/room");
+  await expect(page.locator(".round-empty")).toBeVisible();
+  await checkContrast(page);
+  await addWaiters(code,1,2);
+  await expect(page.locator(".round-person")).toHaveCount(2);
+  await page.locator(".round-person").first().click();
+  await checkContrast(page);
+  await page.getByRole("button",{name:"Call to help"}).click();
+  await expect(page.locator(".round-person.being-helped")).toHaveCount(1);
+  await page.getByRole("button",{name:"Pause arrivals"}).click();
+  await expect(page.locator(".round-session-status")).toContainText("paused");
+  await checkContrast(page);
+});
