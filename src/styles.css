@@ -1963,7 +1963,44 @@ form textarea {
   }
 }
 
-.entry-page { margin: auto; padding: 24px; }
-.entry-card { max-width: 32rem; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: clamp(20px, 5vw, 48px); }
-.entry-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.entry-actions a { text-decoration: none; }
+.entry-page {
+  margin: auto;
+  padding: 24px;
+}
+.entry-card {
+  max-width: 32rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: clamp(20px, 5vw, 48px);
+}
+.entry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.entry-actions a {
+  text-decoration: none;
+}
+
+.main-shell.student-shell {
+  margin: 0 auto;
+  width: 100%;
+  min-width: 0;
+}
+.student-topbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px clamp(16px, 4vw, 48px);
+  border-bottom: 1px solid var(--line);
+}
+.student-topbar .brand {
+  margin: 0;
+  padding: 0;
+}
+.student-topbar a {
+  margin-left: auto;
+  color: var(--green);
+}

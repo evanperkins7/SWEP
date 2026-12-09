@@ -221,10 +221,19 @@ function App({ backend }: { backend: SharedBackend }) {
     }
   }, [studentRoom, joined, backend.projectId]);
   useEffect(() => {
-    if (ownership === "ready" && ownedCodes.length && !ownedCodes.includes(activeCode) && !pending)
+    if (
+      ownership === "ready" &&
+      ownedCodes.length &&
+      !ownedCodes.includes(activeCode) &&
+      !pending
+    )
       setActiveCode(ownedCodes[0]);
   }, [ownership, ownedCodes, activeCode, pending]);
-  const returnToTicket = view !== "student" && ownership === "ready" && !ownedCodes.length && Boolean(joined || studentRoom);
+  const returnToTicket =
+    view !== "student" &&
+    ownership === "ready" &&
+    !ownedCodes.length &&
+    Boolean(joined);
   useEffect(() => {
     if (!returnToTicket) return;
     window.history.replaceState(null, "", "#/student");
@@ -429,14 +438,27 @@ function App({ backend }: { backend: SharedBackend }) {
             <section className="entry-card">
               <img src="/table.svg" alt="" width="44" height="44" />
               <h1>Welcome to TAble.</h1>
-              <p>Join office hours with your room code, or create a room to host.</p>
+              <p>
+                Join office hours with your room code, or create a room to host.
+              </p>
               <div className="entry-actions">
-                <a className="button primary" href="#/student">Join a room</a>
-                <button className="button neutral" onClick={() => setModal("room")}>Create room</button>
+                <a className="button primary" href="#/student">
+                  Join a room
+                </a>
+                <button
+                  className="button neutral"
+                  onClick={() => setModal("room")}
+                >
+                  Create room
+                </button>
               </div>
             </section>
           ) : (
-            <p role="status">{ownership === "failed" || connectionError ? "Room access is unavailable." : "Opening your office hours…"}</p>
+            <p role="status">
+              {ownership === "failed" || connectionError
+                ? "Room access is unavailable."
+                : "Opening your office hours…"}
+            </p>
           )}
         </main>
       ) : view === "round" ? (
@@ -454,118 +476,135 @@ function App({ backend }: { backend: SharedBackend }) {
         />
       ) : (
         <>
-          <aside className="sidebar">
-            <a
-              className="brand"
-              href="#"
-              onClick={(e) => {
-                e.preventDefault();
-                setView("instructor");
-              }}
-              aria-label="Table home"
-            >
-              <img src="/table.svg" alt="" />
-              <span>
-                <b>TA</b>ble<span className="brand-dot">.</span>
-              </span>
-            </a>
-            <div className="workspace-label">YOUR TEACHING SPACE</div>
-            <button
-              className={`nav-item ${view === "instructor" ? "active" : ""}`}
-              onClick={() => setView("instructor")}
-            >
-              <LayoutGrid size={19} /> My room <span className="nav-dot" />
-            </button>
-            <button className="nav-item" onClick={() => setView("round")}>
-              <Circle size={19} /> Room view{" "}
-              <ArrowRight className="nav-arrow" size={15} />
-            </button>
-            <button
-              className={`nav-item ${view === "student" ? "active" : ""}`}
-              onClick={() => {
-                setView("student");
-                setError("");
-              }}
-            >
-              <GraduationCap size={20} /> Student view{" "}
-              <ArrowRight className="nav-arrow" size={15} />
-            </button>
-            <div className="sidebar-divider" />
-            <div className="workspace-label">
-              YOUR ROOMS{" "}
-              <button
-                aria-label="Create a room"
-                onClick={() => setModal("room")}
+          {view === "instructor" && (
+            <aside className="sidebar">
+              <a
+                className="brand"
+                href="#"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setView("instructor");
+                }}
+                aria-label="Table home"
               >
-                <Plus size={16} />
-              </button>
-            </div>
-            <div className="room-list">
-              {roomList.map((r) => (
-                <button
-                  key={r.code}
-                  className={r.code === activeCode ? "selected-room" : ""}
-                  onClick={() => {
-                    setActiveCode(r.code);
-                    setFilter("all");
-                    setView("instructor");
-                  }}
-                >
-                  <span className={`little-square ${r.open ? "" : "muted"}`} />
-                  <span>{r.course}</span>
-                </button>
-              ))}
-            </div>
-            <div className="sidebar-bottom">
-              <div className="sidebar-note">
-                <PixelPlant small />
-                <p>
-                  Good questions.
-                  <br />
-                  Better together.
-                </p>
-                <span>Pull up a chair.</span>
-              </div>
-              <button className="nav-item" onClick={() => setModal("about")}>
-                <HelpCircle size={18} /> A little help
-              </button>
-              <div className="profile">
-                <div className="profile-avatar">TA</div>
-                <div>
-                  <strong>Your teaching space</strong>
-                  <span>Anonymous session</span>
-                </div>
-              </div>
-            </div>
-          </aside>
-          <div
-            className={`main-shell ${view === "instructor" ? "fit-screen" : ""}`}
-          >
-            <header className="topbar">
-              <div className="breadcrumb">
-                Workspace <ChevronRight size={14} />
-                <strong>
-                  {view === "instructor" ? "My room" : "Student view"}
-                </strong>
-              </div>
-              <div className="top-actions">
-                <button
-                  className="button neutral small-button"
-                  onClick={() => setView("round")}
-                >
-                  <Circle size={15} /> Room view
-                </button>
-                <span className="demo-label">
-                  <span /> {connected ? "Connected" : "Reconnecting"}
+                <img src="/table.svg" alt="" />
+                <span>
+                  <b>TA</b>ble<span className="brand-dot">.</span>
                 </span>
+              </a>
+              <div className="workspace-label">YOUR TEACHING SPACE</div>
+              <button
+                className={`nav-item ${view === "instructor" ? "active" : ""}`}
+                onClick={() => setView("instructor")}
+              >
+                <LayoutGrid size={19} /> My room <span className="nav-dot" />
+              </button>
+              <button className="nav-item" onClick={() => setView("round")}>
+                <Circle size={19} /> Room view{" "}
+                <ArrowRight className="nav-arrow" size={15} />
+              </button>
+              <button
+                className="nav-item"
+                onClick={() => {
+                  setView("student");
+                  setError("");
+                }}
+              >
+                <GraduationCap size={20} /> Student view{" "}
+                <ArrowRight className="nav-arrow" size={15} />
+              </button>
+              <div className="sidebar-divider" />
+              <div className="workspace-label">
+                YOUR ROOMS{" "}
                 <button
-                  className="button primary small-button"
+                  aria-label="Create a room"
                   onClick={() => setModal("room")}
                 >
-                  <Plus size={16} /> Create room
+                  <Plus size={16} />
                 </button>
               </div>
-            </header>
+              <div className="room-list">
+                {roomList.map((r) => (
+                  <button
+                    key={r.code}
+                    className={r.code === activeCode ? "selected-room" : ""}
+                    onClick={() => {
+                      setActiveCode(r.code);
+                      setFilter("all");
+                      setView("instructor");
+                    }}
+                  >
+                    <span
+                      className={`little-square ${r.open ? "" : "muted"}`}
+                    />
+                    <span>{r.course}</span>
+                  </button>
+                ))}
+              </div>
+              <div className="sidebar-bottom">
+                <div className="sidebar-note">
+                  <PixelPlant small />
+                  <p>
+                    Good questions.
+                    <br />
+                    Better together.
+                  </p>
+                  <span>Pull up a chair.</span>
+                </div>
+                <button className="nav-item" onClick={() => setModal("about")}>
+                  <HelpCircle size={18} /> A little help
+                </button>
+                <div className="profile">
+                  <div className="profile-avatar">TA</div>
+                  <div>
+                    <strong>Your teaching space</strong>
+                    <span>Anonymous session</span>
+                  </div>
+                </div>
+              </div>
+            </aside>
+          )}
+          <div
+            className={`main-shell ${view === "instructor" ? "fit-screen" : "student-shell"}`}
+          >
+            {view === "student" ? (
+              <header className="student-topbar">
+                <span className="brand">
+                  <img src="/table.svg" alt="" />
+                  <span>
+                    <b>TA</b>ble.
+                  </span>
+                </span>
+                <span>Student view</span>
+                {ownedCodes.length > 0 && (
+                  <a href="#/instructor">My instructor dashboard</a>
+                )}
+              </header>
+            ) : (
+              <header className="topbar">
+                <div className="breadcrumb">
+                  Workspace <ChevronRight size={14} />
+                  <strong>My room</strong>
+                </div>
+                <div className="top-actions">
+                  <button
+                    className="button neutral small-button"
+                    onClick={() => setView("round")}
+                  >
+                    <Circle size={15} /> Room view
+                  </button>
+                  <span className="demo-label">
+                    <span /> {connected ? "Connected" : "Reconnecting"}
+                  </span>
+                  <button
+                    className="button primary small-button"
+                    onClick={() => setModal("room")}
+                  >
+                    <Plus size={16} /> Create room
+                  </button>
+                </div>
+              </header>
+            )}
             {view === "instructor" ? (
               <main className="dashboard">
                 <div className="page-title">
