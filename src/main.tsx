@@ -35,7 +35,7 @@ import {
   X,
 } from "lucide-react";
 import type { Room, Student } from "./queue";
-import { waitingStudents, defaultTopics } from "./queue";
+import { formatWait, waitingStudents, defaultTopics } from "./queue";
 import { isActive } from "./domain/room.ts";
 import { createFirebaseBackend } from "./backend/firebase.ts";
 import type { SharedBackend } from "./backend/firebase.ts";
@@ -56,7 +56,6 @@ import "./avatars.css";
 import { AvatarBuilder, PixelAvatar } from "./Character";
 import { defaultAvatar } from "./avatar";
 import type { Avatar } from "./avatar";
-import { WaitingTable } from "./WaitingTable";
 import { RoundRoom } from "./RoundRoom";
 
 type AppView = "instructor" | "student" | "round";
@@ -343,8 +342,7 @@ function App({ backend }: { backend: SharedBackend }) {
       setToast(`Your room code is ${room.code}`);
     }
   }
-  const minutes = (time: number) =>
-    `${Math.max(0, Math.floor((now - time) / 60000))} min`;
+  const minutes = (time: number) => formatWait(time, now);
   function studentCard(s: Student, index: number) {
     const topic = room.topics.find((t) => t.id === s.topicId);
     return (
@@ -387,7 +385,10 @@ function App({ backend }: { backend: SharedBackend }) {
     <div
       className="app-shell"
       aria-busy={pending}
-      data-connection={connected ? "connected" : "disconnected"}
+      // "connected" only once actions are accepted, matching runAction's guard.
+      data-connection={
+        loading ? "connecting" : connected ? "connected" : "disconnected"
+      }
     >
       {(loading || !connected || connectionError || sessionWarning) && (
         <div
@@ -521,7 +522,9 @@ function App({ backend }: { backend: SharedBackend }) {
               </div>
             </div>
           </aside>
-          <div className="main-shell">
+          <div
+            className={`main-shell ${view === "instructor" ? "fit-screen" : ""}`}
+          >
             <header className="topbar">
               <div className="breadcrumb">
                 Workspace <ChevronRight size={14} />
@@ -569,81 +572,77 @@ function App({ backend }: { backend: SharedBackend }) {
                     <Settings2 size={16} /> Room settings
                   </button>
                 </div>
-                <section className="welcome-banner">
-                  <div className="welcome-copy">
-                    <span className="course-label">
-                      <Coffee size={15} />
-                      {room.course}
-                    </span>
-                    <h2>{room.title}</h2>
-                    <p>Grab a seat. We’ll take it one question at a time.</p>
-                    <span className="banner-status">
-                      <span
-                        className={`status-dot ${room.open ? "" : "paused"}`}
-                      />
-                      {room.open
-                        ? "Room is open for students"
-                        : "Room is paused for new arrivals"}
-                    </span>
-                  </div>
-                  <Classroom />
-                  <div className="join-code-card">
-                    <span>COME ON IN. ROOM CODE</span>
-                    <button
-                      onClick={copyCode}
-                      aria-label={`Copy room code ${room.code}`}
-                    >
-                      <strong>{room.code}</strong>
-                      <Copy size={17} />
-                    </button>
-                    <div>Share the code. Find your people.</div>
-                  </div>
-                </section>
-                <section className="stats">
-                  <div className="stat">
-                    <div className="stat-icon sage">
-                      <Users size={21} />
+                <div className="dashboard-top">
+                  <section className="welcome-banner">
+                    <div className="welcome-copy">
+                      <span className="course-label">
+                        <Coffee size={15} />
+                        {room.course}
+                      </span>
+                      <h2>{room.title}</h2>
+                      <p>Grab a seat. We’ll take it one question at a time.</p>
+                      <span className="banner-status">
+                        <span
+                          className={`status-dot ${room.open ? "" : "paused"}`}
+                        />
+                        {room.open
+                          ? "Room is open for students"
+                          : "Room is paused for new arrivals"}
+                      </span>
                     </div>
-                    <div>
-                      <span>In the queue</span>
-                      <strong>
-                        {waiting.length.toString().padStart(2, "0")}
-                        <small>students waiting</small>
-                      </strong>
+                    <Classroom />
+                    <div className="join-code-card">
+                      <span>COME ON IN. ROOM CODE</span>
+                      <button
+                        onClick={copyCode}
+                        aria-label={`Copy room code ${room.code}`}
+                      >
+                        <strong>{room.code}</strong>
+                        <Copy size={17} />
+                      </button>
+                      <div>Share the code. Find your people.</div>
                     </div>
-                    <span className="stat-decoration">···</span>
-                  </div>
-                  <div className="stat">
-                    <div className="stat-icon peach">
-                      <MessageCircle size={21} />
+                  </section>
+                  <section className="stats">
+                    <div className="stat">
+                      <div className="stat-icon sage">
+                        <Users size={21} />
+                      </div>
+                      <div>
+                        <span>In the queue</span>
+                        <strong>
+                          {waiting.length.toString().padStart(2, "0")}
+                          <small>students waiting</small>
+                        </strong>
+                      </div>
+                      <span className="stat-decoration">···</span>
                     </div>
-                    <div>
-                      <span>At the table</span>
-                      <strong>
-                        {helping.length.toString().padStart(2, "0")}
-                        <small>getting help now</small>
-                      </strong>
+                    <div className="stat">
+                      <div className="stat-icon peach">
+                        <MessageCircle size={21} />
+                      </div>
+                      <div>
+                        <span>At the table</span>
+                        <strong>
+                          {helping.length.toString().padStart(2, "0")}
+                          <small>getting help now</small>
+                        </strong>
+                      </div>
                     </div>
-                  </div>
-                  <div className="stat">
-                    <div className="stat-icon lilac">
-                      <CheckCheck size={21} />
+                    <div className="stat">
+                      <div className="stat-icon lilac">
+                        <CheckCheck size={21} />
+                      </div>
+                      <div>
+                        <span>All figured out</span>
+                        <strong>
+                          {done.length.toString().padStart(2, "0")}
+                          <small>students helped</small>
+                        </strong>
+                      </div>
                     </div>
-                    <div>
-                      <span>All figured out</span>
-                      <strong>
-                        {done.length.toString().padStart(2, "0")}
-                        <small>students helped</small>
-                      </strong>
-                    </div>
-                  </div>
-                </section>
-                <WaitingTable
-                  key={room.code}
-                  students={waiting}
-                  topics={room.topics}
-                  onHelp={(id) => status(id, "helping")}
-                />
+                  </section>
+                </div>
                 <div className="content-grid">
                   <section className="queue-panel">
                     <div className="section-heading">
@@ -654,35 +653,35 @@ function App({ backend }: { backend: SharedBackend }) {
                         </h2>
                         <p>First here, first helped. Just as it should be.</p>
                       </div>
-                      <button className="text-button" onClick={toggleOpen}>
-                        {room.open ? <Pause size={15} /> : <Play size={15} />}{" "}
-                        {room.open ? "Pause queue" : "Open queue"}
-                      </button>
-                    </div>
-                    <div className="queue-toolbar">
-                      <div className="view-toggle">
-                        <button
-                          className={!grouped ? "selected" : ""}
-                          onClick={() => setGrouped(false)}
-                        >
-                          <List size={16} /> By arrival
-                        </button>
-                        <button
-                          className={grouped ? "selected" : ""}
-                          onClick={() => setGrouped(true)}
-                        >
-                          <LayoutGrid size={15} /> By topic
+                      <div className="queue-toolbar">
+                        <div className="view-toggle">
+                          <button
+                            className={!grouped ? "selected" : ""}
+                            onClick={() => setGrouped(false)}
+                          >
+                            <List size={16} /> By arrival
+                          </button>
+                          <button
+                            className={grouped ? "selected" : ""}
+                            onClick={() => setGrouped(true)}
+                          >
+                            <LayoutGrid size={15} /> By topic
+                          </button>
+                        </div>
+                        <label className="search-box">
+                          <Search size={16} />
+                          <input
+                            aria-label="Search the queue"
+                            placeholder="Find a student…"
+                            value={search}
+                            onChange={(e) => setSearch(e.target.value)}
+                          />
+                        </label>
+                        <button className="text-button" onClick={toggleOpen}>
+                          {room.open ? <Pause size={15} /> : <Play size={15} />}{" "}
+                          {room.open ? "Pause queue" : "Open queue"}
                         </button>
                       </div>
-                      <label className="search-box">
-                        <Search size={16} />
-                        <input
-                          aria-label="Search the queue"
-                          placeholder="Find a student…"
-                          value={search}
-                          onChange={(e) => setSearch(e.target.value)}
-                        />
-                      </label>
                     </div>
                     <div className="topic-filters">
                       <button
@@ -772,10 +771,21 @@ function App({ backend }: { backend: SharedBackend }) {
                   <aside className="right-column">
                     <section className="table-panel">
                       <div className="section-heading">
-                        <h2>At the table</h2>
-                        <span className="count-badge peach">
-                          {helping.length}
-                        </span>
+                        <h2>
+                          At the table{" "}
+                          <span className="count-badge peach">
+                            {helping.length}
+                          </span>
+                        </h2>
+                        {waiting.length > 0 && (
+                          <button
+                            className="button neutral small-button"
+                            onClick={callNext}
+                            disabled={pending}
+                          >
+                            Help next <ArrowRight size={14} />
+                          </button>
+                        )}
                       </div>
                       <p className="section-subtitle">
                         A little guidance goes a long way.
@@ -823,15 +833,6 @@ function App({ backend }: { backend: SharedBackend }) {
                           </p>
                         </div>
                       )}
-                      {waiting.length > 0 && (
-                        <button
-                          className="button neutral"
-                          onClick={callNext}
-                          disabled={pending}
-                        >
-                          Help next <ArrowRight size={14} />
-                        </button>
-                      )}
                     </section>
                     <section className="topics-panel">
                       <div className="section-heading">
@@ -878,23 +879,8 @@ function App({ backend }: { backend: SharedBackend }) {
                         <Plus size={15} /> Customize topics
                       </button>
                     </section>
-                    <div className="little-note">
-                      <span>✦</span>
-                      <p>
-                        Same question? Same table.
-                        <br />
-                        <span>Group by topic to learn together.</span>
-                      </p>
-                    </div>
                   </aside>
                 </div>
-                <footer className="page-footer">
-                  <span className="mini-brand">TAble.</span>
-                  <span>Less waiting around. More figuring it out.</span>
-                  <span>
-                    Made for the moments when it clicks <Sparkles size={13} />
-                  </span>
-                </footer>
               </main>
             ) : (
               <main className="student-page">
