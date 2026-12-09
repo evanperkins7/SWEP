@@ -17,6 +17,12 @@ test("keyboard entry, ticket restoration and live call on the selected viewport"
     await page.goto("/#/student");
     await page.bringToFront();
     await connected(page);
+    await expect(
+      page.getByRole("link", { name: "My instructor dashboard" }),
+    ).toHaveCount(0);
+    await expect(
+      page.getByRole("button", { name: "Room view", exact: true }),
+    ).toHaveCount(0);
     const entry = page.getByLabel("Room code", { exact: true });
     await entry.pressSequentially(code);
     await entry.press("Enter");
@@ -31,6 +37,8 @@ test("keyboard entry, ticket restoration and live call on the selected viewport"
     await expect(question).toHaveValue("Q".repeat(300));
     await page.getByRole("button", { name: "Take a seat" }).press("Enter");
     await expect(page.locator(".ticket-position strong")).toHaveText("#1");
+    await page.goto("/#/room");
+    await expect(page).toHaveURL(/#\/student$/);
     await page.reload();
     await connected(page);
     await expect(page.locator(".ticket-position strong")).toHaveText("#1");
