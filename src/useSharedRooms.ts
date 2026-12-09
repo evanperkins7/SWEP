@@ -18,21 +18,29 @@ export function useSharedRooms(
   const [ticket, setTicket] = useState<Student | null>(null);
   const [ticketIssue, setTicketIssue] = useState("");
   const [ticketLoading, setTicketLoading] = useState(Boolean(joined));
-  const [loading, setLoading] = useState(true);
+  const [ownership, setOwnership] = useState<"pending" | "ready" | "failed">(
+    "pending",
+  );
   const [connected, setConnected] = useState(false);
   const [error, setError] = useState("");
   const ownKey = ownedCodes.join("|");
   const report = (reason: Error) => {
     setError(reason.message);
-    setLoading(false);
   };
   useEffect(() => {
     const stopConnection = backend.watchConnection(setConnected);
-    const stopHosts = backend.watchHostedCodes((codes) => {
-      setOwnedCodes(codes);
-      setLoading(false);
-      setError("");
-    }, report);
+    const stopHosts = backend.watchHostedCodes(
+      (codes) => {
+        setOwnedCodes(codes);
+        setOwnership("ready");
+        setError("");
+      },
+      (reason) => {
+        setOwnedCodes([]);
+        setOwnership("failed");
+        report(reason);
+      },
+    );
     return () => {
       stopConnection();
       stopHosts();
@@ -135,7 +143,8 @@ export function useSharedRooms(
     studentView,
     roomList: ownedCodes.map((code) => ({ code, ...summaries[code] })),
     ownedCodes,
-    loading,
+    ownership,
+    loading: ownership === "pending",
     connected,
     error,
     ticketIssue,
