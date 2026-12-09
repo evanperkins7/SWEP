@@ -99,7 +99,7 @@ export function RoundRoom({
             aria-label={`Copy room code ${room.code}`}
           >
             <span>
-              ROOM CODE<strong>{room.code}</strong>
+              Room code <strong>{room.code}</strong>
             </span>
             <Copy size={15} />
           </button>
