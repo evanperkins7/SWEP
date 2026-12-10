@@ -445,3 +445,30 @@ test("occupied room codes are preserved and creation stops after ten collisions"
     await deleteAdmin(app);
   }
 });
+
+test("hosting another room grants no authority over a room joined as a student", async () => {
+  const a = (await alice.create({ course: "Room A", title: "Alice" }, op()))
+    .code;
+  const b = (await bob.create({ course: "Room B", title: "Bob" }, op())).code;
+  const ticket = await bob.execute(a, op(), {
+    action: "join",
+    student: student("Bob"),
+  });
+  await bob.execute(b, op(), { action: "setOpen", open: false });
+  await assert.rejects(
+    bob.execute(a, op(), { action: "setOpen", open: false }),
+    /host/,
+  );
+  const database = getDatabase(getApp(names[2]));
+  await assert.rejects(get(ref(database, "rooms/" + a)), /permission/i);
+  assert.equal(
+    (
+      await get(
+        ref(database, ["rooms", a, "requests", ticket.ids[0]].join("/")),
+      )
+    ).val().question,
+    "A private question from Bob",
+  );
+  assert.equal((await alice.lookup(a)).open, true);
+  assert.equal((await bob.lookup(b)).open, false);
+});

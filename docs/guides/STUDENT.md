@@ -1,6 +1,6 @@
 # Student guide
 
-**Join office hours.** Open the classroom address your host gives you and select **Student view**. Enter the six-character room code and choose **Find my room**. Check the course name and welcome message. If you opened the wrong room, choose **Change room**.
+**Join office hours.** Open the student link (`/#/student`) or select **Join a room** on the welcome screen. Enter the six-character room code and choose **Find my room**. Check the course name and welcome message. If you opened the wrong room, choose **Change room**.
 
 Enter your display name, choose a topic and write your question. You can customize the character before choosing **Take a seat**. Use up to 60 characters for your name and 300 for your question. An error beside a field explains what to change. Two students can use the same display name and still have separate tickets.
 

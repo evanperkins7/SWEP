@@ -1,7 +1,7 @@
 .round-room {
   --rose: #f3ddda;
   --rose-ink: #674945;
-  --rose-muted: #97716b;
+  --rose-muted: #704a44;
   background: var(--rose);
   color: var(--rose-ink);
   width: 100%;
@@ -46,7 +46,7 @@
 .round-code {
   display: flex;
   gap: 15px;
-  color: #85605b;
+  color: var(--rose-muted);
 }
 .round-code > span {
   display: flex;
@@ -103,7 +103,7 @@
 }
 .round-back {
   font-size: 11px;
-  color: #aa7b73;
+  color: var(--rose-muted);
   padding: 0;
   margin-bottom: 10px;
   gap: 5px;
@@ -115,7 +115,7 @@
 }
 .round-session-status {
   font-size: 11px;
-  color: #98726a;
+  color: var(--rose-muted);
   display: flex;
   gap: 7px;
   align-items: center;
@@ -147,7 +147,7 @@
 }
 .round-totals span {
   font-size: 11px;
-  color: #9a726a;
+  color: var(--rose-muted);
   display: flex;
   align-items: center;
   gap: 5px;
@@ -188,7 +188,7 @@
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 1.7px;
-  color: #aa7b70;
+  color: var(--rose-muted);
 }
 .round-room-key h2 {
   font-size: 21px;
@@ -200,7 +200,7 @@
 .round-room-key > p {
   font-size: 12px;
   line-height: 1.7;
-  color: #a77d73;
+  color: var(--rose-muted);
 }
 .round-topic-key {
   display: flex;
@@ -216,7 +216,7 @@
   align-items: center;
   gap: 8px;
   font-size: 11px;
-  color: #946e64;
+  color: var(--rose-muted);
 }
 .round-topic-key b {
   margin-left: auto;
@@ -267,14 +267,14 @@
 .round-next-up small {
   display: block;
   font-size: 10px;
-  color: #a77b70;
+  color: var(--rose-muted);
   font-weight: 400;
   margin-top: 4px;
 }
 .round-next-up > p {
   font-size: 12px;
   line-height: 1.6;
-  color: #997368;
+  color: var(--rose-muted);
   margin-top: 12px;
 }
 .round-scene-column {
@@ -314,7 +314,7 @@
   height: calc(0.56 * (100% - 2 * var(--seat-half-h)));
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: #a87552;
+  background: #815437;
   border: 7px solid #bc8b63;
   box-shadow:
     inset 0 0 0 2px #956646,
@@ -347,14 +347,14 @@
     500 clamp(25px, 3vw, 39px) "Space Grotesk Variable",
     monospace;
   letter-spacing: -2px;
-  color: #f2d5ad9e;
+  color: #ffedcf;
   transform: rotate(-8deg);
 }
 .round-table-brand > span {
   font-size: 7px;
   letter-spacing: 2px;
   margin-top: 7px;
-  color: #f2d5ad9e;
+  color: #ffedcf;
 }
 .round-notebook {
   position: absolute;
@@ -468,7 +468,7 @@
   align-items: center;
   gap: 3px;
   font-size: 10px;
-  color: #977365;
+  color: var(--rose-muted);
   white-space: nowrap;
   margin-top: 1px;
 }
@@ -478,7 +478,7 @@
 }
 .round-person.being-helped .round-person-status {
   background: #e5e8cf;
-  color: #6e7d51;
+  color: #4f6039;
   padding: 2px 5px;
   border-radius: 3px;
 }
@@ -491,7 +491,7 @@
 }
 .round-scene-caption {
   text-align: center;
-  color: #a98072;
+  color: var(--rose-muted);
   font-size: 10px;
   padding: 8px 0 12px;
   min-height: 45px;
@@ -518,7 +518,7 @@
   z-index: 3;
   text-align: center;
   color: #ffedcf;
-  background: #a87552;
+  background: #815437;
   padding: 10px;
 }
 .round-empty > span {
@@ -539,7 +539,7 @@
 }
 .round-selection-hint {
   padding: 24px 12px;
-  color: #a47d73;
+  color: var(--rose-muted);
 }
 .round-selection-hint > svg {
   color: #b78e82;
@@ -547,7 +547,7 @@
 }
 .round-selection-hint h2 {
   font-size: 17px;
-  color: #926c62;
+  color: var(--rose-muted);
   margin-bottom: 10px;
   letter-spacing: -0.4px;
 }
@@ -559,7 +559,7 @@
   display: block;
   margin-top: 20px;
   font-size: 10px;
-  color: #b18a7e;
+  color: var(--rose-muted);
   line-height: 1.8;
 }
 .round-question-panel.has-selection {
@@ -593,7 +593,7 @@
 }
 .round-selected-person div > span {
   font-size: 11px;
-  color: #a0806b;
+  color: var(--rose-muted);
   display: block;
   margin-top: 5px;
 }
@@ -618,7 +618,7 @@
 .round-question-footnote {
   display: block;
   font-size: 10px;
-  color: #ab8d76;
+  color: var(--rose-muted);
   margin-top: 12px;
   line-height: 1.7;
   text-align: center;
@@ -634,7 +634,7 @@
 }
 .round-footer > span {
   font-size: 10px;
-  color: #a78073;
+  color: var(--rose-muted);
   display: flex;
   align-items: center;
   gap: 6px;
@@ -646,7 +646,7 @@
 }
 .round-footer-link {
   font-size: 11px;
-  color: #956b60;
+  color: var(--rose-muted);
   gap: 7px;
 }
 @media (min-width: 1101px) {
