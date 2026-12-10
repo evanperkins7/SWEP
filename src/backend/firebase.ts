@@ -59,6 +59,10 @@ export function createFirebaseBackend(config: BackendConfig, name = "table") {
     { code: string; operationId: string; command: QueueCommand },
     OperationResult
   >(functions, "queueAction");
+  const deleteCall = httpsCallable<{ code: string }, null>(
+    functions,
+    "deleteRoom",
+  );
   const gateway: CommandGateway = {
     async create(details, operationId) {
       await ready;
@@ -90,6 +94,7 @@ export function createFirebaseBackend(config: BackendConfig, name = "table") {
   function fromSnapshot(value: unknown, host: boolean): Room | null {
     if (!value) return null;
     const data = value as RoomRecord & { students?: Record<string, Student> };
+    if (!data.code) return null;
     return {
       code: data.code,
       course: data.course,
@@ -105,6 +110,10 @@ export function createFirebaseBackend(config: BackendConfig, name = "table") {
   }
   return {
     ...gateway,
+    async deleteRoom(code: string) {
+      await ready;
+      await deleteCall({ code: roomCode(code) });
+    },
     ready,
     mode: config.mode,
     projectId: config.firebase.projectId,
