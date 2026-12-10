@@ -80,6 +80,23 @@ export class FirebaseRoomRepository {
       "Could not reserve a unique room code. Please try again.",
     );
   }
+  async delete(code: string, actor: string) {
+    const owner = (
+      await this.database.ref("rooms/" + code + "/ownerId").get()
+    ).val() as string | null;
+    if (owner && owner !== actor)
+      throw new QueueError(
+        "permission-denied",
+        "Only this room's host can do that.",
+      );
+    // One atomic write. Retrying after the room is gone only tidies the caller's own index.
+    const removal: Record<string, null> = {
+      ["hosts/" + actor + "/rooms/" + code]: null,
+    };
+    if (owner) removal["rooms/" + code] = null;
+    await this.database.ref().update(removal);
+    return { code };
+  }
   async execute(
     code: string,
     actor: string,

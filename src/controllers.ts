@@ -9,6 +9,7 @@ import { command, roomCode, roomDetails } from "./domain/validation.ts";
 
 export interface CommandGateway {
   create(details: RoomDetails, operationId: string): Promise<{ code: string }>;
+  delete(code: string): Promise<{ code: string }>;
   execute(
     code: string,
     operationId: string,
@@ -74,6 +75,12 @@ export function createControllers(
         expectedVersion = 0,
       ) =>
         run(code, { action: "settings", ...details, topics, expectedVersion }),
+      delete: (rawCode: string) => {
+        const code = roomCode(rawCode);
+        return send(JSON.stringify(["delete", code]), () =>
+          gateway.delete(code),
+        );
+      },
       setOpen: (code: string, open: boolean) =>
         run(code, { action: "setOpen", open }),
     },

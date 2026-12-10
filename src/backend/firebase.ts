@@ -59,7 +59,15 @@ export function createFirebaseBackend(config: BackendConfig, name = "table") {
     { code: string; operationId: string; command: QueueCommand },
     OperationResult
   >(functions, "queueAction");
+  const deleteCall = httpsCallable<{ code: string }, { code: string }>(
+    functions,
+    "deleteRoom",
+  );
   const gateway: CommandGateway = {
+    async delete(code) {
+      await ready;
+      return (await deleteCall({ code })).data;
+    },
     async create(details, operationId) {
       await ready;
       return (await createCall({ details, operationId })).data;
