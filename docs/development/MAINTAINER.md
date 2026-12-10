@@ -21,7 +21,9 @@ The React page in `src/main.tsx` collects a form or button action. The controlle
 
 **Investigate a failed test.** The README lists the four routine suites. Playwright retains screenshots, traces and JUnit output under `test-results/`. Use `npx playwright show-report` for the browser report. Reproduce one browser case with the emulators active by running `npm run test:e2e:run -- --grep "part of the title"`. The backend runner requires the emulator environment supplied by `npm run test:integration`. Stop any manually started emulators before running a suite that starts its own.
 
-## Production configuration
+**Room deletion.** The settings dialog calls the browser adapter's `deleteRoom` method. The callable checks the authenticated identity against the room owner. The repository removes the host's index entry and replaces the room with a deletion marker in one database update. The marker reserves the code so a stale create retry cannot restore the room. The integration and room-access browser tests cover ownership, retries, and navigation when the host owns another room.
+
+## Deploying a classroom
 
 Local development uses the isolated `demo-table` project. A public classroom needs a separately provisioned Firebase project with anonymous sign-in enabled, a Realtime Database and permission to deploy Node 22 Cloud Functions. Set the public web app values in a local environment file using `.env.example`, including the actual database URL and `VITE_BACKEND_MODE=production`. Build `dist/` after setting those values. Serve it over HTTPS and add its hostname to the authorized domains in Firebase Authentication. Deploy the repository's database rules and managed functions to that same project. The managed runtime supplies its database configuration, including regional URLs.
 

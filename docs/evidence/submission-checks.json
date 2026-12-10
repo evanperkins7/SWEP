@@ -1,0 +1,325 @@
+{
+  "appRevision": "25ebe4aa43bdccacfa41bf9339e42620264d331c",
+  "date": "2026-12-10",
+  "environment": "Windows; Node 24.22.0; npm 10.9.0; Java 21.0.4; demo-table emulators on loopback",
+  "freshClone": {
+    "source": "Clean local Git clone of committed app revision",
+    "install": "npm ci, 959 packages installed",
+    "check": "npm run check passed including both builds and 23 unit/controller tests",
+    "dev": "npm run dev on port 5193; HTTP 200 for / and /src/main.tsx"
+  },
+  "suites": {
+    "integration": {
+      "total": 13,
+      "passed": 13,
+      "cases": [
+        {
+          "case": "only the host can delete a room and retrying cannot restore it",
+          "suite": "test",
+          "outcome": "passed",
+          "seconds": 7.1
+        },
+        {
+          "case": "independent identities share rooms, retain private tickets, and cannot write records directly",
+          "suite": "test",
+          "outcome": "passed",
+          "seconds": 0.358
+        },
+        {
+          "case": "concurrent joins survive and competing call-next actions claim different requests",
+          "suite": "test",
+          "outcome": "passed",
+          "seconds": 6.506
+        },
+        {
+          "case": "join and host action retries are idempotent at the real persistence layer",
+          "suite": "test",
+          "outcome": "passed",
+          "seconds": 7.181
+        },
+        {
+          "case": "topic edits validate current usage and topic calls claim every matching waiter",
+          "suite": "test",
+          "outcome": "passed",
+          "seconds": 0.345
+        },
+        {
+          "case": "closed rooms and missing identity are rejected by the managed controller",
+          "suite": "test",
+          "outcome": "passed",
+          "seconds": 0.204
+        },
+        {
+          "case": "a call racing a leave produces exactly one legal outcome",
+          "suite": "test",
+          "outcome": "passed",
+          "seconds": 0.235
+        },
+        {
+          "case": "a group and next claim each ticket once, and completion can be safely replayed",
+          "suite": "test",
+          "outcome": "passed",
+          "seconds": 0.589
+        },
+        {
+          "case": "closing arrivals concurrently with a join preserves the committed result",
+          "suite": "test",
+          "outcome": "passed",
+          "seconds": 0.147
+        },
+        {
+          "case": "saving metadata during join, call and completion retains every committed field",
+          "suite": "test",
+          "outcome": "passed",
+          "seconds": 0.323
+        },
+        {
+          "case": "duplicate display names keep distinct tickets and a later arrival misses a completed group call",
+          "suite": "test",
+          "outcome": "passed",
+          "seconds": 0.277
+        },
+        {
+          "case": "occupied room codes are preserved and creation stops after ten collisions",
+          "suite": "test",
+          "outcome": "passed",
+          "seconds": 0.639
+        },
+        {
+          "case": "hosting another room grants no authority over a room joined as a student",
+          "suite": "test",
+          "outcome": "passed",
+          "seconds": 0.287
+        }
+      ]
+    },
+    "browser": {
+      "total": 30,
+      "passed": 30,
+      "cases": [
+        {
+          "case": "keyboard dialog focus, Escape and labels are usable with a keyboard",
+          "suite": "accessibility.spec.ts",
+          "outcome": "passed",
+          "seconds": 1.747
+        },
+        {
+          "case": "WCAG A and AA scan of the room dialog and student join form",
+          "suite": "accessibility.spec.ts",
+          "outcome": "passed",
+          "seconds": 9.338
+        },
+        {
+          "case": "dashboard text is readable with empty and active queues",
+          "suite": "accessibility.spec.ts",
+          "outcome": "passed",
+          "seconds": 6.43
+        },
+        {
+          "case": "room view text is readable when empty, waiting, helping, and paused",
+          "suite": "accessibility.spec.ts",
+          "outcome": "passed",
+          "seconds": 5.887
+        },
+        {
+          "case": "keyboard activation copies the displayed room code",
+          "suite": "accessibility.spec.ts",
+          "outcome": "passed",
+          "seconds": 3.407
+        },
+        {
+          "case": "host calls a filtered topic group while another student stays waiting",
+          "suite": "group-workflow.spec.ts",
+          "outcome": "passed",
+          "seconds": 12.761
+        },
+        {
+          "case": "the host can call the next arrival while another student is being helped",
+          "suite": "group-workflow.spec.ts",
+          "outcome": "passed",
+          "seconds": 9.826
+        },
+        {
+          "case": "dashboard and room view fit 1280x720 without overlaps",
+          "suite": "layout.spec.ts",
+          "outcome": "passed",
+          "seconds": 10.464
+        },
+        {
+          "case": "dashboard and room view fit 1920x1080 without overlaps",
+          "suite": "layout.spec.ts",
+          "outcome": "passed",
+          "seconds": 3.066
+        },
+        {
+          "case": "queue list and round table preserve counts and selection at classroom page boundaries",
+          "suite": "queue-views.spec.ts",
+          "outcome": "passed",
+          "seconds": 12.043
+        },
+        {
+          "case": "a disconnected student sees a missed call after the database reconnects",
+          "suite": "reconnect.spec.ts",
+          "outcome": "passed",
+          "seconds": 10.98
+        },
+        {
+          "case": "losing the first call response cannot call a second waiting student",
+          "suite": "reconnect.spec.ts",
+          "outcome": "passed",
+          "seconds": 10.37
+        },
+        {
+          "case": "deleting a room returns the host home and keeps their other room",
+          "suite": "room-access.spec.ts",
+          "outcome": "passed",
+          "seconds": 6.487
+        },
+        {
+          "case": "Bob can host Room B while his ticket in Alice's Room A stays live",
+          "suite": "room-access.spec.ts",
+          "outcome": "passed",
+          "seconds": 10.599
+        },
+        {
+          "case": "student-only profiles keep their ticket through direct instructor URLs",
+          "suite": "room-access.spec.ts",
+          "outcome": "passed",
+          "seconds": 7.775
+        },
+        {
+          "case": "a first-time host can retry a failed creation from the welcome screen",
+          "suite": "room-access.spec.ts",
+          "outcome": "passed",
+          "seconds": 3.17
+        },
+        {
+          "case": "pending and failed identity checks never display host controls",
+          "suite": "room-access.spec.ts",
+          "outcome": "passed",
+          "seconds": 5.457
+        },
+        {
+          "case": "host creates a shared room, edits topics, and controls arrivals",
+          "suite": "shared-room.spec.ts",
+          "outcome": "passed",
+          "seconds": 5.046
+        },
+        {
+          "case": "independent student and host complete the live help lifecycle",
+          "suite": "shared-room.spec.ts",
+          "outcome": "passed",
+          "seconds": 8.883
+        },
+        {
+          "case": "saving a stale topic removal preserves the newly joined student's topic",
+          "suite": "shared-room.spec.ts",
+          "outcome": "passed",
+          "seconds": 8.875
+        },
+        {
+          "case": "closed arrivals disable joining and reopen live for another browser",
+          "suite": "shared-room.spec.ts",
+          "outcome": "passed",
+          "seconds": 9.111
+        },
+        {
+          "case": "stale settings in another host tab cannot erase a saved topic",
+          "suite": "shared-room.spec.ts",
+          "outcome": "passed",
+          "seconds": 8.511
+        },
+        {
+          "case": "Waiting and Helping tickets restore after refresh and page reopening",
+          "suite": "ticket-recovery.spec.ts",
+          "outcome": "passed",
+          "seconds": 18.216
+        },
+        {
+          "case": "leaving clears the persisted ticket and keeps the student out after reload",
+          "suite": "ticket-recovery.spec.ts",
+          "outcome": "passed",
+          "seconds": 10.933
+        },
+        {
+          "case": "the selected host room restores when several owned rooms exist",
+          "suite": "ticket-recovery.spec.ts",
+          "outcome": "passed",
+          "seconds": 10.554
+        },
+        {
+          "case": "an identity-mismatched ticket offers recovery without deleting the active request",
+          "suite": "ticket-recovery.spec.ts",
+          "outcome": "passed",
+          "seconds": 13.485
+        },
+        {
+          "case": "malformed saved references cannot crash the entry page or invent a room",
+          "suite": "ticket-recovery.spec.ts",
+          "outcome": "passed",
+          "seconds": 2.772
+        },
+        {
+          "case": "blocked reference storage keeps the page usable and explains recovery limits",
+          "suite": "ticket-recovery.spec.ts",
+          "outcome": "passed",
+          "seconds": 3.982
+        },
+        {
+          "case": "invalid room, code and ticket fields expose nearby errors and focus the first problem",
+          "suite": "validation.spec.ts",
+          "outcome": "passed",
+          "seconds": 9.444
+        },
+        {
+          "case": "an unknown room code keeps the student at entry with an actionable message",
+          "suite": "validation.spec.ts",
+          "outcome": "passed",
+          "seconds": 4.255
+        }
+      ]
+    },
+    "compatibility": {
+      "total": 6,
+      "passed": 6,
+      "cases": [
+        {
+          "case": "keyboard entry, ticket restoration and live call on the selected viewport",
+          "suite": "lifecycle.spec.ts",
+          "outcome": "passed",
+          "seconds": 8.894
+        },
+        {
+          "case": "keyboard entry, ticket restoration and live call on the selected viewport",
+          "suite": "lifecycle.spec.ts",
+          "outcome": "passed",
+          "seconds": 8.209
+        },
+        {
+          "case": "keyboard entry, ticket restoration and live call on the selected viewport",
+          "suite": "lifecycle.spec.ts",
+          "outcome": "passed",
+          "seconds": 31.589
+        },
+        {
+          "case": "keyboard entry, ticket restoration and live call on the selected viewport",
+          "suite": "lifecycle.spec.ts",
+          "outcome": "passed",
+          "seconds": 20.601
+        },
+        {
+          "case": "keyboard entry, ticket restoration and live call on the selected viewport",
+          "suite": "lifecycle.spec.ts",
+          "outcome": "passed",
+          "seconds": 32.697
+        },
+        {
+          "case": "keyboard entry, ticket restoration and live call on the selected viewport",
+          "suite": "lifecycle.spec.ts",
+          "outcome": "passed",
+          "seconds": 21.006
+        }
+      ]
+    }
+  }
+}

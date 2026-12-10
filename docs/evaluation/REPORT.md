@@ -1,6 +1,6 @@
 # TAble class project evaluation
 
-TAble lets a host and students share an office-hours queue from independent browser sessions. We exercised all seven use cases against Firebase's Authentication, Realtime Database and Functions emulators. The main open requirement is timing on cold start. A public classroom, outside-team use and physical-device compatibility still need evidence.
+TAble lets a host and students share an office-hours queue from independent browser sessions. We exercised all seven use cases against Firebase's Authentication, Realtime Database and Functions emulators. The main open requirement is timing on cold start. One graduate teaching assistant outside the project team tried TAble and helped shape its topic and arrival controls. A public classroom, observed usability tasks and physical-device compatibility still need evidence. [Download the submission PDF](../../output/pdf/TAble-Project-Evaluation.pdf).
 
 ## Product and acceptance
 
@@ -31,10 +31,10 @@ P2 describes configurable **topics** and student-submitted **questions**. TAble 
 
 | Rubric item | Points available | Evidence and open work |
 | --- | ---: | --- |
-| Working product | 4 | [README and fresh-clone setup](../../README.md), [candidate results](CANDIDATE.md), [seven use cases](ACCEPTANCE.md). A local grader can run independent host/student profiles. |
-| Evaluation | 5 | [Requirements register](../requirements/P1_P2_RECONCILIATION.md), the results above and [outside-user protocol](OUTSIDE_USERS.md). **Zero participants** have completed a recorded outside-team session. There are no participant findings or quotes to report. |
-| Quality and delivery | 2 | [Test results](CANDIDATE.md) and [review findings and fixes](CODE_REVIEW.md). Two AI-assisted reviews ran. Teammate sign-off is outstanding. |
+| Working product | 4 | [README and fresh-clone setup](../../README.md), [submission build results](SUBMISSION_CHECKS.md), [seven use cases](ACCEPTANCE.md). A local grader can run independent host/student profiles. |
+| Evaluation | 5 | [Requirements register](../requirements/P1_P2_RECONCILIATION.md), the results above and [outside-user feedback](OUTSIDE_USERS.md). One graduate TA gave informal design feedback. The team has no timed usability observations or verbatim quotations. |
+| Quality and delivery | 2 | [Submission test results](SUBMISSION_CHECKS.md) and [review findings and fixes](CODE_REVIEW.md). Two AI-assisted reviews ran. Teammate sign-off is outstanding. |
 | Documentation | 2 | [Student guide](../guides/STUDENT.md), [host manual](../guides/HOST.md), [maintainer walkthrough](../development/MAINTAINER.md). Independent developer setup observation remains open. |
 | Presentation | 3 | [Editable slides](../demo/TAble.pptx), [demo script](../demo/LIVE_DEMO.md) and [recorded host view](../demo/host-walkthrough.webm). An automated rehearsal ran with two student identities. The team still needs to rehearse on the actual classroom devices. |
 
-The maintained candidate is on [the integration branch](https://github.com/evanperkins7/SWEP/tree/codex/p2-integration). The [branch status](../IMPLEMENTATION_STATUS.md) records the delivery history. The submission deadline, public classroom URL and final release tag remain open.
+The [submission branch](https://github.com/evanperkins7/SWEP/tree/codex/submission) includes single-room deletion. A host can delete one room and return to Create or Join while retaining access to other rooms. See the [submission test record](SUBMISSION_CHECKS.md) for the tested app revision, suite results and environment. The December 3 candidate results and latency measurements describe the revisions named in those records.
