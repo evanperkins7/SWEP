@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { createRoom } from "./helpers.ts";
 import { addWaiters } from "./classroom.ts";
-test("both table views preserve counts and selection at classroom page boundaries", async ({
+test("queue list and round table preserve counts and selection at classroom page boundaries", async ({
   page,
 }) => {
   test.setTimeout(120000);
@@ -11,18 +11,7 @@ test("both table views preserve counts and selection at classroom page boundarie
     await addWaiters(code, count + 1, target);
     count = target;
     await expect(page.locator(".queue-row")).toHaveCount(count);
-    await expect(page.locator("button.table-seat")).toHaveCount(
-      Math.min(8, count),
-    );
     const pages = Math.ceil(count / 8);
-    const common = page.getByRole("navigation", { name: "Waiting tables" });
-    if (pages > 1) {
-      for (let n = 1; n < pages; n++)
-        await common.getByRole("button", { name: "Next" }).click();
-      await expect(page.locator("button.table-seat")).toHaveCount(
-        count - (pages - 1) * 8,
-      );
-    }
     await page.goto("/#/room");
     await expect(page.locator("button.round-person")).toHaveCount(
       Math.min(8, count),

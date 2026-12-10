@@ -30,6 +30,15 @@ test("a host confirms deletion and students are released", async ({
     );
     await page.reload();
     await expect(page.locator(".join-code-card strong")).toHaveText(kept);
+
+    // Deleting the last room returns the host to the welcome screen.
+    await page.getByRole("button", { name: "Room settings" }).click();
+    await dialog.getByRole("button", { name: "Delete room" }).click();
+    await dialog.getByRole("button", { name: "Delete permanently" }).click();
+    await expect(
+      page.getByRole("heading", { name: "Welcome to TAble." }),
+    ).toBeVisible();
+    await expect(page.locator(".connection-banner")).toHaveCount(0);
   } finally {
     await waiting.context.close();
     await browsing.context.close();

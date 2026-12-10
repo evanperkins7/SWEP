@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -14,21 +15,20 @@ import {
   X,
 } from "lucide-react";
 import { PixelAvatar } from "./Character";
-import { waitingStudents } from "./queue";
+import { formatWait, waitingStudents } from "./queue";
 import { byArrival, isActive } from "./domain/room";
 import type { Room } from "./queue";
 import "./round-room.css";
 
-const SPOTS = [
-  [50, 10],
-  [77, 23],
-  [88, 50],
-  [77, 77],
-  [50, 90],
-  [23, 77],
-  [12, 50],
-  [23, 23],
-];
+// Eight seats on an oval, clockwise from the top left. Offsetting the seats by half
+// a step keeps neighbours apart horizontally, so labels never stack on each other.
+// CSS scales these unit positions so every seat stays inside the scene.
+const SPOTS = Array.from({ length: 8 }, (_, index) => {
+  const angle = ((-112.5 + index * 45) * Math.PI) / 180;
+  return [Math.cos(angle), Math.sin(angle)].map(
+    (value) => Math.round(value * 1000) / 1000,
+  );
+});
 type Props = {
   room: Room;
   now: number;
@@ -70,8 +70,7 @@ export function RoundRoom({
   // Keep the question open after calling a student, so completion is one click away.
   const selected = active.find((s) => s.id === selectedId);
   const selectedTopic = room.topics.find((t) => t.id === selected?.topicId);
-  const minutes = (joinedAt: number) =>
-    Math.max(0, Math.floor((now - joinedAt) / 60000));
+  const waited = (joinedAt: number) => formatWait(joinedAt, now);
   function changePage(next: number) {
     setPage(next);
     setSelectedId(null);
@@ -100,7 +99,7 @@ export function RoundRoom({
             aria-label={`Copy room code ${room.code}`}
           >
             <span>
-              ROOM CODE<strong>{room.code}</strong>
+              Room code <strong>{room.code}</strong>
             </span>
             <Copy size={15} />
           </button>
@@ -194,7 +193,7 @@ export function RoundRoom({
                 />
                 <span>
                   {waiting[0].name}
-                  <small>Waiting {minutes(waiting[0].joinedAt)} min</small>
+                  <small>Waiting {waited(waiting[0].joinedAt)}</small>
                 </span>
                 <ArrowRight size={15} />
               </button>
@@ -228,10 +227,12 @@ export function RoundRoom({
                 <button
                   key={student.id}
                   className={`round-person ${student.status === "helping" ? "being-helped" : ""} ${selectedId === student.id ? "selected" : ""}`}
-                  style={{
-                    left: `${SPOTS[index][0]}%`,
-                    top: `${SPOTS[index][1]}%`,
-                  }}
+                  style={
+                    {
+                      "--seat-x": SPOTS[index][0],
+                      "--seat-y": SPOTS[index][1],
+                    } as CSSProperties
+                  }
                   onClick={() => setSelectedId(student.id)}
                   aria-label={`${student.name}, ${student.status === "helping" ? "getting help" : `queue position ${position + 1}`}`}
                   aria-pressed={selectedId === student.id}
@@ -242,7 +243,7 @@ export function RoundRoom({
                     <span
                       className={`round-topic-dot ${topic?.color || "sand"}`}
                     />
-                    {student.name}
+                    <span className="round-name">{student.name}</span>
                   </span>
                   <PixelAvatar
                     avatar={student.avatar}
@@ -255,7 +256,7 @@ export function RoundRoom({
                       </>
                     ) : (
                       <>
-                        <b>#{position + 1}</b> · {minutes(student.joinedAt)} min
+                        <b>#{position + 1}</b> · {waited(student.joinedAt)}
                       </>
                     )}
                   </span>
@@ -333,7 +334,7 @@ export function RoundRoom({
                   <span>
                     {selected.status === "helping"
                       ? "Getting help now"
-                      : `Waiting ${minutes(selected.joinedAt)} min`}
+                      : `Waiting ${waited(selected.joinedAt)}`}
                   </span>
                 </div>
               </div>
