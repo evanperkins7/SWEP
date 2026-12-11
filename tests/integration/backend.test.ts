@@ -86,6 +86,30 @@ after(async () => {
   await Promise.all(clients.map((backend) => backend.dispose()));
 });
 
+test("only the host can delete a room and retrying cannot restore it", async () => {
+  const operation = op();
+  const details = { course: "Delete me", title: "Welcome" };
+  const { code } = await host.create(details, operation);
+  const keep = await create();
+  await alice.execute(code, op(), {
+    action: "join",
+    student: student("Alice"),
+  });
+  await assert.rejects(alice.deleteRoom(code), /only the host/i);
+  assert.equal((await alice.lookup(code)).students.length, 1);
+
+  await Promise.all([host.deleteRoom(code), host.deleteRoom(code)]);
+  const hostDB = getDatabase(getApp(names[0]));
+  const hostId = await host.ready;
+  const index = await get(ref(hostDB, `hosts/${hostId}/rooms`));
+  assert.equal(index.hasChild(code), false);
+  assert.equal(index.hasChild(keep), true);
+  assert.equal((await alice.lookup(keep)).code, keep);
+  await assert.rejects(alice.lookup(code), /could not find/i);
+  await assert.rejects(host.create(details, operation), /deleted/i);
+  await host.deleteRoom(keep);
+});
+
 test("independent identities share rooms, retain private tickets, and cannot write records directly", async () => {
   const code = await create();
   const joined = await alice.execute(code, op(), {

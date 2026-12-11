@@ -72,13 +72,41 @@ export class FirebaseRoomRepository {
         false,
       );
       if (!result.committed) continue;
-      await this.database.ref("hosts/" + actor + "/rooms/" + code).set(true);
+      if (result.snapshot.child("deleted").val() === true)
+        throw new QueueError("not-found", "This room was deleted.");
+      const hostedRoom = this.database.ref("hosts/" + actor + "/rooms/" + code);
+      await hostedRoom.set(true);
+      // A creation retry may have overlapped with deletion after the transaction.
+      if ((await reference.child("deleted").get()).val() === true) {
+        await hostedRoom.remove();
+        throw new QueueError("not-found", "This room was deleted.");
+      }
       return { code };
     }
     throw new QueueError(
       "resource-exhausted",
       "Could not reserve a unique room code. Please try again.",
     );
+  }
+  async deleteRoom(code: string, actor: string) {
+    const path = "rooms/" + code;
+    const room = await this.database.ref(path).get();
+    if (!room.exists())
+      throw new QueueError("not-found", "We could not find that room.");
+    if (room.child("ownerId").val() !== actor)
+      throw new QueueError(
+        "permission-denied",
+        "Only the host can delete this room.",
+      );
+    // Keep the code reserved so old links and creation retries cannot reopen it.
+    await this.database.ref().update({
+      [path]: {
+        ownerId: actor,
+        creationId: room.child("creationId").val(),
+        deleted: true,
+      },
+      ["hosts/" + actor + "/rooms/" + code]: null,
+    });
   }
   async execute(
     code: string,
@@ -94,6 +122,8 @@ export class FirebaseRoomRepository {
         failure = undefined;
         if (raw === null) return null;
         try {
+          if (raw.deleted === true)
+            throw new QueueError("not-found", "This room was deleted.");
           const current = raw as RoomRecord; // Only managed functions can write this internal record.
           return payload(
             applyCommand(current, actor, operation, input, Date.now()).record,

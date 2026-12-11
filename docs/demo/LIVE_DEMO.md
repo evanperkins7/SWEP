@@ -13,6 +13,10 @@ Use the [editable slides](TAble.pptx) alongside the live app. The [host recordin
 | 3:00–3:45 | Have Ada return and join again. Demonstrate **Leave queue** while waiting. Rejoin and click **Help next**, then pause arrivals. | Ada receives the FIFO call. Pausing stops new requests while Grace continues receiving help. |
 | 3:45–5:00 | Open the results slide. Explain the lost-reply regression, the two-second target and what still needs outside users and physical devices. | The audience can distinguish the implemented use cases from outstanding evaluation. |
 
+## Short demo after the architecture and call diagrams
+
+Start with the TA's problem: students walk into office hours and cannot tell whose turn it is. Show the instructor's room code, then enter it in a separate student browser profile. Pick a topic, enter a question, and choose **Take a seat**. Show the same student appearing on the host's dashboard. Click **Help next**, point out **Your seat is ready!** on the student's ticket, and finish with **Mark as helped**. If there is time to show the group path, have two student profiles join the same topic before choosing **By topic → Help group**.
+
 ## Set up and recover
 
 For video recording with installed Chrome, run `npx playwright install ffmpeg` once. To reproduce the recording, install the README prerequisites and run `npm run demo:verify` with the emulator ports free. The script starts an isolated classroom, uses fictional students and writes screenshots and a host recording to `test-results/demo/`.

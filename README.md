@@ -2,14 +2,14 @@
 
 A shared office-hours queue for CS 5213, built with React and TypeScript. A host creates a room, students join with its code, and live updates keep independent browsers on the same queue. P2 is the implementation baseline.
 
-For the class submission, start with the [evaluation report](docs/evaluation/REPORT.md), [fresh-clone test results](docs/evaluation/CANDIDATE.md), [presentation](docs/demo/TAble.pptx) and [live demo guide](docs/demo/LIVE_DEMO.md).
+**Class submission:** [Evaluation report (PDF)](output/pdf/TAble-Project-Evaluation.pdf) · [Student user guide](docs/guides/STUDENT.md) · [Instructor's manual](docs/guides/HOST.md) · [Developer documentation](docs/development/MAINTAINER.md) · [Live demo guide and recording](docs/demo/LIVE_DEMO.md). The [evaluation evidence](docs/evaluation/REPORT.md) links each finding to its test or measurement.
 
 ## Run from a fresh clone
 
 Install Node.js 24, npm 10 or newer, and a Java 21+ JDK. Check `node --version`, `npm --version`, and `java -version` first.
 
 ```sh
-git clone https://github.com/evanperkins7/SWEP.git
+git clone --branch codex/submission https://github.com/evanperkins7/SWEP.git
 cd SWEP
 npm ci
 npm run emulators
@@ -37,6 +37,7 @@ Open the address Vite prints. Keep both terminals running. The backend uses loop
 6. **Room settings** edits the welcome message and topics. Topics in active use cannot be removed, including when another browser joins during an edit.
 7. **Pause queue** blocks new arrivals; **Open queue** resumes them.
 8. **Room view** at `/#/room` preserves the circular table and character inspection. The dashboard is `/#/instructor` and student entry is `/#/student`.
+9. To remove a practice room, open **Room settings**, select **Delete room**, and confirm. The host returns to the welcome screen and can reopen any other room they own.
 
 Anonymous identity is stored by Firebase in the browser. A room code permits participation; it does not grant host permissions. Questions are private to their student and host, while display names/avatars/topics/order/status are visible to participants knowing the code.
 
@@ -62,6 +63,6 @@ Use `npm run report:latency` after a measurement, or supply a saved results dire
 
 See [implementation status](docs/IMPLEMENTATION_STATUS.md), [requirements reconciliation](docs/requirements/P1_P2_RECONCILIATION.md), and [the branch roadmap](docs/PROJECT_COMPLETION_PLAN.md).
 
-The [acceptance results](docs/evaluation/ACCEPTANCE.md) cover the host and student workflows. The [timing report](docs/evaluation/PERFORMANCE.md) includes all four cold-start misses and 1,800 warm observations across two runs. Physical devices, a production classroom and outside-team sessions remain open.
+The [acceptance results](docs/evaluation/ACCEPTANCE.md) cover the host and student workflows. The [timing report](docs/evaluation/PERFORMANCE.md) includes all four cold-start misses and 1,800 warm observations across two runs. One [graduate TA provided informal feedback](docs/evaluation/OUTSIDE_USERS.md). Physical devices, a production classroom and a structured usability session remain open.
 
 The first room starts empty. Illustrations are original SVG pixel art. The build bundles DM Sans and Space Grotesk with their licenses in `public/licenses/`.

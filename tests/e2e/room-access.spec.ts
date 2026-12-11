@@ -1,6 +1,32 @@
 import { expect, test } from "@playwright/test";
 import { connected, createRoom, join, studentPage } from "./helpers.ts";
 
+test("deleting a room returns the host home and keeps their other room", async ({
+  page,
+}) => {
+  await createRoom(page, "Keep this room");
+  await page.getByRole("button", { name: "Create a room" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByLabel("Course or room name").fill("Delete this room");
+  await dialog.getByRole("button", { name: "Create room" }).click();
+  await expect(page.locator(".course-label")).toHaveText("Delete this room");
+
+  await page.getByRole("button", { name: "Room settings" }).click();
+  page.once("dialog", (confirmation) => confirmation.accept());
+  await dialog.getByRole("button", { name: "Delete room" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Welcome to TAble." }),
+  ).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Create room" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Join a room" })).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Delete this room" }),
+  ).toHaveCount(0);
+  await page.getByRole("button", { name: "Keep this room" }).click();
+  await expect(page.locator(".course-label")).toHaveText("Keep this room");
+});
+
 test("Bob can host Room B while his ticket in Alice's Room A stays live", async ({
   page,
   browser,

@@ -15,3 +15,5 @@ Enter your display name, choose a topic and write your question. You can customi
 **When the connection drops**, the banner identifies the interruption. Wait for the current queue to return, then check the ticket. If an action could not be confirmed, retry it in the same tab. A paused room accepts existing help and blocks new requests. For an unknown code, check all six characters with the host.
 
 People in the room can see your display name, character, topic, position and state. Your question is visible to you and the host. Use a fictional question for a class demonstration.
+
+If the host deletes the room, its code and tickets stop working. Ask the host for the new room code to join again.

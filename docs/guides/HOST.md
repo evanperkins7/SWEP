@@ -12,6 +12,7 @@
 | Bring a topic group over | Select **By topic**, then **Help group**. This calls every current waiter for that topic, including people hidden by search. Later arrivals keep waiting. |
 | Finish a question | In **At the table**, choose **Mark as helped** on the right student. Their ticket changes to **You’re all set!** |
 | Use the round table | Open **Room view**. Choose a character to inspect the question, call the student or finish active help. Use the table page controls for more than eight active students. **Dashboard** returns to the list. |
+| Delete one room | In the selected room, open **Room settings → Delete room**. Check the room name before confirming. This permanently removes its queue and tickets. The welcome screen offers **Create room**, **Join a room**, and access to the other rooms you own. To keep the room but stop new requests, use **Pause queue**. |
 
 When two host tabs issue calls at the same time, each claim uses the current queue and its transaction result. Check the live status before making another call. After a disconnection, wait for the room to reconnect. If the service could not confirm a call, retry that same action in the same tab.
 

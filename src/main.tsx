@@ -58,8 +58,9 @@ import { defaultAvatar } from "./avatar";
 import type { Avatar } from "./avatar";
 import { RoundRoom } from "./RoundRoom";
 
-type AppView = "instructor" | "student" | "round";
+type AppView = "home" | "instructor" | "student" | "round";
 function viewFromHash(): AppView {
+  if (window.location.hash === "#/home") return "home";
   return window.location.hash === "#/room"
     ? "round"
     : window.location.hash === "#/student"
@@ -189,7 +190,7 @@ function App({ backend }: { backend: SharedBackend }) {
     ticketLoading,
   } = useSharedRooms(
     backend,
-    view === "student" ? null : activeCode,
+    view === "instructor" || view === "round" ? activeCode : null,
     view === "student" ? studentRoom : null,
     view === "student" ? joined : null,
   );
@@ -222,14 +223,16 @@ function App({ backend }: { backend: SharedBackend }) {
   }, [studentRoom, joined, backend.projectId]);
   useEffect(() => {
     if (
+      view !== "home" &&
       ownership === "ready" &&
       ownedCodes.length &&
       !ownedCodes.includes(activeCode) &&
       !pending
     )
       setActiveCode(ownedCodes[0]);
-  }, [ownership, ownedCodes, activeCode, pending]);
+  }, [view, ownership, ownedCodes, activeCode, pending]);
   const returnToTicket =
+    view !== "home" &&
     view !== "student" &&
     ownership === "ready" &&
     !ownedCodes.length &&
@@ -302,6 +305,22 @@ function App({ backend }: { backend: SharedBackend }) {
     }
     setError("");
     setModal("settings");
+  }
+  function deleteRoom() {
+    if (!hostRoom || pendingRef.current) return;
+    const { code, course } = hostRoom;
+    if (!window.confirm(`Delete “${course}” and all its requests?`)) return;
+    void runAction(async () => {
+      await backend.deleteRoom(code);
+      setModal(null);
+      setActiveCode("");
+      if (joined?.code === code) setJoined(null);
+      if (studentRoom === code) setStudentRoom(null);
+      setFilter("all");
+      setSearch("");
+      setView("home");
+      setToast("Room deleted.");
+    });
   }
   function toggleOpen() {
     void runAction(async () => {
@@ -432,9 +451,11 @@ function App({ backend }: { backend: SharedBackend }) {
             the original host profile or create a new room.
           </div>
         )}
-      {view !== "student" && (!hostRoom || ownership !== "ready") ? (
+      {view === "home" ||
+      (view !== "student" && (!hostRoom || ownership !== "ready")) ? (
         <main className="entry-page">
-          {ownership === "ready" && !ownedCodes.length && !returnToTicket ? (
+          {ownership === "ready" &&
+          (view === "home" || (!ownedCodes.length && !returnToTicket)) ? (
             <section className="entry-card">
               <img src="/table.svg" alt="" width="44" height="44" />
               <h1>Welcome to TAble.</h1>
@@ -452,6 +473,25 @@ function App({ backend }: { backend: SharedBackend }) {
                   Create room
                 </button>
               </div>
+              {view === "home" && roomList.length > 0 && (
+                <>
+                  <h2>Your rooms</h2>
+                  <div className="entry-actions">
+                    {roomList.map(({ code, course }) => (
+                      <button
+                        key={code}
+                        className="button neutral"
+                        onClick={() => {
+                          setActiveCode(code);
+                          setView("instructor");
+                        }}
+                      >
+                        {course || code}
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
             </section>
           ) : (
             <p role="status">
@@ -1301,6 +1341,7 @@ function App({ backend }: { backend: SharedBackend }) {
         {modal === "settings" && (
           <SettingsForm
             room={room}
+            onDelete={deleteRoom}
             onSave={(next) => {
               void runAction(async () => {
                 await controllers.rooms.save(
@@ -1356,11 +1397,13 @@ function App({ backend }: { backend: SharedBackend }) {
 function SettingsForm({
   room,
   onSave,
+  onDelete,
   error,
   pending,
 }: {
   room: Room;
   onSave: (room: Room) => void;
+  onDelete: () => void;
   error: string;
   pending: boolean;
 }) {
@@ -1484,6 +1527,14 @@ function SettingsForm({
       )}
       <button className="button primary full-button" disabled={pending}>
         Save changes <Check size={16} />
+      </button>
+      <button
+        type="button"
+        className="button neutral full-button"
+        disabled={pending}
+        onClick={onDelete}
+      >
+        Delete room
       </button>
     </ValidatedForm>
   );

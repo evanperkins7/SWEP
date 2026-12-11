@@ -76,3 +76,13 @@ export const queueAction = onCall<unknown>(options, async (request) => {
     return errorForClient(error);
   }
 });
+
+export const deleteRoom = onCall<unknown>(options, async (request) => {
+  try {
+    const actor = identity(request.auth?.uid);
+    await repository.deleteRoom(roomCode(object(request.data).code), actor);
+    return null;
+  } catch (error) {
+    return errorForClient(error);
+  }
+});

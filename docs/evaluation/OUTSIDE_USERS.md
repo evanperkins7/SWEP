@@ -1,6 +1,6 @@
 # Outside-team evaluation
 
-**Session status** — No outside participant has used this build in a recorded session. Participant count is zero. The automated browser runs are reported in the [acceptance results](ACCEPTANCE.md).
+**One informal outside user.** Evan reported that a graduate teaching assistant outside the project team tried TAble. The TA helped shape the original office-hours idea and suggested letting hosts add more help topics and pause or resume arrivals. Both features are available in the delivered app. This is Evan's account of the TA's input. The team did not supply a verbatim quote, task-by-task results, or a timed observation.
 
 ## Facilitator setup
 
@@ -30,4 +30,4 @@ Copy this table for each completed session. Preserve the original observation wh
 | Observation and feedback | Visible behavior and participant's own words, permission to quote |
 | Follow-up | Severity, fix or reason for deferral, retest result |
 
-The final report needs actual observations before awarding credit for outside-team use.
+Use this protocol for a structured follow-up to the informal feedback above.
